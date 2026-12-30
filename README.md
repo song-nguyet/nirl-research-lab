@@ -15,12 +15,12 @@ Trả lời, bằng mã nguồn và bằng chứng chạy thật, câu hỏi: ph
 | [universal-cognitive-bus](audits/universal-cognitive-bus.md) | Rust + Python | Bus vector chung, split-inference privacy | SÂU (bảo vệ dữ liệu) |
 | [holoneuralese](audits/holoneuralese.md) | Python + Rust | Capsule holographic, stego firewall | Khung + ban đầu |
 | [neuralese-pocket-lab](audits/neuralese-pocket-lab.md) | JavaScript/Android | Inspector crypto trên điện thoại | Khung + ban đầu |
-| [jepa-neuralese](audits/jepa-neuralese.md) | Rust | JEPA pocket lab, planning | Khung + ban đầu |
-| [neuralese-stego-sspj](audits/neuralese-stego-sspj.md) | Python | Giấu tin trong latent, SSPJ | Khung + ban đầu |
+| [jepa-neuralese](audits/jepa-neuralese.md) | Rust | JEPA pocket lab, planning | SÂU Phase 2 |
+| [neuralese-stego-sspj](audits/neuralese-stego-sspj.md) | Python | Giấu tin trong latent, SSPJ | SÂU Phase 2 |
 | [axiom-latentshark](audits/axiom-latentshark.md) | Rust | Radar RMT phát hiện wiretap | Khung + ban đầu |
 | [ads-cft-neuralese](audits/ads-cft-neuralese.md) | Rust | Nén holographic MERA | Khung + ban đầu |
 | [category-topos-neuralese](audits/category-topos-neuralese.md) | Rust | Heyting/topos logic layer | Khung + ban đầu |
-| [jko-neuralese](audits/jko-neuralese.md) | Python | Cầu embedding liên họ model | Khung + ban đầu |
+| [jko-neuralese](audits/jko-neuralese.md) | Python | Cầu embedding liên họ model | SÂU Phase 2 |
 | [koopman-neuralese](audits/koopman-neuralese.md) | Rust | EDMD + mean-field game | Khung + ban đầu |
 | [quantum-fisher-neuralese](audits/quantum-fisher-neuralese.md) | Rust | Lindblad/Fisher channel | Khung + ban đầu |
 | [sheaf-neuralese](audits/sheaf-neuralese.md) | Rust | Sheaf cohomology consistency | Khung + ban đầu |
@@ -38,6 +38,9 @@ Trả lời, bằng mã nguồn và bằng chứng chạy thật, câu hỏi: ph
 
 ## Phương pháp
 Xem [methodology/audit-criteria.md](methodology/audit-criteria.md). Nguyên tắc: đọc mã thật, chạy kiểm chứng khi khả thi, ghi finding kèm `file:dòng`, phân biệt **đã kiểm chứng** / **suy luận**, không bịa kết quả chưa kiểm, mức độ nghiêm trọng theo [bảng tổng hợp](FINDINGS.md).
+
+## Trạng thái Phase 2 (2026-12-30)
+- **Sâu Phase 2:** jepa-neuralese, jko-neuralese, neuralese-stego-sspj — benchmark độc lập E1 chạy thật, ghi evidence ledger ký Ed25519; xem `benchmarks/*/README.md` và claim registry (12 claim).
 
 ## Trạng thái vòng 1 (2026-12-30)
 - **Sâu:** NTP v0.4 trong neuralese-sdk và bảo vệ dữ liệu Universal Cognitive Bus — hai ưu tiên của chủ hệ.
