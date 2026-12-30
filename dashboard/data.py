@@ -346,7 +346,9 @@ def reproduction_center() -> dict[str, Any]:
     led = ledger()
     gaps = {k: sum(1 for r in led if r.get(k) is None)
             for k in ("commit_sha", "dataset_hash", "model_hash", "source_hash")}
-    reviewers = sorted({str(r.get("reviewer")) for r in led})
+    # Omega records carry reviewer=None (no reviewer yet): that is absence
+    # of review, NOT a non-lab reviewer. Only named reviewers count.
+    reviewers = sorted({str(r.get("reviewer")) for r in led if r.get("reviewer")})
     return {
         "ledger_records": len(led),
         "signed_records": sum(1 for r in led if r.get("signature")),
