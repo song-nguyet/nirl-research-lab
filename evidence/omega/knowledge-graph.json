@@ -1,0 +1,83 @@
+{
+ "nodes": [
+  {
+   "id": "dark-energy",
+   "type": "concept",
+   "label": "Cosmic acceleration",
+   "epistemic": "observation",
+   "provenance": "supernova/CMB literature (federation-verifiable)"
+  },
+  {
+   "id": "lambda-cdm",
+   "type": "theory",
+   "label": "LambdaCDM",
+   "epistemic": "theory",
+   "provenance": "standard model of cosmology"
+  },
+  {
+   "id": "modified-gravity",
+   "type": "theory",
+   "label": "Modified gravity alternatives",
+   "epistemic": "theory",
+   "provenance": "competing theory literature"
+  },
+  {
+   "id": "friedmann-eq",
+   "type": "equation",
+   "label": "Friedmann equations",
+   "epistemic": "theory",
+   "provenance": "GR derivation"
+  },
+  {
+   "id": "age-sim",
+   "type": "experiment",
+   "label": "LCDM age integral (NIRL Omega)",
+   "epistemic": "simulation",
+   "provenance": "nirl.omega.labs.cosmology_friedmann"
+  },
+  {
+   "id": "h0-tension",
+   "type": "contradiction",
+   "label": "H0 tension local vs CMB",
+   "epistemic": "observation",
+   "provenance": "published measurements disagree beyond stated errors"
+  }
+ ],
+ "edges": [
+  {
+   "src": "lambda-cdm",
+   "dst": "dark-energy",
+   "relation": "explains",
+   "provenance": "Lambda term drives acceleration",
+   "research_design": null
+  },
+  {
+   "src": "modified-gravity",
+   "dst": "dark-energy",
+   "relation": "explains",
+   "provenance": "competing explanation, kept coexisting",
+   "research_design": null
+  },
+  {
+   "src": "friedmann-eq",
+   "dst": "lambda-cdm",
+   "relation": "formalizes",
+   "provenance": "GR + FLRW metric",
+   "research_design": null
+  },
+  {
+   "src": "age-sim",
+   "dst": "lambda-cdm",
+   "relation": "tests",
+   "provenance": "parameter-dependent age consistency",
+   "research_design": null
+  },
+  {
+   "src": "h0-tension",
+   "dst": "lambda-cdm",
+   "relation": "contradicts",
+   "provenance": "unresolved; preserved, not hidden",
+   "research_design": null
+  }
+ ]
+}
