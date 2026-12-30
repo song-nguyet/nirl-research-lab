@@ -132,3 +132,5 @@ rewrite — records are Ed25519-signed and the head hash must be anchored indepe
   PSK transcript MAC; nonce reuse leaks plaintext XOR.
 - UCB: Gram dictionary attack, sigma=0.01 noise probe and Procrustes adaptive attacker
   each identify 100% of tokens (3 seeds) — rotation+noise is not privacy (F-08/F-09).
+
+> **NIRL Omega core** (universal registry, data federation, institutes, cosmic knowledge graph, simulation labs, governance, evidence) now also lives as a standalone package: [song-nguyet/nirl-omega-core](https://github.com/song-nguyet/nirl-omega-core) v1.0.0, extracted from v4.0.0-omega. Code and evidence here remain unchanged.
