@@ -229,7 +229,8 @@ def cosmology_friedmann(seed=0):
     Om, H0 = 0.315, 67.4  # km/s/Mpc
     a = np.linspace(1e-6, 1.0, 200000)
     integrand = 1.0 / np.sqrt(Om / a + (1 - Om) * a ** 2)
-    age_hubble_units = float(np.trapz(integrand, a))
+    trapezoid = getattr(np, 'trapezoid', None) or np.trapz  # numpy>=2 renamed trapz
+    age_hubble_units = float(trapezoid(integrand, a))
     hubble_time_gyr = 977.8 / H0
     age = age_hubble_units * hubble_time_gyr
     return _rec("cosmology-research-engine", "lcdm-age-integral",
