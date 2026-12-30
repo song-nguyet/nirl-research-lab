@@ -1,17 +1,15 @@
 # NIRL Overall Research Report
 
 - Repositories scanned: 16
-- Registered claims: 5
-- Evidence records: 3
-- Status distribution: {'PASS': 3}
-- Evidence levels E0–E4: {'E1': 3}
+- Registered claims: 12
+- Evidence records: 6
+- Status distribution: {'PASS': 6}
+- Evidence levels E0–E4: {'E1': 6}
 
 ## Repositories
 
 - `song-nguyet/holoneuralese` commit `b405d9e8101e` 2026-12-30T08:19:11Z files=186 tests=True ci=True
 - `song-nguyet/neuralese-sdk` commit `2db3aa2d6871` 2026-12-30T08:13:50Z files=70 tests=True ci=True
-- `song-nguyet/jko-neuralese` commit `d87c57ea4349` 2026-12-27T12:15:47Z files=42 tests=True ci=True
-- `song-nguyet/neuralese-stego-sspj` commit `ef11621540e9` 2026-12-27T12:15:20Z files=50 tests=True ci=True
 - `song-nguyet/neuralese-pocket-lab` commit `7f83fa4a4f0d` 2026-12-30T06:24:59Z files=32 tests=True ci=True
 - `song-nguyet/sheaf-neuralese` commit `641a9e5e77fb` 2026-12-29T11:40:50Z files=28 tests=True ci=True
 - `song-nguyet/koopman-neuralese` commit `cbc0a249f02e` 2026-12-29T11:41:02Z files=25 tests=False ci=True
@@ -21,9 +19,11 @@
 - `song-nguyet/yang-mills-rg-neuralese` commit `909a28747163` 2026-12-29T11:41:08Z files=25 tests=False ci=True
 - `song-nguyet/ads-cft-neuralese` commit `1e70b7733c61` 2026-12-27T12:13:09Z files=26 tests=True ci=True
 - `song-nguyet/category-topos-neuralese` commit `0f7b36e5ef3e` 2026-12-29T11:41:14Z files=24 tests=False ci=True
-- `song-nguyet/jepa-neuralese` commit `48c427101d10` 2026-12-30T08:09:40Z files=76 tests=True ci=True
 - `song-nguyet/song-nguyet.github.io` commit `1d900de030f0` 2026-12-30T08:56:32Z files=661 tests=True ci=True
 - `song-nguyet/song-nguyet` commit `80d2d3b770f9` 2026-12-29T11:57:55Z files=2 tests=False ci=False
+- `song-nguyet/jepa-neuralese` commit `48c427101d10` 2026-12-30T08:09:40Z files=76 tests=True ci=True
+- `song-nguyet/jko-neuralese` commit `d87c57ea4349` 2026-12-27T12:15:47Z files=42 tests=True ci=True
+- `song-nguyet/neuralese-stego-sspj` commit `ef11621540e9` 2026-12-27T12:15:20Z files=50 tests=True ci=True
 
 ## Findings summary
 
