@@ -1,0 +1,4 @@
+# file: /home/hatch/workspace/nirl/repo/core/repository_scanner/scanner.py
+# hypothesis_version: 6.179.0
+
+['(none)', '*', '.git', '.github/workflows/', 'Accept', 'Authorization', 'User-Agent', 'ads-cft-neuralese', 'axiom-latentshark', 'blob', 'commit', 'commit_date', 'commit_sha', 'committer', 'date', 'default_branch', 'description', 'entries', 'errors', 'extensions', 'file_count', 'files', 'git_blob_sha', 'has_ci', 'has_readme', 'has_tests', 'holoneuralese', 'jepa-neuralese', 'jko-neuralese', 'koopman-neuralese', 'license', 'manifest', 'manifest_sha256', 'neuralese-pocket-lab', 'neuralese-sdk', 'neuralese-stego-sspj', 'nirl-research-lab', 'owner', 'path', 'readme.md', 'repo', 'repository', 'root', 'scanned', 'sha', 'sha256', 'sheaf-neuralese', 'size', 'size_kb', 'song-nguyet', 'spdx_id', 'stargazers_count', 'stars', 'test', 'tree', 'type']
