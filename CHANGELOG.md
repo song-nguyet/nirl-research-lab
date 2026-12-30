@@ -1,4 +1,20 @@
 # Changelog
+## v4.0.0-omega — 2026-12-30
+- NIRL Omega cosmic-scale expansion (Omega1-Omega8): universal research
+  registry (22 targets), data federation connectors with real public-API
+  queries (NOAA/CERN/UniProt/Crossref PASS; NASA HTTP 503, ESA and
+  Materials Project NOT_RUN - no data fabricated), 31 named research
+  institutes (spec says 30, enumerates 31; discrepancy recorded;
+  20 simulation_e1 / 8 data_federation / 3 not_run), cosmic knowledge
+  graph with provenance + competing theories + causation guard,
+  hypothesis engine (AI proposer cannot certify; E4 unaffiliated only),
+  13 E1 simulation labs with analytic baselines (CHSH |S|=2.825, Ising,
+  LCDM age 13.80 Gyr, Goldbach finite check labelled not-a-proof, ...),
+  unknown phenomena registry, compute adapters (CPU PASS; GPU/NPU/FPGA/
+  photonic/cloud/Android/Docker/Lean NOT_RUN), governance gates
+  (human-subject/wet-lab blocked), public portal rendered from real data.
+  Evidence ledger 30 -> 51 signed records, verify valid; old evidence
+  never overwritten. See docs/OMEGA-IMPLEMENTATION.md.
 ## v3.1.0 — 2026-12-30
 - Universal Research Expansion: 16 research domains with methodology/protocols/
   acceptance criteria; universal target registry (15 target types, 22 targets
