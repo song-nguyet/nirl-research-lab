@@ -1,0 +1,4 @@
+# file: /home/hatch/workspace/nirl/repo/core/source_analyzer/analyzer.py
+# hypothesis_version: 6.179.0
+
+[4000, '*', '.', '.env', '.git', '.js', '.json', '.md', '.py', '.rs', '.sh', '.toml', '.ts', '.venv', '.yaml', '.yml', 'AKIA[0-9A-Z]{16}', 'Cargo.toml', '__pycache__', 'aws_access_key', 'bearer', 'dead_code_signals', 'dependency_files', 'detail', 'example', 'file', 'generic_assignment', 'github_token', 'ignore', 'kind', 'line', 'node_modules', 'package.json', 'placeholder', 'private_key', 'pyproject.toml', 'requirements.txt', 'root', 'secret_findings', 'syntax_error', 'unused_import', 'venv']
