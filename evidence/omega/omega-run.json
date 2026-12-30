@@ -1,0 +1,493 @@
+{
+ "started": "2026-12-30T12:34:03Z",
+ "institutes": {
+  "valid": true,
+  "count": 31,
+  "errors": [],
+  "by_capability": {
+   "simulation_e1": 20,
+   "data_federation": 8,
+   "not_run": 3
+  }
+ },
+ "registry": {
+  "targets": 22,
+  "by_institute": {
+   "climate-science": 1,
+   "cosmology": 1,
+   "molecular-biology": 1,
+   "neuralese-research": 17,
+   "particle-physics": 1,
+   "quantum-physics": 1
+  }
+ },
+ "knowledge_graph": {
+  "nodes": 6,
+  "edges": 5,
+  "by_type": {
+   "concept": 1,
+   "contradiction": 1,
+   "dataset": 0,
+   "entity": 0,
+   "equation": 1,
+   "evidence": 0,
+   "experiment": 1,
+   "hypothesis": 0,
+   "model": 0,
+   "observation": 0,
+   "theory": 2,
+   "uncertainty": 0
+  },
+  "by_epistemic": {
+   "observation": 2,
+   "prediction": 0,
+   "simulation": 1,
+   "speculation": 0,
+   "theory": 3
+  }
+ },
+ "competing_theories_dark_energy": [
+  "lambda-cdm",
+  "modified-gravity"
+ ],
+ "federation": [
+  {
+   "connector": "noaa",
+   "source": "NOAA / National Weather Service API (api.weather.gov)",
+   "license": "US Government public domain; attribution requested",
+   "access_policy": "public, no key; User-Agent required",
+   "rate_limit": "generous; retry-after honoured, single small query",
+   "observation_type": "observation",
+   "fetched_at": "2026-12-30T12:34:03Z",
+   "status": "PASS",
+   "http_status": 200,
+   "url": "https://api.weather.gov/points/38.8977,-77.0365",
+   "payload_bytes": 3921,
+   "payload_sha256": "33c7cdcfee2a88820b0c8d2113c3c32ec090316d24621b1795b8be59fd38fca9",
+   "payload_top_keys": [
+    "@context",
+    "geometry",
+    "id",
+    "properties",
+    "type"
+   ],
+   "sample": {
+    "gridId": "LWX",
+    "relativeLocation": "Washington"
+   }
+  },
+  {
+   "connector": "cern",
+   "source": "CERN Open Data portal API (opendata.cern.ch)",
+   "license": "CC0 / per-record license field must be checked before reuse",
+   "access_policy": "public, no key",
+   "rate_limit": "single small query",
+   "observation_type": "observation",
+   "fetched_at": "2026-12-30T12:34:04Z",
+   "status": "PASS",
+   "http_status": 200,
+   "url": "https://opendata.cern.ch/api/records/?size=1",
+   "payload_bytes": 21666,
+   "payload_sha256": "f722766e6a46b3449245537748b0e357453b649268885dcb99ed70ebf96d51a7",
+   "payload_top_keys": [
+    "aggregations",
+    "hits",
+    "links"
+   ],
+   "sample": {
+    "total": 82446,
+    "first_title": "LHC2010h_PbPb_VSD_139036"
+   }
+  },
+  {
+   "connector": "uniprot",
+   "source": "UniProt REST API (EBI, biological database)",
+   "license": "CC BY 4.0",
+   "access_policy": "public, no key",
+   "rate_limit": "single small query, size=1",
+   "observation_type": "observation",
+   "fetched_at": "2026-12-30T12:34:05Z",
+   "status": "PASS",
+   "http_status": 200,
+   "url": "https://rest.uniprot.org/uniprotkb/search?query=insulin%20AND%20organism_id:9606&size=1&format=json",
+   "payload_bytes": 154078,
+   "payload_sha256": "c0549dc217175292a70c3d57c72cafc50ceb781ba04b9c176e469248dab73502",
+   "payload_top_keys": [
+    "results"
+   ],
+   "sample": {
+    "accession": "P01308",
+    "protein": "Insulin"
+   }
+  },
+  {
+   "connector": "crossref",
+   "source": "Crossref REST API (academic repository metadata)",
+   "license": "metadata CC0; full texts per publisher",
+   "access_policy": "public, no key; polite pool via User-Agent",
+   "rate_limit": "single small query, rows=1",
+   "observation_type": "observation",
+   "fetched_at": "2026-12-30T12:34:07Z",
+   "status": "PASS",
+   "http_status": 200,
+   "url": "https://api.crossref.org/works?query=formal+verification&rows=1&select=DOI,title",
+   "payload_bytes": 288,
+   "payload_sha256": "1369b424b5d4b78386f57f77e6ea11379048890c95090c2b892fbf5eacc00a08",
+   "payload_top_keys": [
+    "message",
+    "message-type",
+    "message-version",
+    "status"
+   ],
+   "sample": {
+    "doi": "10.23943/princeton/9780691181301.003.0002",
+    "title": "Formal Methods"
+   }
+  },
+  {
+   "connector": "nasa",
+   "source": "NASA Open APIs (api.nasa.gov)",
+   "license": "public domain media unless noted; API key required",
+   "access_policy": "DEMO_KEY shared quota; personal key not held by NIRL",
+   "rate_limit": "DEMO_KEY heavily rate-limited",
+   "observation_type": "observation",
+   "fetched_at": "2026-12-30T12:34:17Z",
+   "status": "NOT_RUN",
+   "http_status": 503,
+   "reason": "HTTP 503 from source (rate limit / quota / unavailable); no data fabricated"
+  },
+  {
+   "connector": "esa",
+   "source": "ESA open data (no single keyless JSON API identified)",
+   "license": "per-mission; must verify before use",
+   "access_policy": "mission portals; no keyless API verified from this VM",
+   "rate_limit": "n/a",
+   "observation_type": "observation",
+   "fetched_at": "2026-12-30T12:34:20Z",
+   "status": "NOT_RUN",
+   "reason": "no keyless public API / credential not held; no data fabricated"
+  },
+  {
+   "connector": "materials-project",
+   "source": "Materials Project API (material database)",
+   "license": "CC BY 4.0 data; API key required",
+   "access_policy": "personal API key required; NIRL holds none",
+   "rate_limit": "key-based",
+   "observation_type": "observation",
+   "fetched_at": "2026-12-30T12:34:20Z",
+   "status": "NOT_RUN",
+   "reason": "no keyless public API / credential not held; no data fabricated"
+  }
+ ],
+ "labs": [
+  {
+   "lab": "quantum-research-lab",
+   "experiment": "chsh-singlet-simulation",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "S": -2.82531,
+    "abs_S": 2.82531,
+    "n_per_setting": 200000
+   },
+   "baseline": "classical bound |S|<=2; Tsirelson 2.828",
+   "falsification_condition": "|S|>2.828+3sigma => implementation bug; |S|<=2 => no violation",
+   "status": "PASS",
+   "limitations": [
+    "simulation of QM probabilities, not a Bell experiment"
+   ]
+  },
+  {
+   "lab": "physical-simulation-engine",
+   "experiment": "kepler-orbit-rk4",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "energy_drift": 1.0391687510491465e-13,
+    "angular_momentum_drift": 2.5424107263916085e-14,
+    "periods_approx": 3.183098861837907
+   },
+   "baseline": "analytic conservation E,L constant",
+   "falsification_condition": "drift>1e-6 => numerical result invalid",
+   "status": "PASS",
+   "limitations": [
+    "Newtonian point mass; no GR, no perturbations"
+   ]
+  },
+  {
+   "lab": "photonic-computing-lab",
+   "experiment": "double-slit-fringe-spacing",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "fringe_spacing_m": 0.005320000000000002,
+    "theory_m": 0.00532
+   },
+   "baseline": "theory lambda*L/d",
+   "falsification_condition": "spacing deviates >1% from theory",
+   "status": "PASS",
+   "limitations": [
+    "ideal coherent monochromatic simulation; no detector noise"
+   ]
+  },
+  {
+   "lab": "material-discovery-engine",
+   "experiment": "ising-2d-phase-transition",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "abs_magnetisation_T1.5": 0.9965277777777778,
+    "abs_magnetisation_T3.5": 0.041666666666666664
+   },
+   "baseline": "Onsager Tc=2.269: ordered below, disordered above",
+   "falsification_condition": "m(T<Tc) not >> m(T>Tc) => simulation/claim rejected",
+   "status": "PASS",
+   "limitations": [
+    "finite 24x24 lattice; critical exponents not estimated"
+   ]
+  },
+  {
+   "lab": "molecular-simulation-lab",
+   "experiment": "lennard-jones-minimum",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "r_min": 1.1224100000000001,
+    "U_min": -0.9999999225692624
+   },
+   "baseline": "analytic r_min=2^(1/6)=1.12246, U_min=-1",
+   "falsification_condition": "deviation >1e-3 => implementation rejected",
+   "status": "PASS",
+   "limitations": [
+    "pair potential only; no many-body/quantum effects"
+   ]
+  },
+  {
+   "lab": "biological-systems-lab",
+   "experiment": "logistic-growth-carrying-capacity",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "final_population": 99.99999999999858
+   },
+   "baseline": "analytic equilibrium K=100",
+   "falsification_condition": "final population deviates from K by >1%",
+   "status": "PASS",
+   "limitations": [
+    "deterministic toy model; no stochasticity, no real organism"
+   ]
+  },
+  {
+   "lab": "neuroscience-intelligence-lab",
+   "experiment": "lif-firing-rate",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "analytic_hz": 45.511961331341865,
+    "numeric_hz": 45.4
+   },
+   "baseline": "analytic LIF rate formula",
+   "falsification_condition": "numeric deviates >2% from analytic",
+   "status": "PASS",
+   "limitations": [
+    "single point neuron simulation; no cognition claim"
+   ]
+  },
+  {
+   "lab": "agi-research-observatory",
+   "experiment": "gridworld-qlearning-vs-random",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "learned_success": 1.0,
+    "random_success": 0.15
+   },
+   "baseline": "random policy baseline; optimal path length 10",
+   "falsification_condition": "learned not > random => learning claim rejected",
+   "status": "PASS",
+   "limitations": [
+    "toy gridworld; establishes nothing about AGI"
+   ]
+  },
+  {
+   "lab": "robotics-simulation-lab",
+   "experiment": "pd-control-critical-damping",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "overshoot": 0.0,
+    "settling_time_s": 1.169
+   },
+   "baseline": "analytic critically damped: zero overshoot, ~4/(zeta*wn)=0.8s",
+   "falsification_condition": "overshoot>1% or no settling => control claim rejected",
+   "status": "PASS",
+   "limitations": [
+    "linear double-integrator simulation; no hardware"
+   ]
+  },
+  {
+   "lab": "planetary-systems-lab",
+   "experiment": "kepler-third-law-consistency",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "T2_over_a3": [
+     1.0000000000000002,
+     0.9999999999999999,
+     1.0,
+     1.0,
+     1.0000000000000002,
+     1.0
+    ],
+    "max_deviation": 2.220446049250313e-16
+   },
+   "baseline": "T^2 = a^3 in AU/year units (solar mass)",
+   "falsification_condition": "deviation >1e-9 in simulation arithmetic",
+   "status": "PASS",
+   "limitations": [
+    "arithmetic consistency of inputs; not new observation"
+   ]
+  },
+  {
+   "lab": "astrophysics-observatory",
+   "experiment": "hubble-fit-method-validation",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "H0_true": 70.0,
+    "H0_fit": 69.86424120423086,
+    "se": 0.08600488194016696
+   },
+   "baseline": "known synthetic H0=70 km/s/Mpc",
+   "falsification_condition": "true H0 outside fit +-3se => method rejected",
+   "status": "PASS",
+   "limitations": [
+    "SYNTHETIC data: validates fitting method only, measures no real H0"
+   ]
+  },
+  {
+   "lab": "cosmology-research-engine",
+   "experiment": "lcdm-age-integral",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "age_gyr": 13.796344351525601,
+    "hubble_time_gyr": 14.507418397626111
+   },
+   "baseline": "published LCDM age ~13.8 Gyr for these parameters",
+   "falsification_condition": "age outside 13.5-14.1 Gyr => integration/params rejected",
+   "status": "PASS",
+   "limitations": [
+    "parameter-dependent simulation; not a measurement of the universe"
+   ]
+  },
+  {
+   "lab": "mathematical-discovery-lab",
+   "experiment": "goldbach-finite-check",
+   "observation_type": "simulation",
+   "evidence_level": "E1",
+   "result": {
+    "checked_even_up_to": 20000,
+    "counterexamples": [],
+    "epistemic": "numerical evidence, NOT a proof"
+   },
+   "baseline": "conjecture: every even n>2 is sum of two primes",
+   "falsification_condition": "one counterexample refutes; none found proves nothing",
+   "status": "PASS",
+   "limitations": [
+    "finite check only; formal proof absent (Lean/Z3 NOT_RUN)"
+   ]
+  }
+ ],
+ "compute": {
+  "cpu-local": {
+   "status": "PASS",
+   "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+   "machine": "x86_64",
+   "cpu_count": 4,
+   "python": "3.12.3"
+  },
+  "gpu-nvidia": {
+   "status": "NOT_RUN",
+   "detail": "NVIDIA GPU not present on this VM; no capability claimed"
+  },
+  "gpu-amd": {
+   "status": "NOT_RUN",
+   "detail": "AMD GPU/ROCm not present on this VM; no capability claimed"
+  },
+  "npu": {
+   "status": "NOT_RUN",
+   "detail": "no NPU runtime detected on this VM"
+  },
+  "fpga": {
+   "status": "NOT_RUN",
+   "detail": "no FPGA toolchain/device on this VM"
+  },
+  "photonic": {
+   "status": "NOT_RUN",
+   "detail": "no photonic research hardware"
+  },
+  "mobile-android": {
+   "status": "NOT_RUN",
+   "detail": "no physical Android device attached to this VM"
+  },
+  "cloud": {
+   "status": "NOT_RUN",
+   "detail": "no cloud credentials authorized for NIRL Omega runs"
+  },
+  "docker-sandbox": {
+   "status": "NOT_RUN",
+   "detail": "Docker not present on this VM; no capability claimed"
+  },
+  "lean4": {
+   "status": "NOT_RUN",
+   "detail": "Lean 4 not present on this VM; no capability claimed"
+  },
+  "cargo-rust": {
+   "status": "NOT_RUN",
+   "detail": "Rust/cargo not present on this VM; no capability claimed"
+  }
+ },
+ "governance": {
+  "allowed": true,
+  "blockers": [],
+  "gates": {
+   "research_ethics": "protocol + falsification + negative results preserved",
+   "human_subjects": "blocked without ethics approval record (NOT_RUN by default)",
+   "data_privacy": "no private data to external services; federation = public APIs only",
+   "licensing": "license recorded per target/dataset before use",
+   "biosafety": "wet-lab/biotech execution closed; sequence data analysis only",
+   "dual_use": "dual-use risk assessment required before security/bio publication",
+   "conflict_of_interest": "reviewer COI declaration; author cannot certify own work E4",
+   "publication_review": "independent review layer before public verdict",
+   "cybersecurity": "untrusted code fail-closed sandbox; credentials never mounted"
+  }
+ },
+ "not_run_labs": {
+  "formal-verification-network": "Lean 4 and Z3 not installed on this VM; no formal proof claimed",
+  "autonomous-agent-lab-live": "no live external agent environment authorized; gridworld sim only",
+  "wet-lab-biotechnology": "no wet lab, biosafety gate closed",
+  "telescope-observatory": "no telescope; federation data only",
+  "particle-collider": "no collider; CERN open data only",
+  "photonic-hardware": "no photonic hardware; wave-optics simulation only",
+  "semiconductor-fab": "no fab access",
+  "human-subject-studies": "no ethics approval record; not run"
+ },
+ "hypothesis_engine": {
+  "proposed": "omega-h1",
+  "epistemic": "speculation",
+  "certified": false,
+  "note": "AI proposer cannot certify; E4 needs unaffiliated party"
+ },
+ "ledger": {
+  "before": 30,
+  "appended": 21,
+  "after": 51,
+  "verify": {
+   "records": 51,
+   "valid": true,
+   "errors": [],
+   "head_hash": "dc1c9f2610def1fc1a65152d1b71343eb43d6f736c99a10907537957bc8d4a6a"
+  }
+ }
+}
