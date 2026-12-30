@@ -245,3 +245,158 @@ DATASETS: dict[str, Any] = {
     "evidence": ledger,
     "reports": reports,
 }
+
+
+# ------------------------------------------------------------- V3 additions
+# Read-only views over the same evidence files. Where no dedicated V3 data
+# exists yet (preregistrations, COI declarations, red-team exercises) the
+# status is reported as NOT_RUN instead of inventing rows.
+GRAPH_PATH = ROOT / "evidence" / "claim-graph-v3.json"
+PREREG_DIR = ROOT / "evidence" / "preregistrations"
+REVIEW_PATH = ROOT / "evidence" / "reviews-v3.json"
+
+
+def claims_v3() -> list[dict[str, Any]]:
+    """All 22 V2 claims migrated to ClaimV3 (missing fields stay None)."""
+    try:
+        from core.claim_intelligence.schema import migrate_v2_claims
+        return [c.to_dict() for c in migrate_v2_claims(claims())]
+    except Exception:  # core package unavailable: degrade, don't crash UI
+        return []
+
+
+def claim_graph() -> dict[str, Any]:
+    """Exported graph if present, else built in memory from evidence."""
+    data = _load_json(GRAPH_PATH, None)
+    if isinstance(data, dict) and data.get("nodes"):
+        return data
+    try:
+        from core.claim_intelligence.graph import build_from_repo
+        return build_from_repo(ROOT)
+    except Exception as exc:
+        return {"status": "NOT_RUN", "reason": f"graph unavailable: {exc}",
+                "nodes": [], "edges": [], "findings": {}, "counts": {}}
+
+
+def _claims_in(categories: set[str]) -> list[dict[str, Any]]:
+    return [c for c in claims() if c.get("claim_category") in categories]
+
+
+def mathematical_center() -> dict[str, Any]:
+    try:
+        from core.mathematical_engine.lean_backend import lean_capabilities
+        from core.mathematical_engine.symbolic import capabilities
+        caps, lean = capabilities(), lean_capabilities()
+    except Exception as exc:
+        caps, lean = {"error": str(exc)}, {"status": "NOT_RUN"}
+    math_claims = _claims_in({"mathematics", "physics"})
+    return {
+        "capabilities": caps,
+        "lean": lean,
+        "formal_proof_status": lean.get("status", "NOT_RUN"),
+        "claims": [{"claim_id": c["claim_id"], "repository": c["repository"],
+                    "verdict": c.get("verdict"), "category": c.get("claim_category"),
+                    "result": c.get("result")} for c in math_claims],
+        "note": "Symbolic reduction (SymPy) is labelled formal_proof only "
+                "for exact lhs-rhs=0; kernel-checked Lean proof is NOT_RUN "
+                "until lean is installed. Sampled checks are empirical.",
+    }
+
+
+def security_red_team() -> dict[str, Any]:
+    sec_claims = _claims_in({"security", "cryptography", "steganography"})
+    return {
+        "security": security(),
+        "claims": [{"claim_id": c["claim_id"], "repository": c["repository"],
+                    "verdict": c.get("verdict"), "category": c.get("claim_category"),
+                    "result": c.get("result")} for c in sec_claims],
+        "findings": findings(),
+        "red_team_exercises": {"status": "NOT_RUN",
+                               "reason": "no dedicated red-team exercise "
+                                         "records in evidence/ yet; findings "
+                                         "and security claims above are the "
+                                         "real current data"},
+    }
+
+
+def privacy_center() -> dict[str, Any]:
+    priv = [c for c in claims()
+            if c.get("claim_category") == "privacy"
+            or "privacy" in str(c.get("claim_title", "")).lower()
+            or "leakage" in str(c.get("claim_id", "")).lower()
+            or "anonym" in str(c.get("claim_title", "")).lower()]
+    rel_findings = [f for f in findings()
+                    if any(w in (f["title"] + f["repository"]).lower()
+                           for w in ("privacy", "token", "leak", "stego",
+                                     "universal-cognitive-bus"))]
+    return {
+        "claims": [{"claim_id": c["claim_id"], "repository": c["repository"],
+                    "verdict": c.get("verdict"), "result": c.get("result"),
+                    "limitations": c.get("limitations")} for c in priv],
+        "findings": rel_findings,
+        "dedicated_privacy_tests": {
+            "status": "NOT_RUN",
+            "reason": "no differential-privacy / membership-inference test "
+                      "records in the ledger yet; UCB rotation is assessed "
+                      "as obfuscation+redaction, not privacy (see FINDINGS)"},
+    }
+
+
+def reproduction_center() -> dict[str, Any]:
+    led = ledger()
+    gaps = {k: sum(1 for r in led if r.get(k) is None)
+            for k in ("commit_sha", "dataset_hash", "model_hash", "source_hash")}
+    reviewers = sorted({str(r.get("reviewer")) for r in led})
+    return {
+        "ledger_records": len(led),
+        "signed_records": sum(1 for r in led if r.get("signature")),
+        "status": dict(Counter(r.get("status", "?") for r in led)),
+        "evidence_levels": dict(Counter(r.get("evidence_level", "?") for r in led)),
+        "seeds": dict(Counter(str(r.get("random_seed")) for r in led)),
+        "missing_hash_counts": gaps,
+        "reviewers": reviewers,
+        "independent_reproduction": {
+            "status": "NOT_RUN" if all(str(r).startswith("nirl-lab") for r in reviewers) else "PARTIAL",
+            "reason": "every ledger record is reviewer=nirl-lab; no "
+                      "independent (E4) reproduction on record yet"
+                      if all(str(r).startswith("nirl-lab") for r in reviewers) else
+                      "non-lab reviewers present in ledger"},
+        "experiments": experiments(),
+    }
+
+
+def reviewer_portal() -> dict[str, Any]:
+    registry = _load_json(REVIEW_PATH, None)
+    if isinstance(registry, dict) and registry.get("reviewers"):
+        return {"status": "ACTIVE", **registry}
+    return {
+        "status": "NOT_RUN",
+        "reason": "no reviewer registrations / COI declarations on file "
+                  "(evidence/reviews-v3.json absent); all 22 claims carry "
+                  "reviewer=nirl-lab, i.e. author-side lab review only",
+        "claim_reviewers": dict(Counter(c.get("reviewer", "?") for c in claims())),
+        "policy": "COI declaration required ('none' is valid); author-run "
+                  "and conflicted reviews cap at E3; only independent "
+                  "conflict-free reproduction reaches E4. See docs/REVIEW-V3.md",
+        "disputes": [],
+    }
+
+
+def preregistration_center() -> dict[str, Any]:
+    files = sorted(PREREG_DIR.glob("*.json")) if PREREG_DIR.is_dir() else []
+    enforced = [c["claim_id"] for c in claims()
+                if str(c.get("evidence_level", "E0")) in ("E2", "E3", "E4")]
+    return {
+        "status": "ACTIVE" if files else "NOT_RUN",
+        "preregistrations_on_file": [f.name for f in files],
+        "claims_at_enforced_levels": enforced,
+        "rule": "E2/E3/E4 experiments are blocked (INVALID_RUN) without a "
+                "complete preregistration whose hash matches its content "
+                "and whose timestamp predates the experiment",
+        "reason": None if files else
+                  "no preregistrations registered yet; current claims are "
+                  "E0/E1 so nothing is retroactively invalidated",
+    }
+
+
+DATASETS["claims_v3"] = claims_v3

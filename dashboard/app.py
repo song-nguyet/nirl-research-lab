@@ -24,6 +24,7 @@ from dashboard import data
 
 app = FastAPI(title="NIRL Dashboard V2", version="2.0.0")
 
+# V2's 10 views, unchanged (tests/test_dashboard_v2.py pins this list).
 VIEWS = [
     ("/", "Overview"), ("/repositories", "Repository Explorer"),
     ("/claims", "Claim Registry"), ("/findings", "Audit Findings"),
@@ -31,6 +32,19 @@ VIEWS = [
     ("/evidence", "Evidence Ledger"), ("/security", "Security Center"),
     ("/reports", "Reports"), ("/settings", "System Settings"),
 ]
+
+# V3 additions: 10 + 7 = 17 views. Views without dedicated data yet render
+# an explicit NOT_RUN status over the real claims/ledger data.
+VIEWS_V3 = [
+    ("/claim-graph", "Claim Graph"),
+    ("/mathematical", "Mathematical Center"),
+    ("/red-team", "Security Red Team"),
+    ("/privacy", "Privacy Center"),
+    ("/reproduction", "Reproduction Center"),
+    ("/reviewers", "Reviewer Portal"),
+    ("/preregistration", "Preregistration Center"),
+]
+ALL_VIEWS = VIEWS + VIEWS_V3
 
 
 def require_token(authorization: str | None = Header(default=None)) -> None:
@@ -81,7 +95,7 @@ def _counts_chart(title: str, counts: dict[str, int], kind: str = "bar") -> str:
 
 # --------------------------------------------------------------------- HTML
 def _layout(title: str, body: str) -> str:
-    nav = " · ".join(f'<a href="{href}">{escape(name)}</a>' for href, name in VIEWS)
+    nav = " · ".join(f'<a href="{href}">{escape(name)}</a>' for href, name in ALL_VIEWS)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NIRL — {escape(title)}</title>
@@ -277,7 +291,7 @@ def evidence_view(q: str = "", status: str = "") -> str:
                         {"status": status})
     links = "".join(
         f'<li><a href="/evidence/{escape(r["experiment_id"])}">'
-        f'{escape(r["experiment_id"])}</a> {escape(r["claim_id"])} '
+        f'{escape(r["experiment_id"])}</a> {escape(str(r.get("claim_id") or "—"))} '
         f'{escape(str(r["record_hash"])[:16])}…</li>' for r in rows)
     sec = data.security()
     head = (f'<p>Records: {sec["ledger_records"]} · signed: '
@@ -336,6 +350,109 @@ def settings_view() -> str:
             "environment (see .env.example) before exposing beyond localhost; "
             "restart to apply. Data sources are read-only files under the repo.</p>")
     return _layout("System Settings", body)
+
+
+# ------------------------------------------------------------ V3 views (7)
+def _json_block(payload: Any) -> str:
+    return f"<pre>{escape(json.dumps(payload, indent=2, ensure_ascii=False, default=str))}</pre>"
+
+
+@app.get("/claim-graph", response_class=HTMLResponse)
+def claim_graph_view(q: str = "") -> str:
+    graph = data.claim_graph()
+    findings = graph.get("findings", {})
+    counts = graph.get("counts", {})
+    chart = _counts_chart("Nodes by type", counts.get("nodes_by_type", {}))
+    rows = _filter([n for n in graph.get("nodes", []) if n.get("type") == "claim"], q)
+    summary = {k: (len(v) if isinstance(v, list) else v)
+               for k, v in findings.items()}
+    body = (_search_form("/claim-graph", q, {}, {}) + chart
+            + f"<p>Nodes: {counts.get('nodes', 0)} · edges: {counts.get('edges', 0)} "
+              f"· source: evidence/claim-graph-v3.json / claims+ledger</p>"
+            + "<h3>Traceability findings</h3>" + _json_block(summary)
+            + _json_block(findings.get("missing_field_counts", {}))
+            + "<h3>Claim nodes</h3>"
+            + _table(rows, ["key", "repository", "status", "verdict",
+                            "evidence_level", "missing_fields"]))
+    return _layout("Claim Graph", body)
+
+
+@app.get("/mathematical", response_class=HTMLResponse)
+def mathematical_view() -> str:
+    center = data.mathematical_center()
+    body = (f"<p>Formal (Lean kernel-checked) proof status: "
+            f"<b>{escape(str(center['formal_proof_status']))}</b> — "
+            f"{escape(str(center['note']))}</p>"
+            + _json_block({"capabilities": center["capabilities"],
+                           "lean": center["lean"]})
+            + "<h3>Mathematics / physics claims</h3>"
+            + _table(center["claims"],
+                     ["claim_id", "repository", "category", "verdict", "result"]))
+    return _layout("Mathematical Center", body)
+
+
+@app.get("/red-team", response_class=HTMLResponse)
+def red_team_view() -> str:
+    center = data.security_red_team()
+    rt = center["red_team_exercises"]
+    body = (f"<p>Red-team exercises: <b>{escape(rt['status'])}</b> — "
+            f"{escape(rt['reason'])}</p>"
+            + _counts_chart("Findings by severity",
+                            center["security"]["findings_by_severity"])
+            + "<h3>Security / crypto / stego claims</h3>"
+            + _table(center["claims"],
+                     ["claim_id", "repository", "category", "verdict", "result"])
+            + "<h3>Findings</h3>"
+            + _table(center["findings"],
+                     ["finding_id", "severity", "repository", "title"]))
+    return _layout("Security Red Team", body)
+
+
+@app.get("/privacy", response_class=HTMLResponse)
+def privacy_view() -> str:
+    center = data.privacy_center()
+    tests = center["dedicated_privacy_tests"]
+    body = (f"<p>Dedicated privacy tests: <b>{escape(tests['status'])}</b> — "
+            f"{escape(tests['reason'])}</p>"
+            + "<h3>Privacy-related claims</h3>"
+            + _table(center["claims"],
+                     ["claim_id", "repository", "verdict", "result", "limitations"])
+            + "<h3>Related findings</h3>"
+            + _table(center["findings"],
+                     ["finding_id", "severity", "repository", "title"]))
+    return _layout("Privacy Center", body)
+
+
+@app.get("/reproduction", response_class=HTMLResponse)
+def reproduction_view() -> str:
+    center = data.reproduction_center()
+    indep = center["independent_reproduction"]
+    body = (f"<p>Independent reproduction: <b>{escape(indep['status'])}</b> — "
+            f"{escape(indep['reason'])}</p>"
+            + _counts_chart("Evidence levels", center["evidence_levels"])
+            + _json_block({k: center[k] for k in (
+                "ledger_records", "signed_records", "status", "seeds",
+                "missing_hash_counts", "reviewers")})
+            + _table(center["experiments"],
+                     ["experiment_id", "claim_id", "status", "evidence_level",
+                      "random_seed", "timestamp", "signed"]))
+    return _layout("Reproduction Center", body)
+
+
+@app.get("/reviewers", response_class=HTMLResponse)
+def reviewers_view() -> str:
+    portal = data.reviewer_portal()
+    body = (f"<p>Status: <b>{escape(str(portal.get('status')))}</b></p>"
+            + _json_block(portal))
+    return _layout("Reviewer Portal", body)
+
+
+@app.get("/preregistration", response_class=HTMLResponse)
+def preregistration_view() -> str:
+    center = data.preregistration_center()
+    body = (f"<p>Status: <b>{escape(str(center['status']))}</b></p>"
+            + _json_block(center))
+    return _layout("Preregistration Center", body)
 
 
 # ---------------------------------------------------------------------- API
@@ -448,6 +565,48 @@ def api_chart(name: str) -> dict[str, Any]:
                             detail=f"unknown chart; choose from {sorted(series)}")
     counts = series[name]
     return {"chart": name, "labels": list(counts), "values": list(counts.values())}
+
+
+# ------------------------------------------------------------- V3 API (new)
+@app.get("/api/claims-v3", dependencies=[Depends(require_token)])
+def api_claims_v3(q: str = "", status: str = "", verdict: str = "") -> JSONResponse:
+    return JSONResponse(_filter(data.claims_v3(), q, status=status,
+                                verdict=verdict))
+
+
+@app.get("/api/claim-graph", dependencies=[Depends(require_token)])
+def api_claim_graph() -> dict[str, Any]:
+    return data.claim_graph()
+
+
+@app.get("/api/mathematical", dependencies=[Depends(require_token)])
+def api_mathematical() -> dict[str, Any]:
+    return data.mathematical_center()
+
+
+@app.get("/api/red-team", dependencies=[Depends(require_token)])
+def api_red_team() -> dict[str, Any]:
+    return data.security_red_team()
+
+
+@app.get("/api/privacy", dependencies=[Depends(require_token)])
+def api_privacy() -> dict[str, Any]:
+    return data.privacy_center()
+
+
+@app.get("/api/reproduction", dependencies=[Depends(require_token)])
+def api_reproduction() -> dict[str, Any]:
+    return data.reproduction_center()
+
+
+@app.get("/api/reviewers", dependencies=[Depends(require_token)])
+def api_reviewers() -> dict[str, Any]:
+    return data.reviewer_portal()
+
+
+@app.get("/api/preregistration", dependencies=[Depends(require_token)])
+def api_preregistration() -> dict[str, Any]:
+    return data.preregistration_center()
 
 
 @app.get("/api/export/{dataset}.{fmt}", dependencies=[Depends(require_token)])

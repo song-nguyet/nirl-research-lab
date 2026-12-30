@@ -375,6 +375,52 @@ def create_app(db_url: str | None = None, api_token: str | None = None,
             raise _not_found(f"report {report_id}")
         return svc.report_out(report, include_content=True)
 
+    # ------------------------------------------------- V3 claim intelligence
+    # Additive only: the 20 V2 endpoints above are unchanged. Imports are
+    # lazy so a broken optional dependency cannot stop the V2 API booting.
+    def _repo_root() -> Path:
+        return Path(__file__).resolve().parents[2]
+
+    @app.get("/api/v1/claims-v3", tags=["claims-v3"])
+    def list_claims_v3():
+        """evidence/claims.json migrated to ClaimV3 (read-only)."""
+        import json as _json
+
+        from core.claim_intelligence.schema import migrate_v2_claims
+        evidence = Path(os.environ.get(
+            "NIRL_EVIDENCE_DIR", _repo_root() / "evidence"))
+        try:
+            v2 = _json.loads((evidence / "claims.json").read_text(
+                encoding="utf-8"))
+        except (OSError, ValueError):
+            raise _not_found("claims.json")
+        items = [c.to_dict() for c in migrate_v2_claims(
+            v2 if isinstance(v2, list) else v2.get("claims", []))]
+        return {"items": items, "total": len(items), "schema_version": "3.0"}
+
+    @app.get("/api/v1/claim-graph", tags=["claims-v3"])
+    def get_claim_graph():
+        """Claim graph W1 (exported file if present, else built in memory)."""
+        import json as _json
+
+        evidence = Path(os.environ.get(
+            "NIRL_EVIDENCE_DIR", _repo_root() / "evidence"))
+        exported = evidence / "claim-graph-v3.json"
+        if exported.exists():
+            try:
+                return _json.loads(exported.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
+        from core.claim_intelligence.graph import build_from_repo
+        return build_from_repo(_repo_root())
+
+    @app.get("/api/v1/mathematical/capabilities", tags=["claims-v3"])
+    def mathematical_capabilities():
+        """SymPy/mpmath/Lean availability; Lean absent means NOT_RUN."""
+        from core.mathematical_engine.lean_backend import lean_capabilities
+        from core.mathematical_engine.symbolic import capabilities
+        return {"symbolic": capabilities(), "lean": lean_capabilities()}
+
     return app
 
 
