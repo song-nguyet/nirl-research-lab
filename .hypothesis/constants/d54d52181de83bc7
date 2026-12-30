@@ -1,0 +1,4 @@
+# file: /home/hatch/workspace/nirl/repo/benchmarks/holoneuralese/hrr_suite.py
+# hypothesis_version: 6.179.0
+
+[1e-12, 0.05, 256, 1024, 4096, 'binding_unbinding', 'bit_recovery_rate', 'capacity', 'cosine_vs_b', 'cosine_vs_c', 'cover_cosine', 'crosstalk', 'd', 'inversion', 'kept_branch_cosine', 'mean_cosine', 'min_cosine', 'redaction', 'stego', 'top1_by_k']
