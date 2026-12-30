@@ -1,0 +1,23 @@
+[
+  "tests/test_nirl.py::test_aead_roundtrip",
+  "tests/test_nirl.py::test_claim_registry",
+  "tests/test_nirl.py::test_crypto_rfc_vectors",
+  "tests/test_nirl.py::test_dashboard_api",
+  "tests/test_nirl.py::test_ed25519_rfc8032",
+  "tests/test_nirl.py::test_experiment_runner_and_compare",
+  "tests/test_nirl.py::test_hrr_capacity_and_redaction",
+  "tests/test_nirl.py::test_ledger_chain_and_tamper",
+  "tests/test_nirl.py::test_ledger_pass_requires_result",
+  "tests/test_nirl.py::test_manifest_and_secrets",
+  "tests/test_nirl.py::test_math_auditor",
+  "tests/test_nirl.py::test_mean_ci_contains_mean",
+  "tests/test_nirl.py::test_metrics_and_benchmark",
+  "tests/test_nirl.py::test_mitm_and_fuzz",
+  "tests/test_nirl.py::test_mitm_unauthenticated_handshake",
+  "tests/test_nirl.py::test_rfc5869",
+  "tests/test_nirl.py::test_rfc7748",
+  "tests/test_nirl.py::test_rfc8439",
+  "tests/test_nirl.py::test_stego_spread_spectrum",
+  "tests/test_nirl.py::test_surgical_redaction",
+  "tests/test_nirl.py::test_ucb_attacks"
+]
