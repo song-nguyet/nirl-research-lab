@@ -1,0 +1,4 @@
+# file: /home/hatch/workspace/nirl/repo/benchmarks/universal_cognitive_bus/ucb_suite.py
+# hypothesis_version: 6.179.0
+
+[0.01, 1.0, 1.5, 512, 'adaptive', 'gram_attack', 'identification_rate', 'n_known_pairs', 'n_query', 'noise_probe', 'note', 'per_seed', 'q_recovery_error', 'random_baseline', 'sigma']
