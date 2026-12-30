@@ -16,7 +16,7 @@ REQUIRED_FIELDS = ["experiment_id","claim_id","repository","commit_sha","source_
     "environment","hardware","software_versions","dataset_hash","model_hash","command",
     "random_seed","timestamp","raw_result","log_hash","evidence_level","status",
     "reviewer","limitations"]
-STATUSES = {"PASS","FAIL","INCONCLUSIVE","NOT_RUN"}
+STATUSES = {"PASS","FAIL","INCONCLUSIVE","NOT_RUN","NOT_TESTABLE_YET","INVALID_RUN"}  # V3 spec 5.1
 LEVELS = {"E0","E1","E2","E3","E4"}
 
 def canonical(obj) -> bytes:

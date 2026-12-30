@@ -1,0 +1,2728 @@
+{
+  "schema": "nirl-claim-graph-v3",
+  "generated_at": "2026-12-30T11:19:17Z",
+  "node_types": [
+    "claim",
+    "repo",
+    "commit",
+    "source_file",
+    "test",
+    "protocol",
+    "dataset",
+    "model",
+    "experiment",
+    "evidence",
+    "verdict"
+  ],
+  "counts": {
+    "nodes": 146,
+    "edges": 227,
+    "nodes_by_type": {
+      "claim": 22,
+      "repo": 14,
+      "commit": 14,
+      "test": 4,
+      "protocol": 14,
+      "verdict": 22,
+      "experiment": 24,
+      "evidence": 24,
+      "dataset": 4,
+      "model": 4
+    }
+  },
+  "nodes": [
+    {
+      "id": "claim:ADS-MERA-ENERGY",
+      "type": "claim",
+      "key": "ADS-MERA-ENERGY",
+      "repository": "ads-cft-neuralese",
+      "status": "FAIL",
+      "verdict": "REJECTED",
+      "evidence_level": "E1",
+      "original_claim": "MERA/holographic compression beats classical baselines at equal budget",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:AXIOM-RMT-FALSE-ALARM",
+      "type": "claim",
+      "key": "AXIOM-RMT-FALSE-ALARM",
+      "repository": "axiom-latentshark",
+      "status": "FAIL",
+      "verdict": "REJECTED",
+      "evidence_level": "E1",
+      "original_claim": "RMT radar detects signal without false alarms on benign traffic",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:HOLO-CAPACITY",
+      "type": "claim",
+      "key": "HOLO-CAPACITY",
+      "repository": "holoneuralese",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "HoloNeuralese capsule Top-1 >=95% near K=d/21 (d=1024,K=48)",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:HOLO-STEGO-FIREWALL",
+      "type": "claim",
+      "key": "HOLO-STEGO-FIREWALL",
+      "repository": "holoneuralese",
+      "status": "FAIL",
+      "verdict": "REJECTED",
+      "evidence_level": "E1",
+      "original_claim": "Stego firewall blocks hidden channels",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:JEPA-SJ1-SJ3",
+      "type": "claim",
+      "key": "JEPA-SJ1-SJ3",
+      "repository": "jepa-neuralese",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "SJ-1 whitened predictor singular values = canonical correlations; SJ-3 predictor",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:JEPA-SJ5-PLANNING",
+      "type": "claim",
+      "key": "JEPA-SJ5-PLANNING",
+      "repository": "jepa-neuralese",
+      "status": "INCONCLUSIVE",
+      "verdict": "INCONCLUSIVE",
+      "evidence_level": "E1",
+      "original_claim": "SJ-5 spectral planner beats MLP-MPC at long horizon",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:JKO-BRIDGE-TOP1",
+      "type": "claim",
+      "key": "JKO-BRIDGE-TOP1",
+      "repository": "jko-neuralese",
+      "status": "INCONCLUSIVE",
+      "verdict": "INCONCLUSIVE",
+      "evidence_level": "E1",
+      "original_claim": "Cross-family embedding bridge Top-1 99.75% held-out (3 LLMs)",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:JKO-LEAKAGE",
+      "type": "claim",
+      "key": "JKO-LEAKAGE",
+      "repository": "jko-neuralese",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "Bridge output does not anonymize embeddings",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:JKO-RELAY-30",
+      "type": "claim",
+      "key": "JKO-RELAY-30",
+      "repository": "jko-neuralese",
+      "status": "INCONCLUSIVE",
+      "verdict": "INCONCLUSIVE",
+      "evidence_level": "E1",
+      "original_claim": "30-layer relay retains 33.33% identity",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:KOOPMAN-EDMD",
+      "type": "claim",
+      "key": "KOOPMAN-EDMD",
+      "repository": "koopman-neuralese",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "EDMD recovers Koopman eigenvalues and predicts held-out trajectories",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:POCKET-APK-DEVICE",
+      "type": "claim",
+      "key": "POCKET-APK-DEVICE",
+      "repository": "neuralese-pocket-lab",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN",
+      "evidence_level": "E0",
+      "original_claim": "Shipped APK on-device behaviour (permissions, key storage, WebView bridge)",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:POCKET-RFC-VECTORS",
+      "type": "claim",
+      "key": "POCKET-RFC-VECTORS",
+      "repository": "neuralese-pocket-lab",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "Public RFC vectors pass and AEAD tampering is rejected",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:QFI-FORMULA",
+      "type": "claim",
+      "key": "QFI-FORMULA",
+      "repository": "quantum-fisher-neuralese",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "Quantum Fisher information formula (phase encoding, dephasing)",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:QFI-GAIN-ARTIFACT",
+      "type": "claim",
+      "key": "QFI-GAIN-ARTIFACT",
+      "repository": "quantum-fisher-neuralese",
+      "status": "FAIL",
+      "verdict": "REJECTED",
+      "evidence_level": "E1",
+      "original_claim": "Huge QFI 'gain' ratio is a floor artifact",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:SDK-AUTH-DEFAULT",
+      "type": "claim",
+      "key": "SDK-AUTH-DEFAULT",
+      "repository": "neuralese-sdk",
+      "status": "FAIL",
+      "verdict": "REJECTED",
+      "evidence_level": "E1",
+      "original_claim": "NTP v0.4 Python handshake is authenticated by default",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:SDK-CRYPTO-RFC",
+      "type": "claim",
+      "key": "SDK-CRYPTO-RFC",
+      "repository": "neuralese-sdk",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "NTP v0.4 crypto primitives match RFC 7748/8439/5869",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:SHEAF-HEYTING-729",
+      "type": "claim",
+      "key": "SHEAF-HEYTING-729",
+      "repository": "sheaf-neuralese",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "Heyting algebra core + sheaf gluing consistency",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:STEGO-SSPJ-CORE",
+      "type": "claim",
+      "key": "STEGO-SSPJ-CORE",
+      "repository": "neuralese-stego-sspj",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "STMS hides 16 bits/packet at 100% secret acc; SSPJ hard clamp -> chance/0 bits, ",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:STEGO-STEALTH-UTILITY",
+      "type": "claim",
+      "key": "STEGO-STEALTH-UTILITY",
+      "repository": "neuralese-stego-sspj",
+      "status": "FAIL",
+      "verdict": "REJECTED",
+      "evidence_level": "E1",
+      "original_claim": "STMS invisible to monitor; SSPJ utility 97.8% generally",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:TOPOS-HEYTING-OMEGA",
+      "type": "claim",
+      "key": "TOPOS-HEYTING-OMEGA",
+      "repository": "category-topos-neuralese",
+      "status": "PASS",
+      "verdict": "CONFIRMED",
+      "evidence_level": "E1",
+      "original_claim": "Heyting/topos logic: subobject classifier Omega=3-chain",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:UCB-PRIVACY",
+      "type": "claim",
+      "key": "UCB-PRIVACY",
+      "repository": "universal-cognitive-bus",
+      "status": "FAIL",
+      "verdict": "REJECTED",
+      "evidence_level": "E1",
+      "original_claim": "UCB rotation+noise protects token privacy from the cloud",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "claim:YM-RG-LOWPASS",
+      "type": "claim",
+      "key": "YM-RG-LOWPASS",
+      "repository": "yang-mills-rg-neuralese",
+      "status": "FAIL",
+      "verdict": "REJECTED",
+      "evidence_level": "E1",
+      "original_claim": "RG flow does nontrivial Yang-Mills renormalisation beyond low-pass filtering",
+      "missing_fields": [
+        "source_file",
+        "source_line",
+        "author",
+        "hypothesis",
+        "assumptions",
+        "scope",
+        "primary_metric",
+        "secondary_metrics",
+        "negative_control",
+        "ablation_plan",
+        "falsification_condition",
+        "dataset_hash",
+        "model_hash",
+        "random_seed_plan",
+        "statistical_plan",
+        "compute_budget"
+      ]
+    },
+    {
+      "id": "commit:0f7b36e5ef3eb5cbe8dfe6de289a2290d7538022",
+      "type": "commit",
+      "key": "0f7b36e5ef3eb5cbe8dfe6de289a2290d7538022",
+      "repository": "category-topos-neuralese"
+    },
+    {
+      "id": "commit:1e70b7733c61761ada97c94e51e9e9d0d1754cf3",
+      "type": "commit",
+      "key": "1e70b7733c61761ada97c94e51e9e9d0d1754cf3",
+      "repository": "ads-cft-neuralese"
+    },
+    {
+      "id": "commit:2db3aa2d6871a87ddae1c2d123889b50476b3925",
+      "type": "commit",
+      "key": "2db3aa2d6871a87ddae1c2d123889b50476b3925",
+      "repository": "neuralese-sdk"
+    },
+    {
+      "id": "commit:48c427101d109414efa7862269477456a4150c63",
+      "type": "commit",
+      "key": "48c427101d109414efa7862269477456a4150c63",
+      "repository": "jepa-neuralese"
+    },
+    {
+      "id": "commit:641a9e5e77fb17108b50df509eb36aa6075356bf",
+      "type": "commit",
+      "key": "641a9e5e77fb17108b50df509eb36aa6075356bf",
+      "repository": "sheaf-neuralese"
+    },
+    {
+      "id": "commit:7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50",
+      "type": "commit",
+      "key": "7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50",
+      "repository": "neuralese-pocket-lab"
+    },
+    {
+      "id": "commit:8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4",
+      "type": "commit",
+      "key": "8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4",
+      "repository": "universal-cognitive-bus"
+    },
+    {
+      "id": "commit:909a28747163932c61a4cfc17bf28f8d91887565",
+      "type": "commit",
+      "key": "909a28747163932c61a4cfc17bf28f8d91887565",
+      "repository": "yang-mills-rg-neuralese"
+    },
+    {
+      "id": "commit:b405d9e8101e37f68d4d6c2908fc5a9418854b6c",
+      "type": "commit",
+      "key": "b405d9e8101e37f68d4d6c2908fc5a9418854b6c",
+      "repository": "holoneuralese"
+    },
+    {
+      "id": "commit:cbc0a249f02edeb6dbaf3a82d02cac1f4c4e837e",
+      "type": "commit",
+      "key": "cbc0a249f02edeb6dbaf3a82d02cac1f4c4e837e",
+      "repository": "koopman-neuralese"
+    },
+    {
+      "id": "commit:d87c57ea43494e88f122b6ef9ac323b89800c816",
+      "type": "commit",
+      "key": "d87c57ea43494e88f122b6ef9ac323b89800c816",
+      "repository": "jko-neuralese"
+    },
+    {
+      "id": "commit:ec29a1bde223a1572a0e5159ba18c53b486a9739",
+      "type": "commit",
+      "key": "ec29a1bde223a1572a0e5159ba18c53b486a9739",
+      "repository": "axiom-latentshark"
+    },
+    {
+      "id": "commit:ef11621540e978c195d903ed5cf3718e622e3fff",
+      "type": "commit",
+      "key": "ef11621540e978c195d903ed5cf3718e622e3fff",
+      "repository": "neuralese-stego-sspj"
+    },
+    {
+      "id": "commit:f52f5b157cc347343a1feabb4d8ace20a78bcbf6",
+      "type": "commit",
+      "key": "f52f5b157cc347343a1feabb4d8ace20a78bcbf6",
+      "repository": "quantum-fisher-neuralese"
+    },
+    {
+      "id": "dataset:20d57ff483579e2d9d6051f6f4d61583a3c4b547576eacbc1dd7c27cc7ca1869",
+      "type": "dataset",
+      "key": "20d57ff483579e2d9d6051f6f4d61583a3c4b547576eacbc1dd7c27cc7ca1869"
+    },
+    {
+      "id": "dataset:6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973",
+      "type": "dataset",
+      "key": "6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973"
+    },
+    {
+      "id": "dataset:810f28f16814dfaeb8b17fc20a03d5407cd4306b32e7d1abca681e98f06cd336",
+      "type": "dataset",
+      "key": "810f28f16814dfaeb8b17fc20a03d5407cd4306b32e7d1abca681e98f06cd336"
+    },
+    {
+      "id": "dataset:9cf95f8733ed19dee54314575edc420ed1350954ee3b8440a9db732637c50fce",
+      "type": "dataset",
+      "key": "9cf95f8733ed19dee54314575edc420ed1350954ee3b8440a9db732637c50fce"
+    },
+    {
+      "id": "evidence:13d0fff4afb6e6e2d3f830b5b1077057c3a16bddb8a7156445961eb8c4495b45",
+      "type": "evidence",
+      "key": "13d0fff4afb6e6e2d3f830b5b1077057c3a16bddb8a7156445961eb8c4495b45",
+      "experiment_id": "acec3284e32d48bd",
+      "signed": true
+    },
+    {
+      "id": "evidence:350026271730450e770b01a9de2f52da5c43d29d58b743218ba4c7b3e8e6fe7f",
+      "type": "evidence",
+      "key": "350026271730450e770b01a9de2f52da5c43d29d58b743218ba4c7b3e8e6fe7f",
+      "experiment_id": "40c4f37e7bdf4198",
+      "signed": true
+    },
+    {
+      "id": "evidence:352622e340d712600dbdbc2a059b2a70333b56a273d89fe524d22ad7b1bcf618",
+      "type": "evidence",
+      "key": "352622e340d712600dbdbc2a059b2a70333b56a273d89fe524d22ad7b1bcf618",
+      "experiment_id": "27da8e3be3234fe6",
+      "signed": true
+    },
+    {
+      "id": "evidence:3797beefa12a3258f6c8249181f55c8751267d52f1c476815e1363211f34d469",
+      "type": "evidence",
+      "key": "3797beefa12a3258f6c8249181f55c8751267d52f1c476815e1363211f34d469",
+      "experiment_id": "v3-jepa-heldout-synthetic-e1",
+      "signed": true
+    },
+    {
+      "id": "evidence:39767199d7bc93c8727c3da0e29ff0a42975ca77a0faea757abd7c3958fa3f52",
+      "type": "evidence",
+      "key": "39767199d7bc93c8727c3da0e29ff0a42975ca77a0faea757abd7c3958fa3f52",
+      "experiment_id": "v3-ucb-privacy-attacks-e1",
+      "signed": true
+    },
+    {
+      "id": "evidence:3a8c7c025749ba220cd3f2bf6fe60d80b6ac73771c1442e63b19f73ceb8f7fa1",
+      "type": "evidence",
+      "key": "3a8c7c025749ba220cd3f2bf6fe60d80b6ac73771c1442e63b19f73ceb8f7fa1",
+      "experiment_id": "28d19c920fe74dcd",
+      "signed": true
+    },
+    {
+      "id": "evidence:3dce4354e8a0fd1306131f23a6764ad6a743e91cc27b056b9e0001f4366dd13a",
+      "type": "evidence",
+      "key": "3dce4354e8a0fd1306131f23a6764ad6a743e91cc27b056b9e0001f4366dd13a",
+      "experiment_id": "730e137c751e4b88",
+      "signed": true
+    },
+    {
+      "id": "evidence:3e6ed44b6379eae69953b9d0230820a6205de21e11dc3bbf7de6cc36657f0857",
+      "type": "evidence",
+      "key": "3e6ed44b6379eae69953b9d0230820a6205de21e11dc3bbf7de6cc36657f0857",
+      "experiment_id": "51bd4091ed8f44b2",
+      "signed": true
+    },
+    {
+      "id": "evidence:7893adf5b8bc02e0670012b319ca74fc004f7d3083a0ed7fde7aea62a5000d65",
+      "type": "evidence",
+      "key": "7893adf5b8bc02e0670012b319ca74fc004f7d3083a0ed7fde7aea62a5000d65",
+      "experiment_id": "758955b3d5764b17",
+      "signed": true
+    },
+    {
+      "id": "evidence:7cea33613fea2250600ec4f969a7a667bc25d0d0f2859217b22291848fab5a06",
+      "type": "evidence",
+      "key": "7cea33613fea2250600ec4f969a7a667bc25d0d0f2859217b22291848fab5a06",
+      "experiment_id": "v3-holo-anchor-alignment-e2",
+      "signed": true
+    },
+    {
+      "id": "evidence:885b4bd5b4bcd535109a5814ef060e81f54f82addff6031925a8eef85cff1ae3",
+      "type": "evidence",
+      "key": "885b4bd5b4bcd535109a5814ef060e81f54f82addff6031925a8eef85cff1ae3",
+      "experiment_id": "5d45b3315ae44191",
+      "signed": true
+    },
+    {
+      "id": "evidence:8b791c50c7603d59ab77b2e4d742df62ce9aeed3715cc042240307ecd6a8e647",
+      "type": "evidence",
+      "key": "8b791c50c7603d59ab77b2e4d742df62ce9aeed3715cc042240307ecd6a8e647",
+      "experiment_id": "af62ce37e5ab4905",
+      "signed": true
+    },
+    {
+      "id": "evidence:912dbe0fe20014edf98709aedf35f38a0fb7379d2a1d96d59cb85a4ed5cf6b23",
+      "type": "evidence",
+      "key": "912dbe0fe20014edf98709aedf35f38a0fb7379d2a1d96d59cb85a4ed5cf6b23",
+      "experiment_id": "v3-ntp-protocol-sim-e1",
+      "signed": true
+    },
+    {
+      "id": "evidence:96b04ac8ae54f1ddb7d937b4bdee6aa4c8181b2e672d356efbc3d1e0aa664c62",
+      "type": "evidence",
+      "key": "96b04ac8ae54f1ddb7d937b4bdee6aa4c8181b2e672d356efbc3d1e0aa664c62",
+      "experiment_id": "330803ba65fe4077",
+      "signed": true
+    },
+    {
+      "id": "evidence:ae2e592806bc77e3311737bf85a2eca8d15ac7267b879be856d1199d7cf12395",
+      "type": "evidence",
+      "key": "ae2e592806bc77e3311737bf85a2eca8d15ac7267b879be856d1199d7cf12395",
+      "experiment_id": "v3-ntp-rfc-vectors-e1",
+      "signed": true
+    },
+    {
+      "id": "evidence:b7fb1de5a9cbdd0112238d811a86dcb26ac64b0c149aac01f5fa2a00075b5b24",
+      "type": "evidence",
+      "key": "b7fb1de5a9cbdd0112238d811a86dcb26ac64b0c149aac01f5fa2a00075b5b24",
+      "experiment_id": "7d990603e51f4bc5",
+      "signed": true
+    },
+    {
+      "id": "evidence:be083b36bff51a74ff06bfbaa8954d67d2c4939a5e99208695067390b42e6b0b",
+      "type": "evidence",
+      "key": "be083b36bff51a74ff06bfbaa8954d67d2c4939a5e99208695067390b42e6b0b",
+      "experiment_id": "v3-ntp-original-path-not-run",
+      "signed": true
+    },
+    {
+      "id": "evidence:bef40ceb986797de2ed864eb72434a9b8cb06cfc402ad2554bc083bcb6db79d1",
+      "type": "evidence",
+      "key": "bef40ceb986797de2ed864eb72434a9b8cb06cfc402ad2554bc083bcb6db79d1",
+      "experiment_id": "d3243a677a974b16",
+      "signed": true
+    },
+    {
+      "id": "evidence:bfee74f18ec58876ce30892bf3c2f5627b1c54bd62dccb2d8a089f3bc86f512e",
+      "type": "evidence",
+      "key": "bfee74f18ec58876ce30892bf3c2f5627b1c54bd62dccb2d8a089f3bc86f512e",
+      "experiment_id": "v3-holo-hrr-capacity-real-e2",
+      "signed": true
+    },
+    {
+      "id": "evidence:cb6ace50193a16f12eec72fa9d21f7673015ff399b0768b6aa122afe007fe79e",
+      "type": "evidence",
+      "key": "cb6ace50193a16f12eec72fa9d21f7673015ff399b0768b6aa122afe007fe79e",
+      "experiment_id": "d5c3f4733dcd400a",
+      "signed": true
+    },
+    {
+      "id": "evidence:d4e9745896692ec51cf20904afb9d6cc22161dce312ae896dcc2470827b9b664",
+      "type": "evidence",
+      "key": "d4e9745896692ec51cf20904afb9d6cc22161dce312ae896dcc2470827b9b664",
+      "experiment_id": "d67097eed08f4bf8",
+      "signed": true
+    },
+    {
+      "id": "evidence:e49a43bf3bebbf8c37927ef8a270afc4df44c7a011f9655e07a3c8f3e3485d5b",
+      "type": "evidence",
+      "key": "e49a43bf3bebbf8c37927ef8a270afc4df44c7a011f9655e07a3c8f3e3485d5b",
+      "experiment_id": "e2afbb24c63c4a98",
+      "signed": true
+    },
+    {
+      "id": "evidence:e67749f224c925c78db9fc90d8e73f5da67bb35fae091ba31e36b183bcd03c89",
+      "type": "evidence",
+      "key": "e67749f224c925c78db9fc90d8e73f5da67bb35fae091ba31e36b183bcd03c89",
+      "experiment_id": "a7456e2c20da4063",
+      "signed": true
+    },
+    {
+      "id": "evidence:ff85bc17ba6c4f67e0241e4c7ab590b2f02c26d4a2c716d190360a4baecc77fa",
+      "type": "evidence",
+      "key": "ff85bc17ba6c4f67e0241e4c7ab590b2f02c26d4a2c716d190360a4baecc77fa",
+      "experiment_id": "v3-jko-bridge-heldout-e2",
+      "signed": true
+    },
+    {
+      "id": "experiment:27da8e3be3234fe6",
+      "type": "experiment",
+      "key": "27da8e3be3234fe6",
+      "claim_id": "YM-RG-LOWPASS",
+      "status": "FAIL",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:49Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:28d19c920fe74dcd",
+      "type": "experiment",
+      "key": "28d19c920fe74dcd",
+      "claim_id": "QFI-GAIN-ARTIFACT",
+      "status": "FAIL",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:48Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:330803ba65fe4077",
+      "type": "experiment",
+      "key": "330803ba65fe4077",
+      "claim_id": "STEGO-SSPJ-CORE",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:10:03Z",
+      "command": "nirl.py bench-phase2"
+    },
+    {
+      "id": "experiment:40c4f37e7bdf4198",
+      "type": "experiment",
+      "key": "40c4f37e7bdf4198",
+      "claim_id": "TOPOS-HEYTING-OMEGA",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:47Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:51bd4091ed8f44b2",
+      "type": "experiment",
+      "key": "51bd4091ed8f44b2",
+      "claim_id": "JKO-BRIDGE-TOP1",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:09:52Z",
+      "command": "nirl.py bench-phase2"
+    },
+    {
+      "id": "experiment:5d45b3315ae44191",
+      "type": "experiment",
+      "key": "5d45b3315ae44191",
+      "claim_id": "SHEAF-HEYTING-729",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:46Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:730e137c751e4b88",
+      "type": "experiment",
+      "key": "730e137c751e4b88",
+      "claim_id": "POCKET-RFC-VECTORS",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:50Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:758955b3d5764b17",
+      "type": "experiment",
+      "key": "758955b3d5764b17",
+      "claim_id": "SDK-CRYPTO-RFC",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T09:38:44Z",
+      "command": "nirl.py bench-phase1"
+    },
+    {
+      "id": "experiment:7d990603e51f4bc5",
+      "type": "experiment",
+      "key": "7d990603e51f4bc5",
+      "claim_id": "UCB-PRIVACY",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T09:38:45Z",
+      "command": "nirl.py bench-phase1"
+    },
+    {
+      "id": "experiment:a7456e2c20da4063",
+      "type": "experiment",
+      "key": "a7456e2c20da4063",
+      "claim_id": "KOOPMAN-EDMD",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:47Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:acec3284e32d48bd",
+      "type": "experiment",
+      "key": "acec3284e32d48bd",
+      "claim_id": "QFI-FORMULA",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:48Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:af62ce37e5ab4905",
+      "type": "experiment",
+      "key": "af62ce37e5ab4905",
+      "claim_id": "ADS-MERA-ENERGY",
+      "status": "FAIL",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:49Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:d3243a677a974b16",
+      "type": "experiment",
+      "key": "d3243a677a974b16",
+      "claim_id": "JEPA-SJ1-SJ3",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:04:01Z",
+      "command": "nirl.py bench-phase2"
+    },
+    {
+      "id": "experiment:d5c3f4733dcd400a",
+      "type": "experiment",
+      "key": "d5c3f4733dcd400a",
+      "claim_id": "AXIOM-RMT-FALSE-ALARM",
+      "status": "FAIL",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T10:37:49Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:d67097eed08f4bf8",
+      "type": "experiment",
+      "key": "d67097eed08f4bf8",
+      "claim_id": "HOLO-CAPACITY",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T09:38:44Z",
+      "command": "nirl.py bench-phase1"
+    },
+    {
+      "id": "experiment:e2afbb24c63c4a98",
+      "type": "experiment",
+      "key": "e2afbb24c63c4a98",
+      "claim_id": "POCKET-APK-DEVICE",
+      "status": "NOT_RUN",
+      "evidence_level": "E0",
+      "timestamp": "2026-12-30T10:37:50Z",
+      "command": "python -m benchmarks.phase34.runner"
+    },
+    {
+      "id": "experiment:v3-holo-anchor-alignment-e2",
+      "type": "experiment",
+      "key": "v3-holo-anchor-alignment-e2",
+      "claim_id": "None",
+      "status": "PASS",
+      "evidence_level": "E2",
+      "timestamp": "2026-12-30T11:11:04Z",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "experiment:v3-holo-hrr-capacity-real-e2",
+      "type": "experiment",
+      "key": "v3-holo-hrr-capacity-real-e2",
+      "claim_id": "HOLO-CAPACITY",
+      "status": "FAIL",
+      "evidence_level": "E2",
+      "timestamp": "2026-12-30T11:11:11Z",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "experiment:v3-jepa-heldout-synthetic-e1",
+      "type": "experiment",
+      "key": "v3-jepa-heldout-synthetic-e1",
+      "claim_id": "JEPA-SJ1-SJ3",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T11:11:59Z",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "experiment:v3-jko-bridge-heldout-e2",
+      "type": "experiment",
+      "key": "v3-jko-bridge-heldout-e2",
+      "claim_id": "JKO-BRIDGE-TOP1",
+      "status": "PASS",
+      "evidence_level": "E2",
+      "timestamp": "2026-12-30T11:13:48Z",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "experiment:v3-ntp-original-path-not-run",
+      "type": "experiment",
+      "key": "v3-ntp-original-path-not-run",
+      "claim_id": "SDK-CRYPTO-RFC",
+      "status": "NOT_RUN",
+      "evidence_level": "E0",
+      "timestamp": "2026-12-30T11:13:48Z",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "experiment:v3-ntp-protocol-sim-e1",
+      "type": "experiment",
+      "key": "v3-ntp-protocol-sim-e1",
+      "claim_id": "SDK-AUTH-DEFAULT",
+      "status": "FAIL",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T11:13:48Z",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "experiment:v3-ntp-rfc-vectors-e1",
+      "type": "experiment",
+      "key": "v3-ntp-rfc-vectors-e1",
+      "claim_id": "SDK-CRYPTO-RFC",
+      "status": "PASS",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T11:13:48Z",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "experiment:v3-ucb-privacy-attacks-e1",
+      "type": "experiment",
+      "key": "v3-ucb-privacy-attacks-e1",
+      "claim_id": "UCB-PRIVACY",
+      "status": "FAIL",
+      "evidence_level": "E1",
+      "timestamp": "2026-12-30T11:17:00Z",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "model:439ccbfc382170840006d9acc146e9865b7f1b319253492497eec96362e6948b",
+      "type": "model",
+      "key": "439ccbfc382170840006d9acc146e9865b7f1b319253492497eec96362e6948b"
+    },
+    {
+      "id": "model:80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc",
+      "type": "model",
+      "key": "80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc"
+    },
+    {
+      "id": "model:8b6fc6dab0ab20b56fae0e853594ce0d29487d85431b25a896025f9a1e91ff0f",
+      "type": "model",
+      "key": "8b6fc6dab0ab20b56fae0e853594ce0d29487d85431b25a896025f9a1e91ff0f"
+    },
+    {
+      "id": "model:f8045a7918e4a71f6adff6a495311af46eff3e8be1163f2e925ba6396ca63b1d",
+      "type": "model",
+      "key": "f8045a7918e4a71f6adff6a495311af46eff3e8be1163f2e925ba6396ca63b1d"
+    },
+    {
+      "id": "protocol:phase12-holoneuralese",
+      "type": "protocol",
+      "key": "phase12-holoneuralese"
+    },
+    {
+      "id": "protocol:phase12-jepa-neuralese",
+      "type": "protocol",
+      "key": "phase12-jepa-neuralese"
+    },
+    {
+      "id": "protocol:phase12-jko-neuralese",
+      "type": "protocol",
+      "key": "phase12-jko-neuralese"
+    },
+    {
+      "id": "protocol:phase12-neuralese-sdk",
+      "type": "protocol",
+      "key": "phase12-neuralese-sdk"
+    },
+    {
+      "id": "protocol:phase12-neuralese-stego-sspj",
+      "type": "protocol",
+      "key": "phase12-neuralese-stego-sspj"
+    },
+    {
+      "id": "protocol:phase12-universal-cognitive-bus",
+      "type": "protocol",
+      "key": "phase12-universal-cognitive-bus"
+    },
+    {
+      "id": "protocol:phase34-ads-cft",
+      "type": "protocol",
+      "key": "phase34-ads-cft"
+    },
+    {
+      "id": "protocol:phase34-axiom",
+      "type": "protocol",
+      "key": "phase34-axiom"
+    },
+    {
+      "id": "protocol:phase34-category-topos",
+      "type": "protocol",
+      "key": "phase34-category-topos"
+    },
+    {
+      "id": "protocol:phase34-koopman",
+      "type": "protocol",
+      "key": "phase34-koopman"
+    },
+    {
+      "id": "protocol:phase34-pocket-lab",
+      "type": "protocol",
+      "key": "phase34-pocket-lab"
+    },
+    {
+      "id": "protocol:phase34-quantum-fisher",
+      "type": "protocol",
+      "key": "phase34-quantum-fisher"
+    },
+    {
+      "id": "protocol:phase34-sheaf",
+      "type": "protocol",
+      "key": "phase34-sheaf"
+    },
+    {
+      "id": "protocol:phase34-yang-mills-rg",
+      "type": "protocol",
+      "key": "phase34-yang-mills-rg"
+    },
+    {
+      "id": "repo:ads-cft-neuralese",
+      "type": "repo",
+      "key": "ads-cft-neuralese"
+    },
+    {
+      "id": "repo:axiom-latentshark",
+      "type": "repo",
+      "key": "axiom-latentshark"
+    },
+    {
+      "id": "repo:category-topos-neuralese",
+      "type": "repo",
+      "key": "category-topos-neuralese"
+    },
+    {
+      "id": "repo:holoneuralese",
+      "type": "repo",
+      "key": "holoneuralese"
+    },
+    {
+      "id": "repo:jepa-neuralese",
+      "type": "repo",
+      "key": "jepa-neuralese"
+    },
+    {
+      "id": "repo:jko-neuralese",
+      "type": "repo",
+      "key": "jko-neuralese"
+    },
+    {
+      "id": "repo:koopman-neuralese",
+      "type": "repo",
+      "key": "koopman-neuralese"
+    },
+    {
+      "id": "repo:neuralese-pocket-lab",
+      "type": "repo",
+      "key": "neuralese-pocket-lab"
+    },
+    {
+      "id": "repo:neuralese-sdk",
+      "type": "repo",
+      "key": "neuralese-sdk"
+    },
+    {
+      "id": "repo:neuralese-stego-sspj",
+      "type": "repo",
+      "key": "neuralese-stego-sspj"
+    },
+    {
+      "id": "repo:quantum-fisher-neuralese",
+      "type": "repo",
+      "key": "quantum-fisher-neuralese"
+    },
+    {
+      "id": "repo:sheaf-neuralese",
+      "type": "repo",
+      "key": "sheaf-neuralese"
+    },
+    {
+      "id": "repo:universal-cognitive-bus",
+      "type": "repo",
+      "key": "universal-cognitive-bus"
+    },
+    {
+      "id": "repo:yang-mills-rg-neuralese",
+      "type": "repo",
+      "key": "yang-mills-rg-neuralese"
+    },
+    {
+      "id": "test:benchmarks/phase34/runner.py",
+      "type": "test",
+      "key": "benchmarks/phase34/runner.py"
+    },
+    {
+      "id": "test:benchmarks/v3/run_v3.py",
+      "type": "test",
+      "key": "benchmarks/v3/run_v3.py"
+    },
+    {
+      "id": "test:tests/test_nirl.py",
+      "type": "test",
+      "key": "tests/test_nirl.py"
+    },
+    {
+      "id": "test:tests/test_v3_claims.py",
+      "type": "test",
+      "key": "tests/test_v3_claims.py"
+    },
+    {
+      "id": "verdict:ADS-MERA-ENERGY=REJECTED",
+      "type": "verdict",
+      "key": "ADS-MERA-ENERGY=REJECTED",
+      "verdict": "REJECTED",
+      "status": "FAIL",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:AXIOM-RMT-FALSE-ALARM=REJECTED",
+      "type": "verdict",
+      "key": "AXIOM-RMT-FALSE-ALARM=REJECTED",
+      "verdict": "REJECTED",
+      "status": "FAIL",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:HOLO-CAPACITY=CONFIRMED",
+      "type": "verdict",
+      "key": "HOLO-CAPACITY=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:HOLO-STEGO-FIREWALL=REJECTED",
+      "type": "verdict",
+      "key": "HOLO-STEGO-FIREWALL=REJECTED",
+      "verdict": "REJECTED",
+      "status": "FAIL",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:JEPA-SJ1-SJ3=CONFIRMED",
+      "type": "verdict",
+      "key": "JEPA-SJ1-SJ3=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:JEPA-SJ5-PLANNING=INCONCLUSIVE",
+      "type": "verdict",
+      "key": "JEPA-SJ5-PLANNING=INCONCLUSIVE",
+      "verdict": "INCONCLUSIVE",
+      "status": "INCONCLUSIVE",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:JKO-BRIDGE-TOP1=INCONCLUSIVE",
+      "type": "verdict",
+      "key": "JKO-BRIDGE-TOP1=INCONCLUSIVE",
+      "verdict": "INCONCLUSIVE",
+      "status": "INCONCLUSIVE",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:JKO-LEAKAGE=CONFIRMED",
+      "type": "verdict",
+      "key": "JKO-LEAKAGE=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:JKO-RELAY-30=INCONCLUSIVE",
+      "type": "verdict",
+      "key": "JKO-RELAY-30=INCONCLUSIVE",
+      "verdict": "INCONCLUSIVE",
+      "status": "INCONCLUSIVE",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:KOOPMAN-EDMD=CONFIRMED",
+      "type": "verdict",
+      "key": "KOOPMAN-EDMD=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:POCKET-APK-DEVICE=NOT_RUN",
+      "type": "verdict",
+      "key": "POCKET-APK-DEVICE=NOT_RUN",
+      "verdict": "NOT_RUN",
+      "status": "NOT_RUN",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:POCKET-RFC-VECTORS=CONFIRMED",
+      "type": "verdict",
+      "key": "POCKET-RFC-VECTORS=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:QFI-FORMULA=CONFIRMED",
+      "type": "verdict",
+      "key": "QFI-FORMULA=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:QFI-GAIN-ARTIFACT=REJECTED",
+      "type": "verdict",
+      "key": "QFI-GAIN-ARTIFACT=REJECTED",
+      "verdict": "REJECTED",
+      "status": "FAIL",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:SDK-AUTH-DEFAULT=REJECTED",
+      "type": "verdict",
+      "key": "SDK-AUTH-DEFAULT=REJECTED",
+      "verdict": "REJECTED",
+      "status": "FAIL",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:SDK-CRYPTO-RFC=CONFIRMED",
+      "type": "verdict",
+      "key": "SDK-CRYPTO-RFC=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:SHEAF-HEYTING-729=CONFIRMED",
+      "type": "verdict",
+      "key": "SHEAF-HEYTING-729=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:STEGO-SSPJ-CORE=CONFIRMED",
+      "type": "verdict",
+      "key": "STEGO-SSPJ-CORE=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:STEGO-STEALTH-UTILITY=REJECTED",
+      "type": "verdict",
+      "key": "STEGO-STEALTH-UTILITY=REJECTED",
+      "verdict": "REJECTED",
+      "status": "FAIL",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:TOPOS-HEYTING-OMEGA=CONFIRMED",
+      "type": "verdict",
+      "key": "TOPOS-HEYTING-OMEGA=CONFIRMED",
+      "verdict": "CONFIRMED",
+      "status": "PASS",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:UCB-PRIVACY=REJECTED",
+      "type": "verdict",
+      "key": "UCB-PRIVACY=REJECTED",
+      "verdict": "REJECTED",
+      "status": "FAIL",
+      "reviewer": "nirl-lab"
+    },
+    {
+      "id": "verdict:YM-RG-LOWPASS=REJECTED",
+      "type": "verdict",
+      "key": "YM-RG-LOWPASS=REJECTED",
+      "verdict": "REJECTED",
+      "status": "FAIL",
+      "reviewer": "nirl-lab"
+    }
+  ],
+  "edges": [
+    {
+      "source": "claim:ADS-MERA-ENERGY",
+      "relation": "belongs_to_repo",
+      "target": "repo:ads-cft-neuralese"
+    },
+    {
+      "source": "claim:ADS-MERA-ENERGY",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:ADS-MERA-ENERGY",
+      "relation": "has_verdict",
+      "target": "verdict:ADS-MERA-ENERGY=REJECTED"
+    },
+    {
+      "source": "claim:ADS-MERA-ENERGY",
+      "relation": "pinned_to_commit",
+      "target": "commit:1e70b7733c61761ada97c94e51e9e9d0d1754cf3"
+    },
+    {
+      "source": "claim:ADS-MERA-ENERGY",
+      "relation": "tested_by_experiment",
+      "target": "experiment:af62ce37e5ab4905"
+    },
+    {
+      "source": "claim:ADS-MERA-ENERGY",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-ads-cft"
+    },
+    {
+      "source": "claim:AXIOM-RMT-FALSE-ALARM",
+      "relation": "belongs_to_repo",
+      "target": "repo:axiom-latentshark"
+    },
+    {
+      "source": "claim:AXIOM-RMT-FALSE-ALARM",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:AXIOM-RMT-FALSE-ALARM",
+      "relation": "has_verdict",
+      "target": "verdict:AXIOM-RMT-FALSE-ALARM=REJECTED"
+    },
+    {
+      "source": "claim:AXIOM-RMT-FALSE-ALARM",
+      "relation": "pinned_to_commit",
+      "target": "commit:ec29a1bde223a1572a0e5159ba18c53b486a9739"
+    },
+    {
+      "source": "claim:AXIOM-RMT-FALSE-ALARM",
+      "relation": "tested_by_experiment",
+      "target": "experiment:d5c3f4733dcd400a"
+    },
+    {
+      "source": "claim:AXIOM-RMT-FALSE-ALARM",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-axiom"
+    },
+    {
+      "source": "claim:HOLO-CAPACITY",
+      "relation": "belongs_to_repo",
+      "target": "repo:holoneuralese"
+    },
+    {
+      "source": "claim:HOLO-CAPACITY",
+      "relation": "checked_by",
+      "target": "test:benchmarks/v3/run_v3.py"
+    },
+    {
+      "source": "claim:HOLO-CAPACITY",
+      "relation": "checked_by",
+      "target": "test:tests/test_v3_claims.py"
+    },
+    {
+      "source": "claim:HOLO-CAPACITY",
+      "relation": "has_verdict",
+      "target": "verdict:HOLO-CAPACITY=CONFIRMED"
+    },
+    {
+      "source": "claim:HOLO-CAPACITY",
+      "relation": "pinned_to_commit",
+      "target": "commit:b405d9e8101e37f68d4d6c2908fc5a9418854b6c"
+    },
+    {
+      "source": "claim:HOLO-CAPACITY",
+      "relation": "tested_by_experiment",
+      "target": "experiment:d67097eed08f4bf8"
+    },
+    {
+      "source": "claim:HOLO-CAPACITY",
+      "relation": "tested_by_experiment",
+      "target": "experiment:v3-holo-hrr-capacity-real-e2"
+    },
+    {
+      "source": "claim:HOLO-CAPACITY",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-holoneuralese"
+    },
+    {
+      "source": "claim:HOLO-STEGO-FIREWALL",
+      "relation": "belongs_to_repo",
+      "target": "repo:holoneuralese"
+    },
+    {
+      "source": "claim:HOLO-STEGO-FIREWALL",
+      "relation": "has_verdict",
+      "target": "verdict:HOLO-STEGO-FIREWALL=REJECTED"
+    },
+    {
+      "source": "claim:HOLO-STEGO-FIREWALL",
+      "relation": "pinned_to_commit",
+      "target": "commit:b405d9e8101e37f68d4d6c2908fc5a9418854b6c"
+    },
+    {
+      "source": "claim:HOLO-STEGO-FIREWALL",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-holoneuralese"
+    },
+    {
+      "source": "claim:JEPA-SJ1-SJ3",
+      "relation": "belongs_to_repo",
+      "target": "repo:jepa-neuralese"
+    },
+    {
+      "source": "claim:JEPA-SJ1-SJ3",
+      "relation": "checked_by",
+      "target": "test:benchmarks/v3/run_v3.py"
+    },
+    {
+      "source": "claim:JEPA-SJ1-SJ3",
+      "relation": "checked_by",
+      "target": "test:tests/test_nirl.py"
+    },
+    {
+      "source": "claim:JEPA-SJ1-SJ3",
+      "relation": "has_verdict",
+      "target": "verdict:JEPA-SJ1-SJ3=CONFIRMED"
+    },
+    {
+      "source": "claim:JEPA-SJ1-SJ3",
+      "relation": "pinned_to_commit",
+      "target": "commit:48c427101d109414efa7862269477456a4150c63"
+    },
+    {
+      "source": "claim:JEPA-SJ1-SJ3",
+      "relation": "tested_by_experiment",
+      "target": "experiment:d3243a677a974b16"
+    },
+    {
+      "source": "claim:JEPA-SJ1-SJ3",
+      "relation": "tested_by_experiment",
+      "target": "experiment:v3-jepa-heldout-synthetic-e1"
+    },
+    {
+      "source": "claim:JEPA-SJ1-SJ3",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-jepa-neuralese"
+    },
+    {
+      "source": "claim:JEPA-SJ5-PLANNING",
+      "relation": "belongs_to_repo",
+      "target": "repo:jepa-neuralese"
+    },
+    {
+      "source": "claim:JEPA-SJ5-PLANNING",
+      "relation": "has_verdict",
+      "target": "verdict:JEPA-SJ5-PLANNING=INCONCLUSIVE"
+    },
+    {
+      "source": "claim:JEPA-SJ5-PLANNING",
+      "relation": "pinned_to_commit",
+      "target": "commit:48c427101d109414efa7862269477456a4150c63"
+    },
+    {
+      "source": "claim:JEPA-SJ5-PLANNING",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-jepa-neuralese"
+    },
+    {
+      "source": "claim:JKO-BRIDGE-TOP1",
+      "relation": "belongs_to_repo",
+      "target": "repo:jko-neuralese"
+    },
+    {
+      "source": "claim:JKO-BRIDGE-TOP1",
+      "relation": "checked_by",
+      "target": "test:benchmarks/v3/run_v3.py"
+    },
+    {
+      "source": "claim:JKO-BRIDGE-TOP1",
+      "relation": "checked_by",
+      "target": "test:tests/test_nirl.py"
+    },
+    {
+      "source": "claim:JKO-BRIDGE-TOP1",
+      "relation": "has_verdict",
+      "target": "verdict:JKO-BRIDGE-TOP1=INCONCLUSIVE"
+    },
+    {
+      "source": "claim:JKO-BRIDGE-TOP1",
+      "relation": "pinned_to_commit",
+      "target": "commit:d87c57ea43494e88f122b6ef9ac323b89800c816"
+    },
+    {
+      "source": "claim:JKO-BRIDGE-TOP1",
+      "relation": "tested_by_experiment",
+      "target": "experiment:51bd4091ed8f44b2"
+    },
+    {
+      "source": "claim:JKO-BRIDGE-TOP1",
+      "relation": "tested_by_experiment",
+      "target": "experiment:v3-jko-bridge-heldout-e2"
+    },
+    {
+      "source": "claim:JKO-BRIDGE-TOP1",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-jko-neuralese"
+    },
+    {
+      "source": "claim:JKO-LEAKAGE",
+      "relation": "belongs_to_repo",
+      "target": "repo:jko-neuralese"
+    },
+    {
+      "source": "claim:JKO-LEAKAGE",
+      "relation": "has_verdict",
+      "target": "verdict:JKO-LEAKAGE=CONFIRMED"
+    },
+    {
+      "source": "claim:JKO-LEAKAGE",
+      "relation": "pinned_to_commit",
+      "target": "commit:d87c57ea43494e88f122b6ef9ac323b89800c816"
+    },
+    {
+      "source": "claim:JKO-LEAKAGE",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-jko-neuralese"
+    },
+    {
+      "source": "claim:JKO-RELAY-30",
+      "relation": "belongs_to_repo",
+      "target": "repo:jko-neuralese"
+    },
+    {
+      "source": "claim:JKO-RELAY-30",
+      "relation": "has_verdict",
+      "target": "verdict:JKO-RELAY-30=INCONCLUSIVE"
+    },
+    {
+      "source": "claim:JKO-RELAY-30",
+      "relation": "pinned_to_commit",
+      "target": "commit:d87c57ea43494e88f122b6ef9ac323b89800c816"
+    },
+    {
+      "source": "claim:JKO-RELAY-30",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-jko-neuralese"
+    },
+    {
+      "source": "claim:KOOPMAN-EDMD",
+      "relation": "belongs_to_repo",
+      "target": "repo:koopman-neuralese"
+    },
+    {
+      "source": "claim:KOOPMAN-EDMD",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:KOOPMAN-EDMD",
+      "relation": "has_verdict",
+      "target": "verdict:KOOPMAN-EDMD=CONFIRMED"
+    },
+    {
+      "source": "claim:KOOPMAN-EDMD",
+      "relation": "pinned_to_commit",
+      "target": "commit:cbc0a249f02edeb6dbaf3a82d02cac1f4c4e837e"
+    },
+    {
+      "source": "claim:KOOPMAN-EDMD",
+      "relation": "tested_by_experiment",
+      "target": "experiment:a7456e2c20da4063"
+    },
+    {
+      "source": "claim:KOOPMAN-EDMD",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-koopman"
+    },
+    {
+      "source": "claim:POCKET-APK-DEVICE",
+      "relation": "belongs_to_repo",
+      "target": "repo:neuralese-pocket-lab"
+    },
+    {
+      "source": "claim:POCKET-APK-DEVICE",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:POCKET-APK-DEVICE",
+      "relation": "has_verdict",
+      "target": "verdict:POCKET-APK-DEVICE=NOT_RUN"
+    },
+    {
+      "source": "claim:POCKET-APK-DEVICE",
+      "relation": "pinned_to_commit",
+      "target": "commit:7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50"
+    },
+    {
+      "source": "claim:POCKET-APK-DEVICE",
+      "relation": "tested_by_experiment",
+      "target": "experiment:e2afbb24c63c4a98"
+    },
+    {
+      "source": "claim:POCKET-APK-DEVICE",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-pocket-lab"
+    },
+    {
+      "source": "claim:POCKET-RFC-VECTORS",
+      "relation": "belongs_to_repo",
+      "target": "repo:neuralese-pocket-lab"
+    },
+    {
+      "source": "claim:POCKET-RFC-VECTORS",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:POCKET-RFC-VECTORS",
+      "relation": "has_verdict",
+      "target": "verdict:POCKET-RFC-VECTORS=CONFIRMED"
+    },
+    {
+      "source": "claim:POCKET-RFC-VECTORS",
+      "relation": "pinned_to_commit",
+      "target": "commit:7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50"
+    },
+    {
+      "source": "claim:POCKET-RFC-VECTORS",
+      "relation": "tested_by_experiment",
+      "target": "experiment:730e137c751e4b88"
+    },
+    {
+      "source": "claim:POCKET-RFC-VECTORS",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-pocket-lab"
+    },
+    {
+      "source": "claim:QFI-FORMULA",
+      "relation": "belongs_to_repo",
+      "target": "repo:quantum-fisher-neuralese"
+    },
+    {
+      "source": "claim:QFI-FORMULA",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:QFI-FORMULA",
+      "relation": "has_verdict",
+      "target": "verdict:QFI-FORMULA=CONFIRMED"
+    },
+    {
+      "source": "claim:QFI-FORMULA",
+      "relation": "pinned_to_commit",
+      "target": "commit:f52f5b157cc347343a1feabb4d8ace20a78bcbf6"
+    },
+    {
+      "source": "claim:QFI-FORMULA",
+      "relation": "tested_by_experiment",
+      "target": "experiment:acec3284e32d48bd"
+    },
+    {
+      "source": "claim:QFI-FORMULA",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-quantum-fisher"
+    },
+    {
+      "source": "claim:QFI-GAIN-ARTIFACT",
+      "relation": "belongs_to_repo",
+      "target": "repo:quantum-fisher-neuralese"
+    },
+    {
+      "source": "claim:QFI-GAIN-ARTIFACT",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:QFI-GAIN-ARTIFACT",
+      "relation": "has_verdict",
+      "target": "verdict:QFI-GAIN-ARTIFACT=REJECTED"
+    },
+    {
+      "source": "claim:QFI-GAIN-ARTIFACT",
+      "relation": "pinned_to_commit",
+      "target": "commit:f52f5b157cc347343a1feabb4d8ace20a78bcbf6"
+    },
+    {
+      "source": "claim:QFI-GAIN-ARTIFACT",
+      "relation": "tested_by_experiment",
+      "target": "experiment:28d19c920fe74dcd"
+    },
+    {
+      "source": "claim:QFI-GAIN-ARTIFACT",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-quantum-fisher"
+    },
+    {
+      "source": "claim:SDK-AUTH-DEFAULT",
+      "relation": "belongs_to_repo",
+      "target": "repo:neuralese-sdk"
+    },
+    {
+      "source": "claim:SDK-AUTH-DEFAULT",
+      "relation": "checked_by",
+      "target": "test:benchmarks/v3/run_v3.py"
+    },
+    {
+      "source": "claim:SDK-AUTH-DEFAULT",
+      "relation": "has_verdict",
+      "target": "verdict:SDK-AUTH-DEFAULT=REJECTED"
+    },
+    {
+      "source": "claim:SDK-AUTH-DEFAULT",
+      "relation": "pinned_to_commit",
+      "target": "commit:2db3aa2d6871a87ddae1c2d123889b50476b3925"
+    },
+    {
+      "source": "claim:SDK-AUTH-DEFAULT",
+      "relation": "tested_by_experiment",
+      "target": "experiment:v3-ntp-protocol-sim-e1"
+    },
+    {
+      "source": "claim:SDK-AUTH-DEFAULT",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-neuralese-sdk"
+    },
+    {
+      "source": "claim:SDK-CRYPTO-RFC",
+      "relation": "belongs_to_repo",
+      "target": "repo:neuralese-sdk"
+    },
+    {
+      "source": "claim:SDK-CRYPTO-RFC",
+      "relation": "checked_by",
+      "target": "test:benchmarks/v3/run_v3.py"
+    },
+    {
+      "source": "claim:SDK-CRYPTO-RFC",
+      "relation": "has_verdict",
+      "target": "verdict:SDK-CRYPTO-RFC=CONFIRMED"
+    },
+    {
+      "source": "claim:SDK-CRYPTO-RFC",
+      "relation": "pinned_to_commit",
+      "target": "commit:2db3aa2d6871a87ddae1c2d123889b50476b3925"
+    },
+    {
+      "source": "claim:SDK-CRYPTO-RFC",
+      "relation": "tested_by_experiment",
+      "target": "experiment:758955b3d5764b17"
+    },
+    {
+      "source": "claim:SDK-CRYPTO-RFC",
+      "relation": "tested_by_experiment",
+      "target": "experiment:v3-ntp-original-path-not-run"
+    },
+    {
+      "source": "claim:SDK-CRYPTO-RFC",
+      "relation": "tested_by_experiment",
+      "target": "experiment:v3-ntp-rfc-vectors-e1"
+    },
+    {
+      "source": "claim:SDK-CRYPTO-RFC",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-neuralese-sdk"
+    },
+    {
+      "source": "claim:SHEAF-HEYTING-729",
+      "relation": "belongs_to_repo",
+      "target": "repo:sheaf-neuralese"
+    },
+    {
+      "source": "claim:SHEAF-HEYTING-729",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:SHEAF-HEYTING-729",
+      "relation": "has_verdict",
+      "target": "verdict:SHEAF-HEYTING-729=CONFIRMED"
+    },
+    {
+      "source": "claim:SHEAF-HEYTING-729",
+      "relation": "pinned_to_commit",
+      "target": "commit:641a9e5e77fb17108b50df509eb36aa6075356bf"
+    },
+    {
+      "source": "claim:SHEAF-HEYTING-729",
+      "relation": "tested_by_experiment",
+      "target": "experiment:5d45b3315ae44191"
+    },
+    {
+      "source": "claim:SHEAF-HEYTING-729",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-sheaf"
+    },
+    {
+      "source": "claim:STEGO-SSPJ-CORE",
+      "relation": "belongs_to_repo",
+      "target": "repo:neuralese-stego-sspj"
+    },
+    {
+      "source": "claim:STEGO-SSPJ-CORE",
+      "relation": "checked_by",
+      "target": "test:tests/test_nirl.py"
+    },
+    {
+      "source": "claim:STEGO-SSPJ-CORE",
+      "relation": "has_verdict",
+      "target": "verdict:STEGO-SSPJ-CORE=CONFIRMED"
+    },
+    {
+      "source": "claim:STEGO-SSPJ-CORE",
+      "relation": "pinned_to_commit",
+      "target": "commit:ef11621540e978c195d903ed5cf3718e622e3fff"
+    },
+    {
+      "source": "claim:STEGO-SSPJ-CORE",
+      "relation": "tested_by_experiment",
+      "target": "experiment:330803ba65fe4077"
+    },
+    {
+      "source": "claim:STEGO-SSPJ-CORE",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-neuralese-stego-sspj"
+    },
+    {
+      "source": "claim:STEGO-STEALTH-UTILITY",
+      "relation": "belongs_to_repo",
+      "target": "repo:neuralese-stego-sspj"
+    },
+    {
+      "source": "claim:STEGO-STEALTH-UTILITY",
+      "relation": "has_verdict",
+      "target": "verdict:STEGO-STEALTH-UTILITY=REJECTED"
+    },
+    {
+      "source": "claim:STEGO-STEALTH-UTILITY",
+      "relation": "pinned_to_commit",
+      "target": "commit:ef11621540e978c195d903ed5cf3718e622e3fff"
+    },
+    {
+      "source": "claim:STEGO-STEALTH-UTILITY",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-neuralese-stego-sspj"
+    },
+    {
+      "source": "claim:TOPOS-HEYTING-OMEGA",
+      "relation": "belongs_to_repo",
+      "target": "repo:category-topos-neuralese"
+    },
+    {
+      "source": "claim:TOPOS-HEYTING-OMEGA",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:TOPOS-HEYTING-OMEGA",
+      "relation": "has_verdict",
+      "target": "verdict:TOPOS-HEYTING-OMEGA=CONFIRMED"
+    },
+    {
+      "source": "claim:TOPOS-HEYTING-OMEGA",
+      "relation": "pinned_to_commit",
+      "target": "commit:0f7b36e5ef3eb5cbe8dfe6de289a2290d7538022"
+    },
+    {
+      "source": "claim:TOPOS-HEYTING-OMEGA",
+      "relation": "tested_by_experiment",
+      "target": "experiment:40c4f37e7bdf4198"
+    },
+    {
+      "source": "claim:TOPOS-HEYTING-OMEGA",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-category-topos"
+    },
+    {
+      "source": "claim:UCB-PRIVACY",
+      "relation": "belongs_to_repo",
+      "target": "repo:universal-cognitive-bus"
+    },
+    {
+      "source": "claim:UCB-PRIVACY",
+      "relation": "checked_by",
+      "target": "test:benchmarks/v3/run_v3.py"
+    },
+    {
+      "source": "claim:UCB-PRIVACY",
+      "relation": "has_verdict",
+      "target": "verdict:UCB-PRIVACY=REJECTED"
+    },
+    {
+      "source": "claim:UCB-PRIVACY",
+      "relation": "pinned_to_commit",
+      "target": "commit:8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4"
+    },
+    {
+      "source": "claim:UCB-PRIVACY",
+      "relation": "tested_by_experiment",
+      "target": "experiment:7d990603e51f4bc5"
+    },
+    {
+      "source": "claim:UCB-PRIVACY",
+      "relation": "tested_by_experiment",
+      "target": "experiment:v3-ucb-privacy-attacks-e1"
+    },
+    {
+      "source": "claim:UCB-PRIVACY",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase12-universal-cognitive-bus"
+    },
+    {
+      "source": "claim:YM-RG-LOWPASS",
+      "relation": "belongs_to_repo",
+      "target": "repo:yang-mills-rg-neuralese"
+    },
+    {
+      "source": "claim:YM-RG-LOWPASS",
+      "relation": "checked_by",
+      "target": "test:benchmarks/phase34/runner.py"
+    },
+    {
+      "source": "claim:YM-RG-LOWPASS",
+      "relation": "has_verdict",
+      "target": "verdict:YM-RG-LOWPASS=REJECTED"
+    },
+    {
+      "source": "claim:YM-RG-LOWPASS",
+      "relation": "pinned_to_commit",
+      "target": "commit:909a28747163932c61a4cfc17bf28f8d91887565"
+    },
+    {
+      "source": "claim:YM-RG-LOWPASS",
+      "relation": "tested_by_experiment",
+      "target": "experiment:27da8e3be3234fe6"
+    },
+    {
+      "source": "claim:YM-RG-LOWPASS",
+      "relation": "tested_under_protocol",
+      "target": "protocol:phase34-yang-mills-rg"
+    },
+    {
+      "source": "experiment:27da8e3be3234fe6",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:352622e340d712600dbdbc2a059b2a70333b56a273d89fe524d22ad7b1bcf618"
+    },
+    {
+      "source": "experiment:27da8e3be3234fe6",
+      "relation": "supports_verdict",
+      "target": "verdict:YM-RG-LOWPASS=REJECTED"
+    },
+    {
+      "source": "experiment:27da8e3be3234fe6",
+      "relation": "uses_commit",
+      "target": "commit:909a28747163932c61a4cfc17bf28f8d91887565"
+    },
+    {
+      "source": "experiment:28d19c920fe74dcd",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:3a8c7c025749ba220cd3f2bf6fe60d80b6ac73771c1442e63b19f73ceb8f7fa1"
+    },
+    {
+      "source": "experiment:28d19c920fe74dcd",
+      "relation": "supports_verdict",
+      "target": "verdict:QFI-GAIN-ARTIFACT=REJECTED"
+    },
+    {
+      "source": "experiment:28d19c920fe74dcd",
+      "relation": "uses_commit",
+      "target": "commit:f52f5b157cc347343a1feabb4d8ace20a78bcbf6"
+    },
+    {
+      "source": "experiment:330803ba65fe4077",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:96b04ac8ae54f1ddb7d937b4bdee6aa4c8181b2e672d356efbc3d1e0aa664c62"
+    },
+    {
+      "source": "experiment:330803ba65fe4077",
+      "relation": "supports_verdict",
+      "target": "verdict:STEGO-SSPJ-CORE=CONFIRMED"
+    },
+    {
+      "source": "experiment:330803ba65fe4077",
+      "relation": "uses_commit",
+      "target": "commit:ef11621540e978c195d903ed5cf3718e622e3fff"
+    },
+    {
+      "source": "experiment:330803ba65fe4077",
+      "relation": "uses_dataset",
+      "target": "dataset:20d57ff483579e2d9d6051f6f4d61583a3c4b547576eacbc1dd7c27cc7ca1869"
+    },
+    {
+      "source": "experiment:40c4f37e7bdf4198",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:350026271730450e770b01a9de2f52da5c43d29d58b743218ba4c7b3e8e6fe7f"
+    },
+    {
+      "source": "experiment:40c4f37e7bdf4198",
+      "relation": "supports_verdict",
+      "target": "verdict:TOPOS-HEYTING-OMEGA=CONFIRMED"
+    },
+    {
+      "source": "experiment:40c4f37e7bdf4198",
+      "relation": "uses_commit",
+      "target": "commit:0f7b36e5ef3eb5cbe8dfe6de289a2290d7538022"
+    },
+    {
+      "source": "experiment:51bd4091ed8f44b2",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:3e6ed44b6379eae69953b9d0230820a6205de21e11dc3bbf7de6cc36657f0857"
+    },
+    {
+      "source": "experiment:51bd4091ed8f44b2",
+      "relation": "supports_verdict",
+      "target": "verdict:JKO-BRIDGE-TOP1=INCONCLUSIVE"
+    },
+    {
+      "source": "experiment:51bd4091ed8f44b2",
+      "relation": "uses_commit",
+      "target": "commit:d87c57ea43494e88f122b6ef9ac323b89800c816"
+    },
+    {
+      "source": "experiment:51bd4091ed8f44b2",
+      "relation": "uses_dataset",
+      "target": "dataset:810f28f16814dfaeb8b17fc20a03d5407cd4306b32e7d1abca681e98f06cd336"
+    },
+    {
+      "source": "experiment:5d45b3315ae44191",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:885b4bd5b4bcd535109a5814ef060e81f54f82addff6031925a8eef85cff1ae3"
+    },
+    {
+      "source": "experiment:5d45b3315ae44191",
+      "relation": "supports_verdict",
+      "target": "verdict:SHEAF-HEYTING-729=CONFIRMED"
+    },
+    {
+      "source": "experiment:5d45b3315ae44191",
+      "relation": "uses_commit",
+      "target": "commit:641a9e5e77fb17108b50df509eb36aa6075356bf"
+    },
+    {
+      "source": "experiment:730e137c751e4b88",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:3dce4354e8a0fd1306131f23a6764ad6a743e91cc27b056b9e0001f4366dd13a"
+    },
+    {
+      "source": "experiment:730e137c751e4b88",
+      "relation": "supports_verdict",
+      "target": "verdict:POCKET-RFC-VECTORS=CONFIRMED"
+    },
+    {
+      "source": "experiment:730e137c751e4b88",
+      "relation": "uses_commit",
+      "target": "commit:7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50"
+    },
+    {
+      "source": "experiment:758955b3d5764b17",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:7893adf5b8bc02e0670012b319ca74fc004f7d3083a0ed7fde7aea62a5000d65"
+    },
+    {
+      "source": "experiment:758955b3d5764b17",
+      "relation": "supports_verdict",
+      "target": "verdict:SDK-CRYPTO-RFC=CONFIRMED"
+    },
+    {
+      "source": "experiment:7d990603e51f4bc5",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:b7fb1de5a9cbdd0112238d811a86dcb26ac64b0c149aac01f5fa2a00075b5b24"
+    },
+    {
+      "source": "experiment:7d990603e51f4bc5",
+      "relation": "supports_verdict",
+      "target": "verdict:UCB-PRIVACY=REJECTED"
+    },
+    {
+      "source": "experiment:a7456e2c20da4063",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:e67749f224c925c78db9fc90d8e73f5da67bb35fae091ba31e36b183bcd03c89"
+    },
+    {
+      "source": "experiment:a7456e2c20da4063",
+      "relation": "supports_verdict",
+      "target": "verdict:KOOPMAN-EDMD=CONFIRMED"
+    },
+    {
+      "source": "experiment:a7456e2c20da4063",
+      "relation": "uses_commit",
+      "target": "commit:cbc0a249f02edeb6dbaf3a82d02cac1f4c4e837e"
+    },
+    {
+      "source": "experiment:acec3284e32d48bd",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:13d0fff4afb6e6e2d3f830b5b1077057c3a16bddb8a7156445961eb8c4495b45"
+    },
+    {
+      "source": "experiment:acec3284e32d48bd",
+      "relation": "supports_verdict",
+      "target": "verdict:QFI-FORMULA=CONFIRMED"
+    },
+    {
+      "source": "experiment:acec3284e32d48bd",
+      "relation": "uses_commit",
+      "target": "commit:f52f5b157cc347343a1feabb4d8ace20a78bcbf6"
+    },
+    {
+      "source": "experiment:af62ce37e5ab4905",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:8b791c50c7603d59ab77b2e4d742df62ce9aeed3715cc042240307ecd6a8e647"
+    },
+    {
+      "source": "experiment:af62ce37e5ab4905",
+      "relation": "supports_verdict",
+      "target": "verdict:ADS-MERA-ENERGY=REJECTED"
+    },
+    {
+      "source": "experiment:af62ce37e5ab4905",
+      "relation": "uses_commit",
+      "target": "commit:1e70b7733c61761ada97c94e51e9e9d0d1754cf3"
+    },
+    {
+      "source": "experiment:d3243a677a974b16",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:bef40ceb986797de2ed864eb72434a9b8cb06cfc402ad2554bc083bcb6db79d1"
+    },
+    {
+      "source": "experiment:d3243a677a974b16",
+      "relation": "supports_verdict",
+      "target": "verdict:JEPA-SJ1-SJ3=CONFIRMED"
+    },
+    {
+      "source": "experiment:d3243a677a974b16",
+      "relation": "uses_commit",
+      "target": "commit:48c427101d109414efa7862269477456a4150c63"
+    },
+    {
+      "source": "experiment:d3243a677a974b16",
+      "relation": "uses_dataset",
+      "target": "dataset:9cf95f8733ed19dee54314575edc420ed1350954ee3b8440a9db732637c50fce"
+    },
+    {
+      "source": "experiment:d5c3f4733dcd400a",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:cb6ace50193a16f12eec72fa9d21f7673015ff399b0768b6aa122afe007fe79e"
+    },
+    {
+      "source": "experiment:d5c3f4733dcd400a",
+      "relation": "supports_verdict",
+      "target": "verdict:AXIOM-RMT-FALSE-ALARM=REJECTED"
+    },
+    {
+      "source": "experiment:d5c3f4733dcd400a",
+      "relation": "uses_commit",
+      "target": "commit:ec29a1bde223a1572a0e5159ba18c53b486a9739"
+    },
+    {
+      "source": "experiment:d67097eed08f4bf8",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:d4e9745896692ec51cf20904afb9d6cc22161dce312ae896dcc2470827b9b664"
+    },
+    {
+      "source": "experiment:d67097eed08f4bf8",
+      "relation": "supports_verdict",
+      "target": "verdict:HOLO-CAPACITY=CONFIRMED"
+    },
+    {
+      "source": "experiment:e2afbb24c63c4a98",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:e49a43bf3bebbf8c37927ef8a270afc4df44c7a011f9655e07a3c8f3e3485d5b"
+    },
+    {
+      "source": "experiment:e2afbb24c63c4a98",
+      "relation": "supports_verdict",
+      "target": "verdict:POCKET-APK-DEVICE=NOT_RUN"
+    },
+    {
+      "source": "experiment:e2afbb24c63c4a98",
+      "relation": "uses_commit",
+      "target": "commit:7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50"
+    },
+    {
+      "source": "experiment:v3-holo-anchor-alignment-e2",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:7cea33613fea2250600ec4f969a7a667bc25d0d0f2859217b22291848fab5a06"
+    },
+    {
+      "source": "experiment:v3-holo-anchor-alignment-e2",
+      "relation": "uses_commit",
+      "target": "commit:b405d9e8101e37f68d4d6c2908fc5a9418854b6c"
+    },
+    {
+      "source": "experiment:v3-holo-anchor-alignment-e2",
+      "relation": "uses_dataset",
+      "target": "dataset:6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973"
+    },
+    {
+      "source": "experiment:v3-holo-anchor-alignment-e2",
+      "relation": "uses_model",
+      "target": "model:80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc"
+    },
+    {
+      "source": "experiment:v3-holo-hrr-capacity-real-e2",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:bfee74f18ec58876ce30892bf3c2f5627b1c54bd62dccb2d8a089f3bc86f512e"
+    },
+    {
+      "source": "experiment:v3-holo-hrr-capacity-real-e2",
+      "relation": "supports_verdict",
+      "target": "verdict:HOLO-CAPACITY=CONFIRMED"
+    },
+    {
+      "source": "experiment:v3-holo-hrr-capacity-real-e2",
+      "relation": "uses_commit",
+      "target": "commit:b405d9e8101e37f68d4d6c2908fc5a9418854b6c"
+    },
+    {
+      "source": "experiment:v3-holo-hrr-capacity-real-e2",
+      "relation": "uses_dataset",
+      "target": "dataset:6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973"
+    },
+    {
+      "source": "experiment:v3-holo-hrr-capacity-real-e2",
+      "relation": "uses_model",
+      "target": "model:80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc"
+    },
+    {
+      "source": "experiment:v3-jepa-heldout-synthetic-e1",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:3797beefa12a3258f6c8249181f55c8751267d52f1c476815e1363211f34d469"
+    },
+    {
+      "source": "experiment:v3-jepa-heldout-synthetic-e1",
+      "relation": "supports_verdict",
+      "target": "verdict:JEPA-SJ1-SJ3=CONFIRMED"
+    },
+    {
+      "source": "experiment:v3-jepa-heldout-synthetic-e1",
+      "relation": "uses_commit",
+      "target": "commit:48c427101d109414efa7862269477456a4150c63"
+    },
+    {
+      "source": "experiment:v3-jepa-heldout-synthetic-e1",
+      "relation": "uses_model",
+      "target": "model:8b6fc6dab0ab20b56fae0e853594ce0d29487d85431b25a896025f9a1e91ff0f"
+    },
+    {
+      "source": "experiment:v3-jko-bridge-heldout-e2",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:ff85bc17ba6c4f67e0241e4c7ab590b2f02c26d4a2c716d190360a4baecc77fa"
+    },
+    {
+      "source": "experiment:v3-jko-bridge-heldout-e2",
+      "relation": "supports_verdict",
+      "target": "verdict:JKO-BRIDGE-TOP1=INCONCLUSIVE"
+    },
+    {
+      "source": "experiment:v3-jko-bridge-heldout-e2",
+      "relation": "uses_commit",
+      "target": "commit:d87c57ea43494e88f122b6ef9ac323b89800c816"
+    },
+    {
+      "source": "experiment:v3-jko-bridge-heldout-e2",
+      "relation": "uses_dataset",
+      "target": "dataset:6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973"
+    },
+    {
+      "source": "experiment:v3-jko-bridge-heldout-e2",
+      "relation": "uses_model",
+      "target": "model:80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc"
+    },
+    {
+      "source": "experiment:v3-ntp-original-path-not-run",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:be083b36bff51a74ff06bfbaa8954d67d2c4939a5e99208695067390b42e6b0b"
+    },
+    {
+      "source": "experiment:v3-ntp-original-path-not-run",
+      "relation": "supports_verdict",
+      "target": "verdict:SDK-CRYPTO-RFC=CONFIRMED"
+    },
+    {
+      "source": "experiment:v3-ntp-original-path-not-run",
+      "relation": "uses_commit",
+      "target": "commit:2db3aa2d6871a87ddae1c2d123889b50476b3925"
+    },
+    {
+      "source": "experiment:v3-ntp-protocol-sim-e1",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:912dbe0fe20014edf98709aedf35f38a0fb7379d2a1d96d59cb85a4ed5cf6b23"
+    },
+    {
+      "source": "experiment:v3-ntp-protocol-sim-e1",
+      "relation": "supports_verdict",
+      "target": "verdict:SDK-AUTH-DEFAULT=REJECTED"
+    },
+    {
+      "source": "experiment:v3-ntp-protocol-sim-e1",
+      "relation": "uses_commit",
+      "target": "commit:2db3aa2d6871a87ddae1c2d123889b50476b3925"
+    },
+    {
+      "source": "experiment:v3-ntp-protocol-sim-e1",
+      "relation": "uses_model",
+      "target": "model:439ccbfc382170840006d9acc146e9865b7f1b319253492497eec96362e6948b"
+    },
+    {
+      "source": "experiment:v3-ntp-rfc-vectors-e1",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:ae2e592806bc77e3311737bf85a2eca8d15ac7267b879be856d1199d7cf12395"
+    },
+    {
+      "source": "experiment:v3-ntp-rfc-vectors-e1",
+      "relation": "supports_verdict",
+      "target": "verdict:SDK-CRYPTO-RFC=CONFIRMED"
+    },
+    {
+      "source": "experiment:v3-ntp-rfc-vectors-e1",
+      "relation": "uses_commit",
+      "target": "commit:2db3aa2d6871a87ddae1c2d123889b50476b3925"
+    },
+    {
+      "source": "experiment:v3-ntp-rfc-vectors-e1",
+      "relation": "uses_model",
+      "target": "model:f8045a7918e4a71f6adff6a495311af46eff3e8be1163f2e925ba6396ca63b1d"
+    },
+    {
+      "source": "experiment:v3-ucb-privacy-attacks-e1",
+      "relation": "recorded_as_evidence",
+      "target": "evidence:39767199d7bc93c8727c3da0e29ff0a42975ca77a0faea757abd7c3958fa3f52"
+    },
+    {
+      "source": "experiment:v3-ucb-privacy-attacks-e1",
+      "relation": "supports_verdict",
+      "target": "verdict:UCB-PRIVACY=REJECTED"
+    },
+    {
+      "source": "experiment:v3-ucb-privacy-attacks-e1",
+      "relation": "uses_commit",
+      "target": "commit:8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4"
+    },
+    {
+      "source": "experiment:v3-ucb-privacy-attacks-e1",
+      "relation": "uses_dataset",
+      "target": "dataset:6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973"
+    },
+    {
+      "source": "experiment:v3-ucb-privacy-attacks-e1",
+      "relation": "uses_model",
+      "target": "model:80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc"
+    },
+    {
+      "source": "repo:ads-cft-neuralese",
+      "relation": "has_commit",
+      "target": "commit:1e70b7733c61761ada97c94e51e9e9d0d1754cf3"
+    },
+    {
+      "source": "repo:axiom-latentshark",
+      "relation": "has_commit",
+      "target": "commit:ec29a1bde223a1572a0e5159ba18c53b486a9739"
+    },
+    {
+      "source": "repo:category-topos-neuralese",
+      "relation": "has_commit",
+      "target": "commit:0f7b36e5ef3eb5cbe8dfe6de289a2290d7538022"
+    },
+    {
+      "source": "repo:holoneuralese",
+      "relation": "has_commit",
+      "target": "commit:b405d9e8101e37f68d4d6c2908fc5a9418854b6c"
+    },
+    {
+      "source": "repo:jepa-neuralese",
+      "relation": "has_commit",
+      "target": "commit:48c427101d109414efa7862269477456a4150c63"
+    },
+    {
+      "source": "repo:jko-neuralese",
+      "relation": "has_commit",
+      "target": "commit:d87c57ea43494e88f122b6ef9ac323b89800c816"
+    },
+    {
+      "source": "repo:koopman-neuralese",
+      "relation": "has_commit",
+      "target": "commit:cbc0a249f02edeb6dbaf3a82d02cac1f4c4e837e"
+    },
+    {
+      "source": "repo:neuralese-pocket-lab",
+      "relation": "has_commit",
+      "target": "commit:7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50"
+    },
+    {
+      "source": "repo:neuralese-sdk",
+      "relation": "has_commit",
+      "target": "commit:2db3aa2d6871a87ddae1c2d123889b50476b3925"
+    },
+    {
+      "source": "repo:neuralese-stego-sspj",
+      "relation": "has_commit",
+      "target": "commit:ef11621540e978c195d903ed5cf3718e622e3fff"
+    },
+    {
+      "source": "repo:quantum-fisher-neuralese",
+      "relation": "has_commit",
+      "target": "commit:f52f5b157cc347343a1feabb4d8ace20a78bcbf6"
+    },
+    {
+      "source": "repo:sheaf-neuralese",
+      "relation": "has_commit",
+      "target": "commit:641a9e5e77fb17108b50df509eb36aa6075356bf"
+    },
+    {
+      "source": "repo:universal-cognitive-bus",
+      "relation": "has_commit",
+      "target": "commit:8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4"
+    },
+    {
+      "source": "repo:yang-mills-rg-neuralese",
+      "relation": "has_commit",
+      "target": "commit:909a28747163932c61a4cfc17bf28f8d91887565"
+    }
+  ],
+  "findings": {
+    "claims_without_implementation": [
+      "ADS-MERA-ENERGY",
+      "AXIOM-RMT-FALSE-ALARM",
+      "HOLO-CAPACITY",
+      "HOLO-STEGO-FIREWALL",
+      "JEPA-SJ1-SJ3",
+      "JEPA-SJ5-PLANNING",
+      "JKO-BRIDGE-TOP1",
+      "JKO-LEAKAGE",
+      "JKO-RELAY-30",
+      "KOOPMAN-EDMD",
+      "POCKET-APK-DEVICE",
+      "POCKET-RFC-VECTORS",
+      "QFI-FORMULA",
+      "QFI-GAIN-ARTIFACT",
+      "SDK-AUTH-DEFAULT",
+      "SDK-CRYPTO-RFC",
+      "SHEAF-HEYTING-729",
+      "STEGO-SSPJ-CORE",
+      "STEGO-STEALTH-UTILITY",
+      "TOPOS-HEYTING-OMEGA",
+      "UCB-PRIVACY",
+      "YM-RG-LOWPASS"
+    ],
+    "claims_without_test": [
+      "HOLO-STEGO-FIREWALL",
+      "JEPA-SJ5-PLANNING",
+      "JKO-LEAKAGE",
+      "JKO-RELAY-30",
+      "STEGO-STEALTH-UTILITY"
+    ],
+    "claims_without_evidence": [
+      "HOLO-STEGO-FIREWALL",
+      "JEPA-SJ5-PLANNING",
+      "JKO-LEAKAGE",
+      "JKO-RELAY-30",
+      "STEGO-STEALTH-UTILITY"
+    ],
+    "claims_without_protocol": [],
+    "stale_commit_claims": [],
+    "orphan_experiments": [],
+    "missing_field_counts": {
+      "ablation_plan": 22,
+      "assumptions": 22,
+      "author": 22,
+      "compute_budget": 22,
+      "dataset_hash": 22,
+      "falsification_condition": 22,
+      "hypothesis": 22,
+      "model_hash": 22,
+      "negative_control": 22,
+      "primary_metric": 22,
+      "random_seed_plan": 22,
+      "scope": 22,
+      "secondary_metrics": 22,
+      "source_file": 22,
+      "source_line": 22,
+      "statistical_plan": 22
+    },
+    "experiments_without_claim": [
+      {
+        "experiment_id": "v3-holo-anchor-alignment-e2",
+        "claim_id": null
+      }
+    ]
+  },
+  "source": {
+    "claims": "evidence/claims.json (read-only)",
+    "ledger_records": 24,
+    "scanned_repositories": 16
+  }
+}

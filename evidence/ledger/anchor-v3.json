@@ -1,0 +1,17 @@
+{
+  "anchor_version": 3,
+  "checkpoint": {
+    "checkpoint_version": 2,
+    "ledger_records": 24,
+    "head_hash": "39767199d7bc93c8727c3da0e29ff0a42975ca77a0faea757abd7c3958fa3f52",
+    "timestamp": "2026-12-30T11:17:45Z",
+    "public_key": "bb72709888a6354acc556a913b708339113655da2ec6c0fb434f1ec4ce4d4b31",
+    "signature": "a47474b71164e12a120bf7f0337b0c3258345a4e91927bc3f894431e2daec0d6cece9a445e695a3f407831eb323cbe3fae08454a73c8e5209af5ca3be622220f"
+  },
+  "anchor_uri": "https://github.com/song-nguyet/nirl-research-lab/releases/tag/v3.0.0",
+  "anchor_kind": "github-release",
+  "reviewer": "nirl-lab",
+  "prepared_at": "2026-12-30T11:17:46Z",
+  "trust_note": "Internal consistency only until this checkpoint is published at anchor_uri outside the repository.",
+  "anchor_hash": "a18acca64eb150737662356b584e6e06c0d4ea8de12195783b799575455a221a"
+}

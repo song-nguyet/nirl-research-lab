@@ -11,3 +11,4 @@ evidence/ledger/signing_seed.hex
 *.db
 *.keystore
 android/build/*.keystore
+android/build/

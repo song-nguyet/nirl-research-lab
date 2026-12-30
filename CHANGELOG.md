@@ -1,4 +1,22 @@
 # Changelog
+## v3.0.0 — 2026-12-30
+- Deep research lab upgrade: fail-closed Docker sandbox + hardened runner
+  (no shell, executable allowlist, minimal env, post-merge credential filter,
+  killpg timeout), original-code adapter contract (NTP/UCB), claim intelligence
+  (27-field schema, preregistration enforcement, claim-to-code graph
+  146 nodes/227 edges, independent review + COI), mathematical engine
+  (SymPy/mpmath symbolic + counterexample search; Lean backend NOT_RUN),
+  dashboard 10 -> 17 views, evidence anchoring + key registry.
+- Real experiments appended to signed ledger (16 -> 24 records, verify valid):
+  HoloNeuralese real-embedding anchor E2 PASS (Top-1 0.9872+-0.0041 held-out),
+  HRR capacity on real vectors E2 FAIL at K=d/21 (0.8215 < 0.95, Gaussian
+  baseline better), JKO bridge E2 (0.9744, claim threshold 99.75% not met),
+  JEPA synthetic E1, NTP RFC vectors E1 PASS / auth-default E1 FAIL /
+  original-path E0 NOT_RUN (no Docker), UCB privacy E1 FAIL (Gram attack
+  Top-1 1.000 after rotation; not differential privacy).
+- Tests: 106 passed, 1 skipped. Acceptance: docs/ACCEPTANCE-V3.md
+  (PARTIAL: container execution, E3 promotion, external anchoring independence;
+  NOT_RUN: Android physical device, E4 independent reproduction).
 ## v2.0.0 — 2026-12-30
 - V2 platform: backend API/DB/auth, dashboard 10 views, Android APK + Termux client,
   evidence schemas/checkpoints, claim registry V2 (22 claims), Phase 3-4 independent

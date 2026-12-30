@@ -1,0 +1,1522 @@
+{
+  "generated_by": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+  "generated_at": "2026-12-30T11:17:00Z",
+  "runtime_seconds": 363.53,
+  "dataset": {
+    "path": "/home/hatch/workspace/real_emb2000.npz",
+    "sha256": "6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973",
+    "shape": [
+      2000,
+      384
+    ],
+    "note": "A/B two embedding spaces, same 2000 words; MiniLM/BGE per prior round, exact checkpoints unknown"
+  },
+  "ledger_append": "NOT appended by this runner; main flow appends",
+  "records": [
+    {
+      "experiment_id": "v3-holo-anchor-alignment-e2",
+      "claim_id": null,
+      "repository": "holoneuralese",
+      "commit_sha": "b405d9e8101e37f68d4d6c2908fc5a9418854b6c",
+      "source_hash": "79ae67807d2be9be1f7ef6193dbb73f97b86e3b2d7c53995cfa995dbba38213f",
+      "dataset_hash": "6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973",
+      "model_hash": "80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+      "random_seed": 0,
+      "timestamp": "2026-12-30T11:11:04Z",
+      "environment": {
+        "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "cpu_count": 4,
+        "threads_env": "2",
+        "docker": false
+      },
+      "hardware": "x86_64",
+      "software_versions": {
+        "python": "3.12.3",
+        "numpy": "1.26.4"
+      },
+      "raw_result": {
+        "task": "anchor alignment A->B, 1500 train anchors / 500 held-out test, Top-1 retrieval against 500-item test gallery",
+        "criterion": "Procrustes mean Top-1 > identity and > random rotation, paired 95% CI of (procrustes-identity) above 0",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "splits": [
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "a035eb36a517259222f56782cf7f7c70f50e3b7f0df2daef3ca6b63d130c7264",
+            "test_idx_sha256": "8d7dc1bd67168fd4dc65a6181b98e6b34404ebc2f592f130b78d6fa1dbfbb757"
+          },
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "088b74955c7ecdebc9886348f619c44403e0ef6642ff6f29e6a71c464a9f87dc",
+            "test_idx_sha256": "bd154cddee28fffd77750921001f12945081539325b4882692fbc8bd6c61c3db"
+          },
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "ee96e710748b9f8d46153c7c211c1fc6696a8d6841db79593dff70e214d01213",
+            "test_idx_sha256": "c05260b7c3b99e17ed4472cef558ad59c9b49a0b3a8c37a5cab95a9530309b17"
+          },
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "b281a4d7f8746ba877359892455d0124e12c9a37dc9ffacf37f4508f807d3d46",
+            "test_idx_sha256": "f27952f8bcfc17c73cceb7e17df58e81f3afa3931a50166d21fe8d416089c3fc"
+          },
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "fd7b9eb8a9264eb29aba18d75ff88ab4d5e63ddd2ebdc414e11769a7f5d7f61d",
+            "test_idx_sha256": "4f67f98ab5bd13f7e7e811ea6bc871b71aeb10a0eb50d684bf281e2863276615"
+          }
+        ],
+        "top1": {
+          "procrustes": {
+            "mean": 0.9872,
+            "std": 0.004147288270665548,
+            "n": 5,
+            "ci95_low": 0.9820512870113007,
+            "ci95_high": 0.9923487129886992,
+            "sem": 0.0018547236990991423,
+            "values": [
+              0.984,
+              0.988,
+              0.992,
+              0.99,
+              0.982
+            ]
+          },
+          "identity": {
+            "mean": 0.916,
+            "std": 0.007071067811865481,
+            "n": 5,
+            "ci95_low": 0.9072215172153726,
+            "ci95_high": 0.9247784827846275,
+            "sem": 0.003162277660168382,
+            "values": [
+              0.906,
+              0.916,
+              0.916,
+              0.916,
+              0.926
+            ]
+          },
+          "random_rotation": {
+            "mean": 0.0012000000000000001,
+            "std": 0.0017888543819998318,
+            "n": 5,
+            "ci95_low": -0.0010207999999999997,
+            "ci95_high": 0.0034208,
+            "sem": 0.0008,
+            "values": [
+              0.002,
+              0.0,
+              0.0,
+              0.004,
+              0.0
+            ]
+          },
+          "ridge": {
+            "mean": 0.9743999999999999,
+            "std": 0.0029664793948382677,
+            "n": 5,
+            "ci95_low": 0.9707172198327892,
+            "ci95_high": 0.9780827801672106,
+            "sem": 0.001326649916142161,
+            "values": [
+              0.974,
+              0.978,
+              0.976,
+              0.974,
+              0.97
+            ]
+          }
+        },
+        "mean_cosine_to_true": {
+          "procrustes": {
+            "mean": 0.6678816387590086,
+            "std": 0.002188094351004619,
+            "n": 5,
+            "ci95_low": 0.6651651963344002,
+            "ci95_high": 0.6705980811836171,
+            "sem": 0.0009785455420059225,
+            "values": [
+              0.6652788267159033,
+              0.6662335952580709,
+              0.6707154502502639,
+              0.6680307614865405,
+              0.6691495600842647
+            ]
+          },
+          "identity": {
+            "mean": 0.33059335286273134,
+            "std": 0.0018847953148183143,
+            "n": 5,
+            "ci95_low": 0.32825344555822,
+            "ci95_high": 0.3329332601672427,
+            "sem": 0.0008429060895213734,
+            "values": [
+              0.33247685018408835,
+              0.3299405969585959,
+              0.3325764375583019,
+              0.3282317222983685,
+              0.3297411573143021
+            ]
+          },
+          "random_rotation": {
+            "mean": -0.01685140232307557,
+            "std": 0.01922651714062866,
+            "n": 5,
+            "ci95_low": -0.04072044929277584,
+            "ci95_high": 0.007017644646624695,
+            "sem": 0.008598359859402114,
+            "values": [
+              -0.028103190745234652,
+              -0.034316101862607695,
+              0.01160274884666339,
+              -0.005826560450126205,
+              -0.02761390740407269
+            ]
+          },
+          "ridge": {
+            "mean": 0.83011995297289,
+            "std": 0.0011933665001374223,
+            "n": 5,
+            "ci95_low": 0.8286384303010768,
+            "ci95_high": 0.8316014756447032,
+            "sem": 0.0005336897232756576,
+            "values": [
+              0.8297859945638238,
+              0.8282878311259824,
+              0.8301951255334616,
+              0.8310299495865838,
+              0.8313008640545984
+            ]
+          }
+        },
+        "baselines": {
+          "identity_no_alignment": {
+            "mean": 0.916,
+            "std": 0.007071067811865481,
+            "n": 5,
+            "ci95_low": 0.9072215172153726,
+            "ci95_high": 0.9247784827846275,
+            "sem": 0.003162277660168382,
+            "values": [
+              0.906,
+              0.916,
+              0.916,
+              0.916,
+              0.926
+            ]
+          },
+          "random_rotation_negative_control": {
+            "mean": 0.0012000000000000001,
+            "std": 0.0017888543819998318,
+            "n": 5,
+            "ci95_low": -0.0010207999999999997,
+            "ci95_high": 0.0034208,
+            "sem": 0.0008,
+            "values": [
+              0.002,
+              0.0,
+              0.0,
+              0.004,
+              0.0
+            ]
+          },
+          "ridge_conventional": {
+            "mean": 0.9743999999999999,
+            "std": 0.0029664793948382677,
+            "n": 5,
+            "ci95_low": 0.9707172198327892,
+            "ci95_high": 0.9780827801672106,
+            "sem": 0.001326649916142161,
+            "values": [
+              0.974,
+              0.978,
+              0.976,
+              0.974,
+              0.97
+            ]
+          }
+        },
+        "paired_diff_procrustes_minus_identity": {
+          "mean": 0.07119999999999996,
+          "std": 0.008786353054595526,
+          "n": 5,
+          "ci95_low": 0.06029205072252346,
+          "ci95_high": 0.08210794927747646,
+          "sem": 0.003929376540877703,
+          "values": [
+            0.07799999999999996,
+            0.07199999999999995,
+            0.07599999999999996,
+            0.07399999999999995,
+            0.05599999999999994
+          ]
+        },
+        "paired_diff_procrustes_minus_ridge": {
+          "mean": 0.012800000000000011,
+          "std": 0.0030331501776206227,
+          "n": 5,
+          "ci95_low": 0.00903445039336886,
+          "ci95_high": 0.01656554960663116,
+          "sem": 0.0013564659966250547,
+          "values": [
+            0.010000000000000009,
+            0.010000000000000009,
+            0.016000000000000014,
+            0.016000000000000014,
+            0.01200000000000001
+          ]
+        },
+        "effect_size_cohens_dz_vs_identity": 8.103475874186529,
+        "effect_size_cohens_dz_vs_ridge": 4.220035029733037,
+        "chance_top1": 0.002
+      },
+      "log_hash": null,
+      "evidence_level": "E2",
+      "status": "PASS",
+      "reviewer": "nirl-lab-v3-benchmarks",
+      "limitations": "E2 real-data: real embedding pair (MiniLM/BGE per prior round, exact checkpoints unknown, model_hash = hash of the two matrices). No registry claim covers anchor alignment directly (claim_id null); identity baseline is already strong, so the two spaces are largely pre-aligned and this does not show alignment of arbitrary model pairs. Independent reimplementation, original code not run."
+    },
+    {
+      "experiment_id": "v3-holo-hrr-capacity-real-e2",
+      "claim_id": "HOLO-CAPACITY",
+      "repository": "holoneuralese",
+      "commit_sha": "b405d9e8101e37f68d4d6c2908fc5a9418854b6c",
+      "source_hash": "79ae67807d2be9be1f7ef6193dbb73f97b86e3b2d7c53995cfa995dbba38213f",
+      "dataset_hash": "6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973",
+      "model_hash": "80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+      "random_seed": 0,
+      "timestamp": "2026-12-30T11:11:11Z",
+      "environment": {
+        "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "cpu_count": 4,
+        "threads_env": "2",
+        "docker": false
+      },
+      "hardware": "x86_64",
+      "software_versions": {
+        "python": "3.12.3",
+        "numpy": "1.26.4"
+      },
+      "raw_result": {
+        "task": "HRR binding/unbinding capacity, d=384, codebook 500, 16 bundles/seed, cleanup Top-1",
+        "criterion": "scaled claim check: Top-1 >= 0.95 at K=18 (~d/21, scaling the registry claim d=1024,K=48)",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "d": 384,
+        "top1_real_vectors": {
+          "8": {
+            "mean": 0.9984375,
+            "std": 0.0034938562148434213,
+            "n": 5,
+            "ci95_low": 0.9941,
+            "ci95_high": 1.002775,
+            "sem": 0.0015624999999999999,
+            "values": [
+              1.0,
+              1.0,
+              0.9921875,
+              1.0,
+              1.0
+            ]
+          },
+          "16": {
+            "mean": 0.87578125,
+            "std": 0.01798572567690834,
+            "n": 5,
+            "ci95_low": 0.8534526021317344,
+            "ci95_high": 0.8981098978682656,
+            "sem": 0.008043461047646094,
+            "values": [
+              0.88671875,
+              0.89453125,
+              0.84765625,
+              0.87109375,
+              0.87890625
+            ]
+          },
+          "18": {
+            "mean": 0.8215277777777779,
+            "std": 0.01847143899759775,
+            "n": 5,
+            "ci95_low": 0.7985961338504473,
+            "ci95_high": 0.8444594217051085,
+            "sem": 0.00826067864817383,
+            "values": [
+              0.8020833333333334,
+              0.8472222222222222,
+              0.8333333333333334,
+              0.8090277777777778,
+              0.8159722222222222
+            ]
+          },
+          "24": {
+            "mean": 0.6682291666666667,
+            "std": 0.019712698820599516,
+            "n": 5,
+            "ci95_low": 0.6437565421862737,
+            "ci95_high": 0.6927017911470597,
+            "sem": 0.00881578691656809,
+            "values": [
+              0.6614583333333334,
+              0.6744791666666666,
+              0.6770833333333334,
+              0.6380208333333334,
+              0.6901041666666666
+            ]
+          },
+          "32": {
+            "mean": 0.497265625,
+            "std": 0.022760401768683148,
+            "n": 5,
+            "ci95_low": 0.46900938415865,
+            "ci95_high": 0.52552186584135,
+            "sem": 0.010178761109996392,
+            "values": [
+              0.4765625,
+              0.515625,
+              0.52734375,
+              0.48046875,
+              0.486328125
+            ]
+          },
+          "48": {
+            "mean": 0.29453125,
+            "std": 0.010392223926684848,
+            "n": 5,
+            "ci95_low": 0.2816296683348783,
+            "ci95_high": 0.30743283166512175,
+            "sem": 0.0046475438274934215,
+            "values": [
+              0.2877604166666667,
+              0.2955729166666667,
+              0.2825520833333333,
+              0.3098958333333333,
+              0.296875
+            ]
+          },
+          "64": {
+            "mean": 0.1919921875,
+            "std": 0.008100172403643642,
+            "n": 5,
+            "ci95_low": 0.18193610744394684,
+            "ci95_high": 0.20204826755605315,
+            "sem": 0.0036225072248030096,
+            "values": [
+              0.18359375,
+              0.18359375,
+              0.19921875,
+              0.2001953125,
+              0.193359375
+            ]
+          }
+        },
+        "baselines": {
+          "gaussian_filler_codebook": {
+            "8": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 5,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "sem": 0.0,
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "16": {
+              "mean": 0.953125,
+              "std": 0.01324673824829154,
+              "n": 5,
+              "ci95_low": 0.9366796388807132,
+              "ci95_high": 0.9695703611192868,
+              "sem": 0.0059241214406652734,
+              "values": [
+                0.9375,
+                0.97265625,
+                0.953125,
+                0.9453125,
+                0.95703125
+              ]
+            },
+            "18": {
+              "mean": 0.9284722222222221,
+              "std": 0.018794956392672698,
+              "n": 5,
+              "ci95_low": 0.9051389427910675,
+              "ci95_high": 0.9518055016533767,
+              "sem": 0.008405360025632077,
+              "values": [
+                0.9236111111111112,
+                0.8993055555555556,
+                0.9409722222222222,
+                0.9305555555555556,
+                0.9479166666666666
+              ]
+            },
+            "24": {
+              "mean": 0.81875,
+              "std": 0.006790835838752752,
+              "n": 5,
+              "ci95_low": 0.8103194153853694,
+              "ci95_high": 0.8271805846146305,
+              "sem": 0.0030369541118985908,
+              "values": [
+                0.8203125,
+                0.8151041666666666,
+                0.8203125,
+                0.8098958333333334,
+                0.828125
+              ]
+            },
+            "32": {
+              "mean": 0.643359375,
+              "std": 0.024651192149956206,
+              "n": 5,
+              "ci95_low": 0.6127557841893154,
+              "ci95_high": 0.6739629658106845,
+              "sem": 0.011024348274742253,
+              "values": [
+                0.634765625,
+                0.685546875,
+                0.640625,
+                0.62109375,
+                0.634765625
+              ]
+            },
+            "48": {
+              "mean": 0.4221354166666667,
+              "std": 0.020821122723707626,
+              "n": 5,
+              "ci95_low": 0.396286722770679,
+              "ci95_high": 0.4479841105626544,
+              "sem": 0.009311489155615164,
+              "values": [
+                0.40234375,
+                0.44921875,
+                0.4231770833333333,
+                0.4010416666666667,
+                0.4348958333333333
+              ]
+            },
+            "64": {
+              "mean": 0.28515625,
+              "std": 0.008652365794272143,
+              "n": 5,
+              "ci95_low": 0.27441464120877007,
+              "ci95_high": 0.29589785879122993,
+              "sem": 0.0038694556164372944,
+              "values": [
+                0.2822265625,
+                0.296875,
+                0.2890625,
+                0.2841796875,
+                0.2734375
+              ]
+            }
+          }
+        },
+        "effect_size_cohens_dz_real_vs_gaussian_at_K18": -3.3565619782061535,
+        "chance_top1": 0.002
+      },
+      "log_hash": null,
+      "evidence_level": "E2",
+      "status": "FAIL",
+      "reviewer": "nirl-lab-v3-benchmarks",
+      "limitations": "E2 for the vectors (real embeddings) but composition is synthetic HRR; registry claim is d=1024,K=48, here d=384 with K scaled to d/21=18, so PASS/FAIL is against the scaled criterion only, not a direct replication. Roles are random unit Gaussian vectors. Independent reimplementation, original code not run."
+    },
+    {
+      "experiment_id": "v3-jepa-heldout-synthetic-e1",
+      "claim_id": "JEPA-SJ1-SJ3",
+      "repository": "jepa-neuralese",
+      "commit_sha": "48c427101d109414efa7862269477456a4150c63",
+      "source_hash": "79ae67807d2be9be1f7ef6193dbb73f97b86e3b2d7c53995cfa995dbba38213f",
+      "dataset_hash": null,
+      "model_hash": "8b6fc6dab0ab20b56fae0e853594ce0d29487d85431b25a896025f9a1e91ff0f",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+      "random_seed": 0,
+      "timestamp": "2026-12-30T11:11:59Z",
+      "environment": {
+        "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "cpu_count": 4,
+        "threads_env": "2",
+        "docker": false
+      },
+      "hardware": "x86_64",
+      "software_versions": {
+        "python": "3.12.3",
+        "numpy": "1.26.4"
+      },
+      "raw_result": {
+        "task": "synthetic damped pendulum; fixed random tanh encoder (3->16), latent next-step prediction, held-out trajectories (disjoint initial conditions), 200 train / 50 test traj",
+        "criterion": "SJ-1 finite-sample rel err < 0.10 AND linear latent predictor 1-step normalised MSE below persistence (paired CI of difference above 0)",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "sj1_whitened_predictor_vs_canonical_correlations": {
+          "rel_err_population_identity": {
+            "mean": 2.830253629342764e-15,
+            "std": 8.079947068069122e-16,
+            "n": 5,
+            "ci95_low": 1.8271565282412395e-15,
+            "ci95_high": 3.8333507304442886e-15,
+            "sem": 3.6134621797605353e-16,
+            "values": [
+              2.6091333022516315e-15,
+              2.440371444719721e-15,
+              4.045144287486162e-15,
+              1.915031597112151e-15,
+              3.1415875151441544e-15
+            ]
+          },
+          "rel_err_finite_sample_ridge_n2000": {
+            "mean": 0.018196004676613316,
+            "std": 0.004521622202688367,
+            "n": 5,
+            "ci95_low": 0.012582569235040704,
+            "ci95_high": 0.023809440118185927,
+            "sem": 0.0020221309227567044,
+            "values": [
+              0.017161202051826266,
+              0.01973808630474119,
+              0.013161436377905528,
+              0.025082223554040238,
+              0.01583707509455335
+            ]
+          },
+          "note": "population identity is tautological when the predictor is the optimal linear predictor; finite-sample version measures estimation error only"
+        },
+        "heldout_latent_mse_over_variance_1step": {
+          "jepa_linear_predictor": {
+            "mean": 0.0009631984979876823,
+            "std": 0.00039144158593327024,
+            "n": 5,
+            "ci95_low": 0.00047723749255985855,
+            "ci95_high": 0.001449159503415506,
+            "sem": 0.00017505799907342355,
+            "values": [
+              0.0015319926156613243,
+              0.0010573100845765828,
+              0.00045611098891798295,
+              0.0008103063191985401,
+              0.000960272481583982
+            ]
+          },
+          "mlp_predictor": {
+            "mean": 0.0005347124859080357,
+            "std": 0.0001333148628783131,
+            "n": 5,
+            "ci95_low": 0.00036920675751600523,
+            "ci95_high": 0.0007002182143000663,
+            "sem": 5.962021916139427e-05,
+            "values": [
+              0.0007304066789662416,
+              0.0005932711725287908,
+              0.000383349632267474,
+              0.0005073732967733065,
+              0.00045916164900436574
+            ]
+          },
+          "persistence": {
+            "mean": 0.012974229050505515,
+            "std": 0.0021053827568784027,
+            "n": 5,
+            "ci95_low": 0.010360470170227917,
+            "ci95_high": 0.015587987930783113,
+            "sem": 0.0009415557926072042,
+            "values": [
+              0.01337201332337412,
+              0.014008373313458933,
+              0.015733856743130662,
+              0.01110510344286615,
+              0.010651798429697712
+            ]
+          }
+        },
+        "heldout_latent_mse_over_variance_10step_rollout": {
+          "jepa_linear_predictor": {
+            "mean": 0.3032154074935471,
+            "std": 0.16999266470673324,
+            "n": 5,
+            "ci95_low": 0.09217547401463039,
+            "ci95_high": 0.5142553409724637,
+            "sem": 0.07602303079211697,
+            "values": [
+              0.6017464786044898,
+              0.2792933673362066,
+              0.23199292841846483,
+              0.20992669948874146,
+              0.19311756361983287
+            ]
+          },
+          "mlp_predictor": {
+            "mean": 0.5897709106058918,
+            "std": 0.5623676761627112,
+            "n": 5,
+            "ci95_low": -0.10838884336242549,
+            "ci95_high": 1.2879306645742092,
+            "sem": 0.25149847044968204,
+            "values": [
+              0.31805522177131773,
+              0.5376724508909584,
+              0.2623893267610282,
+              0.25609671409983187,
+              1.574640839506323
+            ]
+          },
+          "persistence": {
+            "mean": 1.1822336351299134,
+            "std": 0.16232858051213414,
+            "n": 5,
+            "ci95_low": 0.9807083934842906,
+            "ci95_high": 1.3837588767755362,
+            "sem": 0.0725955481432359,
+            "values": [
+              1.2932489581633075,
+              0.942168128353188,
+              1.3653226174335478,
+              1.1704581099679403,
+              1.139970361731583
+            ]
+          }
+        },
+        "baselines": {
+          "mlp_predictor": {
+            "mean": 0.0005347124859080357,
+            "std": 0.0001333148628783131,
+            "n": 5,
+            "ci95_low": 0.00036920675751600523,
+            "ci95_high": 0.0007002182143000663,
+            "sem": 5.962021916139427e-05,
+            "values": [
+              0.0007304066789662416,
+              0.0005932711725287908,
+              0.000383349632267474,
+              0.0005073732967733065,
+              0.00045916164900436574
+            ]
+          },
+          "trivial_persistence": {
+            "mean": 0.012974229050505515,
+            "std": 0.0021053827568784027,
+            "n": 5,
+            "ci95_low": 0.010360470170227917,
+            "ci95_high": 0.015587987930783113,
+            "sem": 0.0009415557926072042,
+            "values": [
+              0.01337201332337412,
+              0.014008373313458933,
+              0.015733856743130662,
+              0.01110510344286615,
+              0.010651798429697712
+            ]
+          }
+        },
+        "paired_diff_persistence_minus_linear_1step": {
+          "mean": 0.012011030552517832,
+          "std": 0.0022310251455772696,
+          "n": 5,
+          "ci95_low": 0.009241291051553541,
+          "ci95_high": 0.014780770053482124,
+          "sem": 0.0009977447770044279,
+          "values": [
+            0.011840020707712794,
+            0.012951063228882351,
+            0.015277745754212679,
+            0.01029479712366761,
+            0.00969152594811373
+          ]
+        },
+        "effect_size_cohens_dz_linear_vs_persistence": 5.383637462055598,
+        "effect_size_cohens_dz_linear_vs_mlp": -1.5967469274657502,
+        "power_analysis": {
+          "n_seeds": 5,
+          "achieved_power_at_observed_dz": 1.0,
+          "required_n_pairs_for_80pct_power_at_observed_dz": 1,
+          "note": "normal approximation, alpha=0.05 two-sided; post-hoc power at observed effect is descriptive only"
+        }
+      },
+      "log_hash": null,
+      "evidence_level": "E1",
+      "status": "PASS",
+      "reviewer": "nirl-lab-v3-benchmarks",
+      "limitations": "E1 synthetic only (pendulum + linear-Gaussian); statistical rigor (multi-seed CI/effect/power) does not raise the evidence level for the scientific claim. Encoder is a fixed random projection, not a trained JEPA encoder; SJ-3 EDMD equivalence and SJ-5 planning are not tested here. Independent reimplementation, original code not run."
+    },
+    {
+      "experiment_id": "v3-jko-bridge-heldout-e2",
+      "claim_id": "JKO-BRIDGE-TOP1",
+      "repository": "jko-neuralese",
+      "commit_sha": "d87c57ea43494e88f122b6ef9ac323b89800c816",
+      "source_hash": "79ae67807d2be9be1f7ef6193dbb73f97b86e3b2d7c53995cfa995dbba38213f",
+      "dataset_hash": "6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973",
+      "model_hash": "80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+      "random_seed": 0,
+      "timestamp": "2026-12-30T11:13:48Z",
+      "environment": {
+        "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "cpu_count": 4,
+        "threads_env": "2",
+        "docker": false
+      },
+      "hardware": "x86_64",
+      "software_versions": {
+        "python": "3.12.3",
+        "numpy": "1.26.4"
+      },
+      "raw_result": {
+        "task": "A->B bridge, 1500 train anchors / 500 held-out test, Top-1 retrieval against 500-item test gallery",
+        "criterion": "best bridge mean Top-1 >= 0.95 held-out and above identity and shuffled-anchor negative control",
+        "registry_claim_threshold_top1": 0.9975,
+        "claim_threshold_met_by_best_bridge": false,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "splits": [
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "a035eb36a517259222f56782cf7f7c70f50e3b7f0df2daef3ca6b63d130c7264",
+            "test_idx_sha256": "8d7dc1bd67168fd4dc65a6181b98e6b34404ebc2f592f130b78d6fa1dbfbb757"
+          },
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "088b74955c7ecdebc9886348f619c44403e0ef6642ff6f29e6a71c464a9f87dc",
+            "test_idx_sha256": "bd154cddee28fffd77750921001f12945081539325b4882692fbc8bd6c61c3db"
+          },
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "ee96e710748b9f8d46153c7c211c1fc6696a8d6841db79593dff70e214d01213",
+            "test_idx_sha256": "c05260b7c3b99e17ed4472cef558ad59c9b49a0b3a8c37a5cab95a9530309b17"
+          },
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "b281a4d7f8746ba877359892455d0124e12c9a37dc9ffacf37f4508f807d3d46",
+            "test_idx_sha256": "f27952f8bcfc17c73cceb7e17df58e81f3afa3931a50166d21fe8d416089c3fc"
+          },
+          {
+            "n_train": 1500,
+            "n_test": 500,
+            "disjoint": true,
+            "train_idx_sha256": "fd7b9eb8a9264eb29aba18d75ff88ab4d5e63ddd2ebdc414e11769a7f5d7f61d",
+            "test_idx_sha256": "4f67f98ab5bd13f7e7e811ea6bc871b71aeb10a0eb50d684bf281e2863276615"
+          }
+        ],
+        "top1": {
+          "ridge_bridge": {
+            "mean": 0.9743999999999999,
+            "std": 0.0029664793948382677,
+            "n": 5,
+            "ci95_low": 0.9707172198327892,
+            "ci95_high": 0.9780827801672106,
+            "sem": 0.001326649916142161,
+            "values": [
+              0.974,
+              0.978,
+              0.976,
+              0.974,
+              0.97
+            ]
+          },
+          "infonce_bridge": {
+            "mean": 0.976,
+            "std": 0.0028284271247461927,
+            "n": 5,
+            "ci95_low": 0.972488606886149,
+            "ci95_high": 0.9795113931138509,
+            "sem": 0.0012649110640673528,
+            "values": [
+              0.976,
+              0.976,
+              0.98,
+              0.972,
+              0.976
+            ]
+          },
+          "identity": {
+            "mean": 0.916,
+            "std": 0.007071067811865481,
+            "n": 5,
+            "ci95_low": 0.9072215172153726,
+            "ci95_high": 0.9247784827846275,
+            "sem": 0.003162277660168382,
+            "values": [
+              0.906,
+              0.916,
+              0.916,
+              0.916,
+              0.926
+            ]
+          },
+          "shuffled_anchor_ridge": {
+            "mean": 0.0016,
+            "std": 0.0016733200530681513,
+            "n": 5,
+            "ci95_low": -0.0004773681811368923,
+            "ci95_high": 0.0036773681811368922,
+            "sem": 0.0007483314773547884,
+            "values": [
+              0.002,
+              0.0,
+              0.0,
+              0.002,
+              0.004
+            ]
+          }
+        },
+        "baselines": {
+          "identity": {
+            "mean": 0.916,
+            "std": 0.007071067811865481,
+            "n": 5,
+            "ci95_low": 0.9072215172153726,
+            "ci95_high": 0.9247784827846275,
+            "sem": 0.003162277660168382,
+            "values": [
+              0.906,
+              0.916,
+              0.916,
+              0.916,
+              0.926
+            ]
+          },
+          "direct_ridge": {
+            "mean": 0.9743999999999999,
+            "std": 0.0029664793948382677,
+            "n": 5,
+            "ci95_low": 0.9707172198327892,
+            "ci95_high": 0.9780827801672106,
+            "sem": 0.001326649916142161,
+            "values": [
+              0.974,
+              0.978,
+              0.976,
+              0.974,
+              0.97
+            ]
+          },
+          "shuffled_anchor_negative_control": {
+            "mean": 0.0016,
+            "std": 0.0016733200530681513,
+            "n": 5,
+            "ci95_low": -0.0004773681811368923,
+            "ci95_high": 0.0036773681811368922,
+            "sem": 0.0007483314773547884,
+            "values": [
+              0.002,
+              0.0,
+              0.0,
+              0.002,
+              0.004
+            ]
+          }
+        },
+        "effect_size_cohens_dz_ridge_vs_identity": 6.578846272266248,
+        "effect_size_cohens_dz_infonce_vs_ridge": 0.4472135954999579,
+        "chance_top1": 0.002
+      },
+      "log_hash": null,
+      "evidence_level": "E2",
+      "status": "PASS",
+      "reviewer": "nirl-lab-v3-benchmarks",
+      "limitations": "E2 real-data but a different model pair than the registry claim (99.75% across 3 LLMs): PASS/FAIL is against the operational criterion above; claim_threshold_met_by_best_bridge records the 99.75% comparison separately. Identity baseline is already strong (spaces largely pre-aligned). Exact embedding checkpoints unknown. Independent reimplementation, original code not run."
+    },
+    {
+      "experiment_id": "v3-ntp-rfc-vectors-e1",
+      "claim_id": "SDK-CRYPTO-RFC",
+      "repository": "neuralese-sdk",
+      "commit_sha": "2db3aa2d6871a87ddae1c2d123889b50476b3925",
+      "source_hash": "79ae67807d2be9be1f7ef6193dbb73f97b86e3b2d7c53995cfa995dbba38213f",
+      "dataset_hash": null,
+      "model_hash": "f8045a7918e4a71f6adff6a495311af46eff3e8be1163f2e925ba6396ca63b1d",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+      "random_seed": 0,
+      "timestamp": "2026-12-30T11:13:48Z",
+      "environment": {
+        "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "cpu_count": 4,
+        "threads_env": "2",
+        "docker": false
+      },
+      "hardware": "x86_64",
+      "software_versions": {
+        "python": "3.12.3",
+        "numpy": "1.26.4"
+      },
+      "raw_result": {
+        "task": "RFC 7748/8439/5869 vectors via independent reimplementation in benchmarks/neuralese_sdk (cryptography library not installed on this VM)",
+        "criterion": "all RFC vectors match and all ct/tag bit flips rejected",
+        "checks": {
+          "rfc7748_vector1_ok": true,
+          "rfc7748_alice_pub_ok": true,
+          "rfc7748_dh_symmetry_ok": true,
+          "rfc8439_tag_ok": true,
+          "rfc8439_ct_prefix_ok": true,
+          "rfc8439_roundtrip_ok": true,
+          "rfc5869_case1_ok": true,
+          "rfc5869_case2_prefix_ok": true
+        },
+        "rfc5869_case2_okm_prefix": "b11e398dc80327a1c8e7f78c596a49344f012eda",
+        "baselines": {
+          "aead_tamper_negative_control": {
+            "bit_flips": 256,
+            "rejected": 256,
+            "wilson_rejection_rate": {
+              "p": 1.0,
+              "ci95_low": 0.9852156082782743,
+              "ci95_high": 1.0,
+              "n": 256
+            }
+          }
+        },
+        "constant_time": false
+      },
+      "log_hash": null,
+      "evidence_level": "E1",
+      "status": "PASS",
+      "reviewer": "nirl-lab-v3-benchmarks",
+      "limitations": "E1 reimplementation correctness only: pure-Python, not constant-time, not the original code path (original-path NOT_RUN, separate record). Passing RFC vectors says nothing about protocol authentication defaults."
+    },
+    {
+      "experiment_id": "v3-ntp-protocol-sim-e1",
+      "claim_id": "SDK-AUTH-DEFAULT",
+      "repository": "neuralese-sdk",
+      "commit_sha": "2db3aa2d6871a87ddae1c2d123889b50476b3925",
+      "source_hash": "79ae67807d2be9be1f7ef6193dbb73f97b86e3b2d7c53995cfa995dbba38213f",
+      "dataset_hash": null,
+      "model_hash": "439ccbfc382170840006d9acc146e9865b7f1b319253492497eec96362e6948b",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+      "random_seed": 0,
+      "timestamp": "2026-12-30T11:13:48Z",
+      "environment": {
+        "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "cpu_count": 4,
+        "threads_env": "2",
+        "docker": false
+      },
+      "hardware": "x86_64",
+      "software_versions": {
+        "python": "3.12.3",
+        "numpy": "1.26.4"
+      },
+      "raw_result": {
+        "task": "protocol simulation (not original code): unauthenticated-handshake MITM, replay window, nonce-reuse XOR leak, counter-reset frame reproduction, 76-byte frame parser fuzzing",
+        "criterion": "registry claim 'authenticated by default' holds only if unauthenticated MITM fails",
+        "mitm": {
+          "mitm_succeeds_without_auth": true,
+          "psk_transcript_mac_blocks_mitm": true
+        },
+        "replay_window": {
+          "accepted": 100,
+          "replays_rejected": true
+        },
+        "nonce_reuse": {
+          "xor_leak_confirmed": true
+        },
+        "counter_reset_identical_frame": true,
+        "parser_fuzz": {
+          "random_cases": 2000,
+          "random_accepted": 0,
+          "mutated_cases": 2000,
+          "mutated_accepted": 0,
+          "crashes": 0
+        },
+        "baselines": {
+          "psk_transcript_mac_control": {
+            "blocks_mitm": true
+          },
+          "valid_frame_accepted": true
+        }
+      },
+      "log_hash": null,
+      "evidence_level": "E1",
+      "status": "FAIL",
+      "reviewer": "nirl-lab-v3-benchmarks",
+      "limitations": "E1 simulation of the behaviour described in audits/neuralese-sdk.md (F-01/F-02), not the original code: FAIL means the simulated unauthenticated default admits MITM, consistent with the audit; it is not a fresh execution of the original handshake. Frame field layout is assumed from the audit (44B header AAD + 16B ct + 16B tag); fuzz results cover our parser, not the original parser."
+    },
+    {
+      "experiment_id": "v3-ntp-original-path-not-run",
+      "claim_id": "SDK-CRYPTO-RFC",
+      "repository": "neuralese-sdk",
+      "commit_sha": "2db3aa2d6871a87ddae1c2d123889b50476b3925",
+      "source_hash": "79ae67807d2be9be1f7ef6193dbb73f97b86e3b2d7c53995cfa995dbba38213f",
+      "dataset_hash": null,
+      "model_hash": null,
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+      "random_seed": 0,
+      "timestamp": "2026-12-30T11:13:48Z",
+      "environment": {
+        "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "cpu_count": 4,
+        "threads_env": "2",
+        "docker": false
+      },
+      "hardware": "x86_64",
+      "software_versions": {
+        "python": "3.12.3",
+        "numpy": "1.26.4"
+      },
+      "raw_result": {
+        "task": "execute original neuralese-sdk code path",
+        "criterion": "n/a",
+        "reason": "no Docker on this VM; original repo code is read-only and must not run outside a sandbox",
+        "baselines": {}
+      },
+      "log_hash": null,
+      "evidence_level": "E0",
+      "status": "NOT_RUN",
+      "reviewer": "nirl-lab-v3-benchmarks",
+      "limitations": "Original-path NOT_RUN: no Docker/sandbox available on this VM, so the original code was not executed. E1 reimplementation records are separate and must not be read as original-code evidence."
+    },
+    {
+      "experiment_id": "v3-ucb-privacy-attacks-e1",
+      "claim_id": "UCB-PRIVACY",
+      "repository": "universal-cognitive-bus",
+      "commit_sha": "8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4",
+      "source_hash": "79ae67807d2be9be1f7ef6193dbb73f97b86e3b2d7c53995cfa995dbba38213f",
+      "dataset_hash": "6d2fe2db3694ee14c74c0e258b30fc601034769261abc4f0b37bd6c241751973",
+      "model_hash": "80cd282c13878152460145b0ad0aaa6f23a8c2a60ee513a1be65f2c8fb7216cc",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 benchmarks/v3/run_v3.py",
+      "random_seed": 0,
+      "timestamp": "2026-12-30T11:17:00Z",
+      "environment": {
+        "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "cpu_count": 4,
+        "threads_env": "2",
+        "docker": false
+      },
+      "hardware": "x86_64",
+      "software_versions": {
+        "python": "3.12.3",
+        "numpy": "1.26.4"
+      },
+      "raw_result": {
+        "task": "privacy attacks on rotation(+noise/redaction) protection, real embeddings subset n=500, d=384",
+        "criterion": "protection holds only if some noise level keeps utility cosine >= 0.9 while Gram dictionary attack Top-1 <= 0.05",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 500,
+        "chance_top1": 0.002,
+        "gram_dictionary_attack_rotation_only": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 5,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "sem": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "known_plaintext_k10": {
+          "mean": 0.004081632653061225,
+          "std": 0.002040816326530612,
+          "n": 5,
+          "ci95_low": 0.0015480307324328923,
+          "ci95_high": 0.006615234573689557,
+          "sem": 0.0009126808071427712,
+          "values": [
+            0.0020408163265306124,
+            0.004081632653061225,
+            0.006122448979591836,
+            0.0020408163265306124,
+            0.006122448979591836
+          ]
+        },
+        "known_plaintext_k50": {
+          "mean": 0.6222222222222222,
+          "std": 0.021430335024428763,
+          "n": 5,
+          "ci95_low": 0.5956172126131976,
+          "ci95_high": 0.6488272318312469,
+          "sem": 0.009583937179043465,
+          "values": [
+            0.6333333333333333,
+            0.5888888888888889,
+            0.6466666666666666,
+            0.62,
+            0.6222222222222222
+          ]
+        },
+        "adaptive_chosen_plaintext_budget50": {
+          "mean": 0.6288888888888888,
+          "std": 0.02398559238324766,
+          "n": 5,
+          "ci95_low": 0.5991116168533825,
+          "ci95_high": 0.6586661609243951,
+          "sem": 0.01072668300990859,
+          "values": [
+            0.6488888888888888,
+            0.6111111111111112,
+            0.6066666666666667,
+            0.66,
+            0.6177777777777778
+          ]
+        },
+        "random_known_pair_selection_budget50": {
+          "mean": 0.6066666666666667,
+          "std": 0.022388268532899873,
+          "n": 5,
+          "ci95_low": 0.5788724161909626,
+          "ci95_high": 0.6344609171423707,
+          "sem": 0.01001233806761672,
+          "values": [
+            0.5977777777777777,
+            0.6377777777777778,
+            0.5866666666666667,
+            0.6222222222222222,
+            0.5888888888888889
+          ]
+        },
+        "cross_session_gram_linking_fresh_rotation": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 5,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "sem": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "key_reuse_direct_linking": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 5,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "sem": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "fresh_rotation_direct_linking": {
+          "mean": 0.004,
+          "std": 0.0024494897427831783,
+          "n": 5,
+          "ci95_low": 0.0009590443607313181,
+          "ci95_high": 0.007040955639268682,
+          "sem": 0.0010954451150103322,
+          "values": [
+            0.004,
+            0.002,
+            0.008,
+            0.004,
+            0.002
+          ]
+        },
+        "noise_sweep": {
+          "0.0": {
+            "gram_attack_top1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 5,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "sem": 0.0,
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "utility_cosine": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 5,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "sem": 0.0,
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "0.01": {
+            "gram_attack_top1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 5,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "sem": 0.0,
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "utility_cosine": {
+              "mean": 0.9999501351200841,
+              "std": 5.446127626084621e-09,
+              "n": 5,
+              "ci95_low": 0.9999501283589076,
+              "ci95_high": 0.9999501418812606,
+              "sem": 2.435582317212954e-09,
+              "values": [
+                0.9999501286405191,
+                0.9999501395614514,
+                0.999950131568746,
+                0.9999501417028107,
+                0.9999501341268938
+              ]
+            }
+          },
+          "0.03": {
+            "gram_attack_top1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 5,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "sem": 0.0,
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "utility_cosine": {
+              "mean": 0.9995515039987637,
+              "std": 3.130332766702095e-08,
+              "n": 5,
+              "ci95_low": 0.9995514651367798,
+              "ci95_high": 0.9995515428607475,
+              "sem": 1.399927371708175e-08,
+              "values": [
+                0.9995515172348073,
+                0.9995514566268482,
+                0.999551531999093,
+                0.9995515257408647,
+                0.9995514883922052
+              ]
+            }
+          },
+          "0.1": {
+            "gram_attack_top1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 5,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "sem": 0.0,
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "utility_cosine": {
+              "mean": 0.9950491010632178,
+              "std": 2.926204319756366e-06,
+              "n": 5,
+              "ci95_low": 0.9950454682831442,
+              "ci95_high": 0.9950527338432913,
+              "sem": 1.308638355005753e-06,
+              "values": [
+                0.9950522193170331,
+                0.9950478844538582,
+                0.9950503320052767,
+                0.9950504179343856,
+                0.9950446516055353
+              ]
+            }
+          },
+          "0.3": {
+            "gram_attack_top1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 5,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "sem": 0.0,
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "utility_cosine": {
+              "mean": 0.957893622540867,
+              "std": 5.506439033306027e-05,
+              "n": 5,
+              "ci95_low": 0.957825262030765,
+              "ci95_high": 0.9579619830509689,
+              "sem": 2.4625543984861008e-05,
+              "values": [
+                0.9579213521905205,
+                0.9578312437713267,
+                0.9579409206602854,
+                0.9578365477047643,
+                0.9579380483774385
+              ]
+            }
+          },
+          "1.0": {
+            "gram_attack_top1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 5,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "sem": 0.0,
+              "values": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "utility_cosine": {
+              "mean": 0.7067360104648881,
+              "std": 0.0010590178133525314,
+              "n": 5,
+              "ci95_low": 0.7054212769776022,
+              "ci95_high": 0.708050743952174,
+              "sem": 0.0004736071640078889,
+              "values": [
+                0.7082986191557498,
+                0.7058516011519806,
+                0.7059377483072197,
+                0.7062402904919146,
+                0.7073517932175759
+              ]
+            }
+          }
+        },
+        "redaction": {
+          "project_out_top32_pcs": {
+            "gram_attack_top1": 0.98,
+            "utility_cosine_to_original": 0.7957689203231811
+          },
+          "zero_top_half_variance_coords": {
+            "gram_attack_top1": 1.0,
+            "utility_cosine_to_original": 0.6389471982716786
+          }
+        },
+        "metadata": {
+          "norm_mean": 1.0000000005956058,
+          "norm_std": 3.235194596581302e-08,
+          "note": "unit-norm embeddings: norm metadata carries ~no identity signal; timing/length metadata not available in this dataset"
+        },
+        "baselines": {
+          "no_protection_top1": 1.0,
+          "random_rotation_is_the_protection": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 5,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "sem": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "shuffled_dictionary_negative_control": 0.006
+        },
+        "differential_privacy": {
+          "is_dp": false,
+          "reason": "no epsilon/delta, no sensitivity bound, no privacy accountant; rotation+noise here is obfuscation, not differential privacy"
+        }
+      },
+      "log_hash": null,
+      "evidence_level": "E1",
+      "status": "FAIL",
+      "reviewer": "nirl-lab-v3-benchmarks",
+      "limitations": "E1 attack simulation on real embeddings (subset 500 of A): attacker knows the dictionary/Gram profiles (strong attacker); results bound privacy under that model only. Not differential privacy (no epsilon/delta/accountant). Independent reimplementation, original code not run."
+    }
+  ]
+}
