@@ -1,0 +1,4 @@
+# file: /home/hatch/workspace/nirl/repo/benchmarks/neuralese_sdk/crypto_suite.py
+# hypothesis_version: 6.179.0
+
+[b'\x00', b'A', b'B', b'expand 32-byte k', b'ntp', 100, 127, 128, 130, 248, 254, 255, 256, 500, 1000, 121665, 4294967295, 21267647620597763993911028882763415551, '0b', '<16I', '<3I', '<4I', '<8I', '<QQ', 'accepted', 'alice_pub', 'alice_pub_ok', 'all_unique', 'cases', 'ct_prefix_ok', 'dh_symmetry_ok', 'exceptions', 'f0f1f2f3f4f5f6f7f8f9', 'generated', 'little', 'mitm', 'nonce_reuse_leak', 'nonce_uniqueness', 'okm_ok', 'replay_window', 'replays_rejected', 'rfc5869', 'rfc7748', 'rfc8439', 'roundtrip_ok', 'tag_ok', 'unique', 'vector1', 'xor_leak_confirmed']
