@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-Repository `jko-neuralese` audited by NIRL (independent lab). Commit `d87c57ea4349` (2026-12-27T12:15:47Z), 42 files, license MIT, manifest SHA-256 `4c3f66f12a58526c…`. 0 registered claims, 0 evidence records.
+Repository `jko-neuralese` audited by NIRL (independent lab). Commit `d87c57ea4349` (2026-12-27T12:15:47Z), 42 files, license MIT, manifest SHA-256 `4c3f66f12a58526c…`. 3 registered claims, 1 evidence records.
 
 ## 2. Architecture Review
 
@@ -22,11 +22,13 @@ See FINDINGS.md and security audit module output.
 
 ## 6. Scientific Claims
 
-No claims registered yet.
+- `JKO-BRIDGE-TOP1` [INCONCLUSIVE] Cross-family embedding bridge Top-1 99.75% held-out (3 LLMs)
+- `JKO-RELAY-30` [INCONCLUSIVE] 30-layer relay retains 33.33% identity
+- `JKO-LEAKAGE` [CONFIRMED] Bridge output does not anonymize embeddings
 
 ## 7. Benchmark Results
 
-No benchmark evidence yet (NOT_RUN).
+- 51bd4091ed8f44b2 [E1/PASS] {'suite': 'jko_neuralese', 'evidence_level': 'E1_synthetic', 'real_embeddings_in_repo': False, 'note': 'No embedding/checkpoint artifacts in audited repo; synth
 
 ## 8. Reproduction Results
 
@@ -34,7 +36,7 @@ Author-run results are never labelled independent reproduction (spec rule). E4 r
 
 ## 9. Evidence Ledger
 
-0 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
+1 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
 
 ## 10. Limitations
 
