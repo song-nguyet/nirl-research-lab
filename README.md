@@ -43,3 +43,42 @@ Xem [methodology/audit-criteria.md](methodology/audit-criteria.md). Nguyên tắ
 - **Sâu:** NTP v0.4 trong neuralese-sdk và bảo vệ dữ liệu Universal Cognitive Bus — hai ưu tiên của chủ hệ.
 - **Khung + ban đầu:** 12 repo cốt lõi còn lại và 6 repo liên quan — claim chính, bề mặt bảo mật, trạng thái test đã biết, câu hỏi cho vòng sau.
 - Kết luận vòng 1: xem [FINDINGS.md](FINDINGS.md). Chưa phần nào được khuyến nghị cho dữ liệu riêng tư production; bản Rust NTP v0.4 gần nhất nhưng cần PSK bắt buộc + rà soát độc lập thêm.
+
+---
+
+## NIRL software (Master Build Specification v1.0)
+
+Installable, executable audit lab — not just reports. Architecture per spec §3:
+`core/` (repository scanner, source analyzer, experiment runner, benchmark engine,
+evidence engine, report generator), `audit/` (mathematical/code/security/scientific/
+architecture), `benchmarks/` (independent suites), `evidence/` (signed ledger,
+manifests), `dashboard/` (FastAPI), `sandbox/` (Docker isolation), `docs/`, `tests/`.
+
+### Install & run
+```sh
+python3 -m venv venv && ./venv/bin/pip install numpy scipy fastapi "pydantic>=2" uvicorn pytest hypothesis httpx
+./venv/bin/python -m pytest -q          # 15 tests
+./venv/bin/python nirl.py scan          # 16 repos: commit SHA + SHA-256 manifests
+./venv/bin/python nirl.py bench-phase1  # HoloNeuralese + SDK crypto + UCB attacks -> signed ledger
+./venv/bin/python nirl.py ledger verify # hash chain + Ed25519 signatures
+./venv/bin/python nirl.py report        # 12-section reports + overall
+./venv/bin/python nirl.py dashboard     # http://localhost:8765
+```
+PC: [docs/INSTALL-PC.md](docs/INSTALL-PC.md) · Android/Termux: [docs/INSTALL-ANDROID.md](docs/INSTALL-ANDROID.md) ·
+External reproduction (E4): [docs/REPRODUCTION.md](docs/REPRODUCTION.md) ·
+Threat model: [security/THREAT-MODEL.md](security/THREAT-MODEL.md)
+
+### Evidence rules
+E0 source/CI · E1 unit/synthetic · E2 real models/data · E3 held-out+baselines+multi-seed+stats ·
+E4 independent third-party reproduction. Statuses PASS/FAIL/INCONCLUSIVE/NOT_RUN.
+Never PASS without running; failed results are never deleted; author-run experiments are
+never called independent reproduction. SHA-256 chaining alone does not stop a full-ledger
+rewrite — records are Ed25519-signed and the head hash must be anchored independently.
+
+### v1.0 measured results (E1, synthetic/independent reimplementations)
+- HRR capacity d=1024: Top-1 K=32 99.4%, K=48 94.9%, K=96 64.5%; surgical redaction kept
+  branch cosine 0.38 vs removed 0.08; spread-spectrum bit recovery 100% (firewall probe).
+- Crypto: RFC 7748/8439/5869 vectors pass; MITM succeeds without PSK auth, blocked by
+  PSK transcript MAC; nonce reuse leaks plaintext XOR.
+- UCB: Gram dictionary attack, sigma=0.01 noise probe and Procrustes adaptive attacker
+  each identify 100% of tokens (3 seeds) — rotation+noise is not privacy (F-08/F-09).
