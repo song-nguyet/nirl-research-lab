@@ -1,4 +1,0 @@
-# file: /home/hatch/workspace/nirl/repo/core/experiment_runner/runner.py
-# hypothesis_version: 6.179.0
-
-[1e-06, -4000, 120, 300, 1024, 2048, '2', 'API_KEY', 'MKL_NUM_THREADS', 'NIRL_SEED', 'OMP_NUM_THREADS', 'PASSWORD', 'PYTHONHASHSEED', 'SECRET', 'TOKEN', 'a', 'abs_diff', 'b', 'command', 'cpu_count', 'diffs', 'duration_s', 'hardware', 'log_hash', 'machine', 'match', 'platform', 'python', 'returncode', 'seed', 'software', 'stderr_tail', 'stdout_tail', 'tolerance']
