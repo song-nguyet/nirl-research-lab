@@ -1,1 +1,160 @@
-{"$id":"nirl/evidence_record.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":true,"properties":{"claim_id":{"type":["string","null"]},"command":{"type":["string","null"]},"commit_sha":{"pattern":"^[0-9a-f]{7,64}$","type":["string","null"]},"dataset_hash":{"type":["string","null"]},"environment":{"type":["object","null"]},"evidence_level":{"enum":["E0","E1","E2","E3","E4"]},"experiment_id":{"minLength":1,"type":"string"},"hardware":{"type":["string","null"]},"limitations":{"type":["string","null"]},"log_hash":{"type":["string","null"]},"model_hash":{"type":["string","null"]},"prev_hash":{"pattern":"^[0-9a-f]{64}$","type":"string"},"public_key":{"pattern":"^[0-9a-f]{64}$","type":"string"},"random_seed":{"type":["integer","null"]},"raw_result":{},"record_hash":{"pattern":"^[0-9a-f]{64}$","type":"string"},"repository":{"type":["string","null"]},"reviewer":{"type":["string","null"]},"signature":{"pattern":"^[0-9a-f]{128}$","type":"string"},"software_versions":{"type":["object","null"]},"source_hash":{"type":["string","null"]},"status":{"enum":["PASS","FAIL","INCONCLUSIVE","NOT_RUN"]},"timestamp":{"type":"string"}},"required":["experiment_id","claim_id","repository","commit_sha","source_hash","environment","hardware","software_versions","dataset_hash","model_hash","command","random_seed","timestamp","raw_result","log_hash","evidence_level","status","reviewer","limitations","prev_hash","record_hash"],"title":"NIRL evidence ledger record (V2)","type":"object"}
+{
+ "$id": "nirl/evidence_record.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "claim_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "command": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "commit_sha": {
+   "pattern": "^[0-9a-f]{7,64}$",
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "dataset_hash": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "environment": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "evidence_level": {
+   "enum": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ]
+  },
+  "experiment_id": {
+   "minLength": 1,
+   "type": "string"
+  },
+  "hardware": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "limitations": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "log_hash": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "model_hash": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "prev_hash": {
+   "pattern": "^[0-9a-f]{64}$",
+   "type": "string"
+  },
+  "public_key": {
+   "pattern": "^[0-9a-f]{64}$",
+   "type": "string"
+  },
+  "random_seed": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "raw_result": {},
+  "record_hash": {
+   "pattern": "^[0-9a-f]{64}$",
+   "type": "string"
+  },
+  "repository": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "reviewer": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "signature": {
+   "pattern": "^[0-9a-f]{128}$",
+   "type": "string"
+  },
+  "software_versions": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "source_hash": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "status": {
+   "enum": [
+    "PASS",
+    "FAIL",
+    "INCONCLUSIVE",
+    "NOT_RUN",
+    "NOT_TESTABLE_YET",
+    "INVALID_RUN"
+   ]
+  },
+  "timestamp": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "experiment_id",
+  "claim_id",
+  "repository",
+  "commit_sha",
+  "source_hash",
+  "environment",
+  "hardware",
+  "software_versions",
+  "dataset_hash",
+  "model_hash",
+  "command",
+  "random_seed",
+  "timestamp",
+  "raw_result",
+  "log_hash",
+  "evidence_level",
+  "status",
+  "reviewer",
+  "limitations",
+  "prev_hash",
+  "record_hash"
+ ],
+ "title": "NIRL evidence ledger record (V3)",
+ "type": "object"
+}

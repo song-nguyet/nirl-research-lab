@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nirl-research-lab"
-version = "2.0.0"
+version = "3.0.0"
 description = "Neuralese Independent Research Lab: audit, benchmark, reproduction, evidence"
 requires-python = ">=3.11"
 dependencies = [

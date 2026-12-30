@@ -1,5 +1,15 @@
 # NIRL Research Lab — Kiểm toán độc lập hệ Neuralese
 
+## V3.0.0 (2026-12-30) — Deep Independent Research Lab
+Fail-closed sandbox + hardened runner, original-code adapters (NTP/UCB),
+claim intelligence (preregistration, claim-to-code graph), mathematical
+verification (SymPy/mpmath; Lean NOT_RUN), dashboard 17 views, evidence
+anchoring + key registry. Real-data E2 experiments in the signed ledger
+(24 records): Holo anchor PASS, HRR capacity on real vectors FAIL,
+JKO bridge below claim threshold, UCB privacy FAIL, NTP original-path
+NOT_RUN (no Docker on lab VM). Acceptance: `docs/ACCEPTANCE-V3.md`.
+Tests: 106 passed, 1 skipped.
+
 ## V2.0.0 (2026-12-30)
 Nền tảng lab đầy đủ theo Master Build Specification V2: backend FastAPI + SQLAlchemy/Alembic
 (20 bảng, auth token + rate limit + audit log, 20 endpoint `/api/v1/*`, OpenAPI), dashboard
