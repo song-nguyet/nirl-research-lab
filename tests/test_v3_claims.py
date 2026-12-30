@@ -152,7 +152,12 @@ def test_claim_graph_on_real_evidence():
     # V2 recorded no source_file for any claim: all flagged, none invented
     assert len(findings["claims_without_implementation"]) == 22
     assert findings["missing_field_counts"]["author"] == 22
-    assert findings["orphan_experiments"] == []
+    # v3.1 benchmark + Omega federation/lab records carry benchmark-style
+    # claim_ids, not scientific-claim registry entries: they are orphans by
+    # design and must be exactly those, nothing else silently unlinked.
+    orphans = findings["orphan_experiments"]
+    assert orphans and all(
+        o["claim_id"].startswith(("V31-", "OMEGA-")) for o in orphans)
     assert set(findings["claims_without_evidence"]) <= {
         c["claim_id"] for c in V2_CLAIMS}
     # exported file exists and matches the same claim count
@@ -298,6 +303,6 @@ def test_dashboard_v3_views_show_real_data_and_not_run():
     assert client.get("/api/reviewers").json()["status"] == "NOT_RUN"
     prereg = client.get("/api/preregistration").json()
     assert prereg["status"] == "NOT_RUN"
-    assert prereg["claims_at_enforced_levels"] == []  # all E0/E1 today
+    assert prereg["claims_at_enforced_levels"] == []  # registry claims still E0/E1
     exported = client.get("/api/export/claims_v3.json").json()
     assert len(exported) == 22
