@@ -1,0 +1,4 @@
+# file: /home/hatch/workspace/nirl/repo/core/benchmark_engine/engine.py
+# hypothesis_version: 6.179.0
+
+[0.95, 1.96, 2.262, 2.306, 2.365, 2.447, 2.571, 2.776, 3.182, 4.303, 12.706, 'accuracy', 'benchmark', 'ci95', 'f1', 'latency_s', 'max', 'mean', 'metrics', 'min', 'n', 'name', 'peak_rss_kb_delta', 'per_label', 'per_seed', 'precision', 'recall', 'seeds', 'std', 'total_time_s']
