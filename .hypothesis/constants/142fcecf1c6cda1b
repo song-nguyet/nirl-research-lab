@@ -1,4 +1,0 @@
-# file: /home/hatch/workspace/nirl/repo/core/evidence_engine/ledger.py
-# hypothesis_version: 6.179.0
-
-['%Y-%m-%dT%H:%M:%SZ', ',', '0', ':', 'E0', 'E1', 'E2', 'E3', 'E4', 'FAIL', 'INCONCLUSIVE', 'NOT_RUN', 'PASS', 'a', 'claim_id', 'command', 'commit_sha', 'cpu_count', 'dataset_hash', 'environment', 'errors', 'evidence_level', 'experiment_id', 'hardware', 'head_hash', 'limitations', 'log_hash', 'machine', 'model_hash', 'platform', 'prev_hash', 'public_key', 'python', 'random_seed', 'raw_result', 'record_hash', 'records', 'repository', 'reviewer', 'signature', 'software_versions', 'source_hash', 'status', 'timestamp', 'valid']
