@@ -1,4 +1,7 @@
 # NIRL Research Lab — Kiểm toán độc lập hệ Neuralese
+## V4.0.0-omega (2026-12-30) — Cosmic-Scale Universal Research Infrastructure
+See docs/OMEGA-IMPLEMENTATION.md. Federation + simulation labs: `python3 -m nirl.omega.run_omega`.
+
 ## V3.1.0 (2026-12-30) — Universal Research Expansion
 
 NIRL expanded from a Neuralese-focused lab to universal multi-domain research
