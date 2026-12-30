@@ -15,7 +15,7 @@ def _get(url, token=None):
         "User-Agent":"nirl-research-lab"})
     if token:
         req.add_header("Authorization", f"Bearer {token}")
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=30) as r:  # nosec B310 - URL built only for api.github.com
         return json.load(r)
 
 def scan_repo(owner, name, token=None):

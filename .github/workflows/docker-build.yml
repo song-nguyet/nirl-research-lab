@@ -1,0 +1,26 @@
+name: docker-build
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: docker-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Build image
+        run: docker build -t nirl:ci .
+      - name: Validate compose file
+        run: docker compose config -q
+      - name: Container smoke (healthcheck endpoint)
+        run: |
+          docker run -d --name nirl-ci -p 18765:8765 nirl:ci dashboard
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:18765/healthz && break; sleep 2; done
+          curl -fs http://127.0.0.1:18765/healthz
+          docker rm -f nirl-ci

@@ -1,0 +1,31 @@
+Metadata-Version: 2.4
+Name: nirl-research-lab
+Version: 2.0.0
+Summary: Neuralese Independent Research Lab: audit, benchmark, reproduction, evidence
+Requires-Python: >=3.11
+Requires-Dist: numpy==1.26.4
+Requires-Dist: scipy==1.11.4
+Requires-Dist: fastapi==0.170.5
+Requires-Dist: pydantic==2.14.4
+Requires-Dist: uvicorn==0.58.0
+Requires-Dist: sqlalchemy==2.1.10
+Requires-Dist: alembic==1.20.1
+Requires-Dist: jsonschema==4.26.0
+Requires-Dist: plotly==5.15.0
+Provides-Extra: dev
+Requires-Dist: pytest==9.2.0; extra == "dev"
+Requires-Dist: hypothesis==6.179.0; extra == "dev"
+Requires-Dist: httpx==0.29.0; extra == "dev"
+Requires-Dist: ruff==0.17.8; extra == "dev"
+Requires-Dist: mypy==2.5.0; extra == "dev"
+Requires-Dist: bandit==1.9.4; extra == "dev"
+Requires-Dist: pip-audit==2.7.3; extra == "dev"
+Requires-Dist: coverage==7.18.1; extra == "dev"
+Provides-Extra: test
+Requires-Dist: pytest==9.2.0; extra == "test"
+Requires-Dist: hypothesis==6.179.0; extra == "test"
+Requires-Dist: httpx==0.29.0; extra == "test"
+Provides-Extra: ml
+Requires-Dist: scikit-learn; extra == "ml"
+Requires-Dist: torch; extra == "ml"
+Requires-Dist: pandas; extra == "ml"

@@ -179,7 +179,7 @@ def part_b_relay(seeds=SEEDS, hops=(1, 5, 10, 20, 30), noise=0.9, nonlin=1.2):
         views = [family_view(z, 256 if i % 2 == 0 else 224, rng, noise, nonlin)
                  for i in range(max(hops) + 1)]
         row = {}
-        cur_te, cur_tr = views[0][te], views[0][tr]
+        cur_te, _cur_tr = views[0][te], views[0][tr]
         done = 0
         for h in hops:
             while done < h:

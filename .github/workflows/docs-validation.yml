@@ -1,0 +1,30 @@
+name: docs-validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: docs-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Validate YAML (workflows + compose)
+        run: |
+          pip install pyyaml==6.0.2
+          python - <<'EOF'
+          import glob, yaml
+          for f in glob.glob('.github/workflows/*.yml') + ['docker-compose.yml']:
+              yaml.safe_load(open(f)); print('ok', f)
+          EOF
+      - name: Check internal doc links exist
+        run: python scripts/check_docs.py

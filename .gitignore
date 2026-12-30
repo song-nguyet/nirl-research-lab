@@ -6,3 +6,8 @@ evidence/ledger/signing_seed.hex
 *.key
 .env
 .hypothesis/
+.mypy_cache/
+.pytest_cache/
+*.db
+*.keystore
+android/build/*.keystore

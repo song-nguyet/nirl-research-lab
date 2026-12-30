@@ -149,7 +149,7 @@ def test_mitm_unauthenticated_handshake():
     unauth_ok = key_am == key_ma  # MITM shares key with A: can decrypt
     psk = os.urandom(32)
     transcript = a_pub + b_pub
-    legit_mac = hmac.new(psk, transcript, hashlib.sha256).digest()
+    _legit_mac = hmac.new(psk, transcript, hashlib.sha256).digest()
     mitm_transcript = a_pub + m_pub
     mitm_mac = hmac.new(os.urandom(32), mitm_transcript, hashlib.sha256).digest()
     auth_blocks = not hmac.compare_digest(

@@ -1,7 +1,85 @@
+# NIRL V2 deployment. Copy .env.example to .env and set real secrets there
+# (never commit .env). Evidence stays file-based (signed ledger); the db
+# service is provisioned for the V2 backend and is not required by the
+# dashboard, which reads evidence/ read-only.
+name: nirl
+
+x-nirl-app: &nirl-app
+  build: .
+  image: nirl:2.0.0
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 256
+  environment:
+    NIRL_API_TOKEN: "${NIRL_API_TOKEN:-}"
+    DATABASE_URL: "${DATABASE_URL:-postgresql://nirl:${POSTGRES_PASSWORD:-change-me}@db:5432/nirl}"
+  volumes:
+    - evidence:/nirl/evidence:ro
+    - reports:/nirl/reports:ro
+
 services:
-  nirl:
+  backend:
+    <<: *nirl-app
+    entrypoint: ["python", "-m", "dashboard"]  # respects NIRL_PORT
+    environment:
+      NIRL_HOST: "0.0.0.0"
+      NIRL_PORT: "8000"
+      NIRL_API_TOKEN: "${NIRL_API_TOKEN:-}"
+      DATABASE_URL: "${DATABASE_URL:-postgresql://nirl:${POSTGRES_PASSWORD:-change-me}@db:5432/nirl}"
+    ports: ["127.0.0.1:${BACKEND_PORT:-8000}:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  dashboard:
+    <<: *nirl-app
+    entrypoint: ["python", "-m", "dashboard"]
+    environment:
+      NIRL_HOST: "0.0.0.0"
+      NIRL_PORT: "8765"
+      NIRL_API_TOKEN: "${NIRL_API_TOKEN:-}"
+    ports: ["127.0.0.1:${DASHBOARD_PORT:-8765}:8765"]
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/healthz', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  worker:
+    <<: *nirl-app
+    # Periodic ledger integrity verification; never signs, never writes evidence.
+    entrypoint: ["python", "scripts/worker.py"]
+    command: ["--interval", "${WORKER_INTERVAL_SECONDS:-3600}"]
+    volumes:
+      - evidence:/nirl/evidence:ro
+    mem_limit: 512m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python", "scripts/worker.py", "--check"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  # One-shot sandbox for untrusted audited code: network OFF, no secrets.
+  sandbox:
     build: .
-    network_mode: none          # network OFF by default (spec 9)
+    image: nirl:2.0.0
+    profiles: ["sandbox"]
+    network_mode: none
     read_only: true
     tmpfs: ["/tmp"]
     mem_limit: 2g
@@ -9,13 +87,29 @@ services:
     pids_limit: 256
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
-    # Never mount SSH keys or GitHub tokens into the sandbox.
     volumes:
-      - ./evidence:/nirl/evidence:rw
-      - ./reports:/nirl/reports:rw
-  dashboard:
-    build: .
-    command: ["dashboard"]
-    ports: ["8765:8765"]
+      - evidence:/nirl/evidence:rw
+      - reports:/nirl/reports:rw
+
+  db:
+    image: postgres:16.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-nirl}"
+      POSTGRES_USER: "${POSTGRES_USER:-nirl}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-change-me}"
+    volumes:
+      - db-data:/var/lib/postgresql/data
     mem_limit: 1g
     cpus: 1.0
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-nirl} -d $${POSTGRES_DB:-nirl}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  evidence:
+  reports:
+  db-data:

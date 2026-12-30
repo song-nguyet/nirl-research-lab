@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-Repository `quantum-fisher-neuralese` audited by NIRL (independent lab). Commit `f52f5b157cc3` (2026-12-29T11:40:57Z), 25 files, license MIT, manifest SHA-256 `d3e04846d83b2c31…`. 0 registered claims, 0 evidence records.
+Repository `quantum-fisher-neuralese` audited by NIRL (independent lab). Commit `f52f5b157cc3` (2026-12-29T11:40:57Z), 25 files, license MIT, manifest SHA-256 `d3e04846d83b2c31…`. 2 registered claims, 2 evidence records.
 
 ## 2. Architecture Review
 
@@ -22,11 +22,13 @@ See FINDINGS.md and security audit module output.
 
 ## 6. Scientific Claims
 
-No claims registered yet.
+- `QFI-FORMULA` [CONFIRMED] QFI F(theta)=gamma^2 for dephased phase encoding; pure state F=1; analytic matches Bures-metric numeric
+- `QFI-GAIN-ARTIFACT` [REJECTED] Gain F(1)/F(gamma)=1/gamma^2 diverges as gamma->0, so any finite huge gain (e.g. 5.6e15x) is set by the chosen numerical floor, not physics
 
 ## 7. Benchmark Results
 
-No benchmark evidence yet (NOT_RUN).
+- acec3284e32d48bd [E1/PASS] {'grid': {'thetas': 25, 'gammas': [0.0, 0.3, 0.7, 1.0]}, 'per_gamma': [{'gamma': 0.0, 'qfi_at_pi_over_4': 0.0, 'max_abs_err_vs_bures': 0.0}, {'gamma': 0.3, 'qfi
+- 28d19c920fe74dcd [E1/FAIL] {'grid': {'thetas': 25, 'gammas': [0.0, 0.3, 0.7, 1.0]}, 'per_gamma': [{'gamma': 0.0, 'qfi_at_pi_over_4': 0.0, 'max_abs_err_vs_bures': 0.0}, {'gamma': 0.3, 'qfi
 
 ## 8. Reproduction Results
 
@@ -34,7 +36,7 @@ Author-run results are never labelled independent reproduction (spec rule). E4 r
 
 ## 9. Evidence Ledger
 
-0 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
+2 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
 
 ## 10. Limitations
 

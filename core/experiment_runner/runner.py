@@ -24,7 +24,7 @@ def run_experiment(command, seed=0, timeout=300, cwd=None, env_extra=None, log_d
     t0 = time.time()
     try:
         proc = subprocess.run(command, shell=isinstance(command, str), cwd=cwd, env=env,
-            capture_output=True, text=True, timeout=timeout, preexec_fn=_limits())
+            capture_output=True, text=True, timeout=timeout, preexec_fn=_limits())  # nosec B602 - lab-operator command, rlimits+timeout+credential-filtered env; never user input
         rc, out, err = proc.returncode, proc.stdout, proc.stderr
     except subprocess.TimeoutExpired as e:
         rc, out, err = -1, e.stdout or "", f"TIMEOUT after {timeout}s"

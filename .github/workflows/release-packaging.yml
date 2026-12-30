@@ -1,0 +1,39 @@
+name: release-packaging
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-packaging-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy fastapi "pydantic>=2" uvicorn plotly pytest hypothesis httpx
+      - name: Test before packaging
+        run: python -m pytest -q tests/test_dashboard_v2.py
+      - name: Package source tarball + checksums
+        run: |
+          VERSION="${GITHUB_REF_NAME:-dev}"
+          tar --exclude=.git --exclude='*/__pycache__' --exclude='android/build' \
+              -czf "nirl-${VERSION}.tar.gz" .
+          sha256sum "nirl-${VERSION}.tar.gz" > "nirl-${VERSION}.tar.gz.sha256"
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: nirl-release
+          path: |
+            nirl-*.tar.gz
+            nirl-*.tar.gz.sha256
+          retention-days: 90

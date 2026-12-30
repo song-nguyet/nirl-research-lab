@@ -1,10 +1,10 @@
 # NIRL Overall Research Report
 
 - Repositories scanned: 16
-- Registered claims: 12
-- Evidence records: 6
-- Status distribution: {'PASS': 6}
-- Evidence levels E0–E4: {'E1': 6}
+- Registered claims: 22
+- Evidence records: 16
+- Status distribution: {'PASS': 11, 'FAIL': 4, 'NOT_RUN': 1}
+- Evidence levels E0–E4: {'E1': 15, 'E0': 1}
 
 ## Repositories
 

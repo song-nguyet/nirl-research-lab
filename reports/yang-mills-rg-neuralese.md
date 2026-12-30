@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-Repository `yang-mills-rg-neuralese` audited by NIRL (independent lab). Commit `909a28747163` (2026-12-29T11:41:08Z), 25 files, license MIT, manifest SHA-256 `85af6f2cc058680e…`. 0 registered claims, 0 evidence records.
+Repository `yang-mills-rg-neuralese` audited by NIRL (independent lab). Commit `909a28747163` (2026-12-29T11:41:08Z), 25 files, license MIT, manifest SHA-256 `85af6f2cc058680e…`. 1 registered claims, 1 evidence records.
 
 ## 2. Architecture Review
 
@@ -22,11 +22,11 @@ See FINDINGS.md and security audit module output.
 
 ## 6. Scientific Claims
 
-No claims registered yet.
+- `YM-RG-LOWPASS` [REJECTED] Block-spin RG averaging is a linear operator (linearity error ~1e-15) that suppresses high-k energy: a linear low-pass filter by construction, cosine 0.77 to best tuned Gaussian low-pass (different kernel shape)
 
 ## 7. Benchmark Results
 
-No benchmark evidence yet (NOT_RUN).
+- 27da8e3be3234fe6 [E1/FAIL] {'per_seed': [{'seed': 0, 'cosine_rg_vs_best_lowpass': 0.7772679119221803, 'best_sigma': 0.8, 'energy_retained_rg': 0.2626830423221881, 'spectrum_before': {'low
 
 ## 8. Reproduction Results
 
@@ -34,7 +34,7 @@ Author-run results are never labelled independent reproduction (spec rule). E4 r
 
 ## 9. Evidence Ledger
 
-0 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
+1 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
 
 ## 10. Limitations
 

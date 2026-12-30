@@ -1,12 +1,23 @@
-name: NIRL CI
-on: [push, pull_request]
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install numpy scipy fastapi "pydantic>=2" uvicorn pytest hypothesis httpx
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install numpy scipy fastapi "pydantic>=2" uvicorn plotly pytest hypothesis httpx
       - run: python -m pytest -q
       - run: python nirl.py ledger verify

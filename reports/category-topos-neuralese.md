@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-Repository `category-topos-neuralese` audited by NIRL (independent lab). Commit `0f7b36e5ef3e` (2026-12-29T11:41:14Z), 24 files, license MIT, manifest SHA-256 `e9ac1ae471856c3b…`. 0 registered claims, 0 evidence records.
+Repository `category-topos-neuralese` audited by NIRL (independent lab). Commit `0f7b36e5ef3e` (2026-12-29T11:41:14Z), 24 files, license MIT, manifest SHA-256 `e9ac1ae471856c3b…`. 1 registered claims, 1 evidence records.
 
 ## 2. Architecture Review
 
@@ -22,11 +22,11 @@ See FINDINGS.md and security audit module output.
 
 ## 6. Scientific Claims
 
-No claims registered yet.
+- `TOPOS-HEYTING-OMEGA` [CONFIRMED] Omega characteristic maps pull back top; excluded middle and double-negation fail exactly at 1/2 (intuitionistic); exponential adjunction cardinalities match
 
 ## 7. Benchmark Results
 
-No benchmark evidence yet (NOT_RUN).
+- 40c4f37e7bdf4198 [E1/PASS] {'omega': [0.0, 0.5, 1.0], 'characteristic_maps_checked': 27, 'pullback_ok': 27, 'excluded_middle_failures': [0.5], 'double_negation_failures': [0.5], 'currying
 
 ## 8. Reproduction Results
 
@@ -34,7 +34,7 @@ Author-run results are never labelled independent reproduction (spec rule). E4 r
 
 ## 9. Evidence Ledger
 
-0 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
+1 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
 
 ## 10. Limitations
 

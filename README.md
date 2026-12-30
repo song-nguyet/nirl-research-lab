@@ -1,5 +1,24 @@
 # NIRL Research Lab — Kiểm toán độc lập hệ Neuralese
 
+## V2.0.0 (2026-12-30)
+Nền tảng lab đầy đủ theo Master Build Specification V2: backend FastAPI + SQLAlchemy/Alembic
+(20 bảng, auth token + rate limit + audit log, 20 endpoint `/api/v1/*`, OpenAPI), dashboard
+10 view (Plotly, search/filter/export), Android client APK native + Termux client, evidence
+ledger JSON Schema + hash chain + Ed25519 + signed checkpoint, claim registry 22 claim
+(10 CONFIRMED / 8 REJECTED / 3 INCONCLUSIVE / 1 NOT_RUN), ledger 16 record verify valid.
+Phase 3-4 benchmark độc lập đã chạy: sheaf, category-topos, koopman, quantum-fisher,
+axiom-latentshark, yang-mills-rg, ads-cft, pocket-lab (E1 synthetic reimplementation,
+không chạy mã gốc ngoài sandbox). CI 9 workflow + umbrella, Docker Compose, Makefile.
+
+Cài đặt: `python -m venv .venv && .venv/bin/pip install -e ".[dev]"` rồi
+`python nirl.py init && python nirl.py db upgrade && python nirl.py api` (API :8000),
+`python nirl.py dashboard` (:8765), `pytest -q`. Chi tiết: docs/INSTALL-PC.md,
+docs/INSTALL-ANDROID.md, docs/ACCEPTANCE-V2.md, docs/REPRODUCTION.md.
+Giới hạn thật: VM kiểm toán không có Docker daemon (compose validate bằng parse, build
+trong CI), APK debug-signed chưa test máy thật, PostgreSQL chưa test server thật,
+bằng chứng E1 chưa E2/E4, Rust/PyO3 chưa triển khai (không cargo trên VM).
+
+
 Repo này chứa kết quả **kiểm toán bảo mật và tính đúng đắn độc lập** cho toàn bộ hệ GitHub neuralese của [@song-nguyet](https://github.com/song-nguyet). Mọi kết quả nằm ở đây; **các repo gốc không bị sửa** trong quá trình kiểm toán.
 
 ## Mục đích

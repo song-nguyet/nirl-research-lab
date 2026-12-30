@@ -1,4 +1,7 @@
-"""Evidence Ledger: append-only JSONL with SHA-256 hash chaining + Ed25519 signatures.
+"""Evidence Ledger (V2 append-only interface: append/append_record only;
+no update/delete API exists by design — corrections are new records).
+
+Evidence Ledger: append-only JSONL with SHA-256 hash chaining + Ed25519 signatures.
 
 IMPORTANT (spec 5.8): SHA-256 hash chaining alone does NOT prevent tampering if an
 attacker can rewrite the entire ledger and recompute hashes. That is why every record
@@ -66,6 +69,20 @@ class Ledger:
         with self.path.open("a") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return rec
+
+    # --- V2 append-only interface aliases ---
+    def append_record(self, record: dict) -> dict:
+        return self.append(record)
+
+    def __len__(self):
+        return len(self.records())
+
+    def __iter__(self):
+        return iter(self.records())
+
+    def checkpoint(self) -> dict:
+        from .schema import make_checkpoint
+        return make_checkpoint(self)
 
     def verify(self, expected_public_key: bytes | None = None) -> dict:
         recs = self.records()

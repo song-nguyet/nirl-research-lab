@@ -1,0 +1,35 @@
+name: integration
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy fastapi "pydantic>=2" uvicorn plotly pytest hypothesis httpx
+      - name: Full test suite
+        run: python -m pytest -q
+      - name: Dashboard smoke (real server + CLI client)
+        env:
+          NIRL_API_TOKEN: ci-smoke-token
+        run: |
+          python -m dashboard --port 18765 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:18765/healthz && break; sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18765/api/summary)" = "401"
+          NIRL_API_TOKEN=ci-smoke-token python android/nirl_client.py --url http://127.0.0.1:18765 summary
+          curl -fs http://127.0.0.1:18765/ | grep -q "Overview"

@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-Repository `sheaf-neuralese` audited by NIRL (independent lab). Commit `641a9e5e77fb` (2026-12-29T11:40:50Z), 28 files, license MIT, manifest SHA-256 `09644cf2030d479e…`. 0 registered claims, 0 evidence records.
+Repository `sheaf-neuralese` audited by NIRL (independent lab). Commit `641a9e5e77fb` (2026-12-29T11:40:50Z), 28 files, license MIT, manifest SHA-256 `09644cf2030d479e…`. 1 registered claims, 1 evidence records.
 
 ## 2. Architecture Review
 
@@ -22,11 +22,11 @@ See FINDINGS.md and security audit module output.
 
 ## 6. Scientific Claims
 
-No claims registered yet.
+- `SHEAF-HEYTING-729` [CONFIRMED] 3-chain Heyting identities hold exhaustively (729/729) and consistent local sections glue uniquely while overlap-inconsistent sections are rejected
 
 ## 7. Benchmark Results
 
-No benchmark evidence yet (NOT_RUN).
+- 5d45b3315ae44191 [E1/PASS] {'heyting': {'identities': 27, 'assignments_per_identity': 27, 'checks_total': 729, 'checks_passed': 729, 'per_identity_passed': {'meet_comm': 27, 'join_comm': 
 
 ## 8. Reproduction Results
 
@@ -34,7 +34,7 @@ Author-run results are never labelled independent reproduction (spec rule). E4 r
 
 ## 9. Evidence Ledger
 
-0 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
+1 records in evidence/ledger/ledger.jsonl (hash-chained, Ed25519-signed).
 
 ## 10. Limitations
 

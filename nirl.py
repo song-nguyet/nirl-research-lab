@@ -24,7 +24,9 @@ def main():
     ap = argparse.ArgumentParser(prog="nirl")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("scan"); sub.add_parser("bench-phase1"); sub.add_parser("bench-phase2"); sub.add_parser("report")
-    sub.add_parser("dashboard")
+    sub.add_parser("dashboard"); sub.add_parser("init"); sub.add_parser("bench-phase34")
+    p = sub.add_parser("db"); p.add_argument("action", choices=["upgrade", "backup", "restore"]); p.add_argument("path", nargs="?")
+    p = sub.add_parser("api"); p.add_argument("--host", default="127.0.0.1"); p.add_argument("--port", type=int, default=8000)
     p = sub.add_parser("ledger"); p.add_argument("action", choices=["verify","list"])
     p = sub.add_parser("manifest"); p.add_argument("path")
     p = sub.add_parser("audit"); p.add_argument("path")
@@ -119,6 +121,37 @@ def main():
     elif args.cmd == "dashboard":
         import uvicorn
         uvicorn.run("dashboard.app:app", host="0.0.0.0", port=8765)
+    elif args.cmd == "init":
+        for d in ["evidence/ledger", "evidence/manifests", "evidence/raw_results",
+                  "evidence/logs", "evidence/artifacts", "reports", "datasets", "models"]:
+            (ROOT / d).mkdir(parents=True, exist_ok=True)
+        _ledger(sign=True)
+        print("NIRL initialized at", ROOT)
+    elif args.cmd == "db":
+        if args.action == "upgrade":
+            from alembic import command
+            from alembic.config import Config
+            cfg = Config(str(ROOT / "alembic.ini"))
+            cfg.set_main_option("script_location", str(ROOT / "migrations"))
+            command.upgrade(cfg, "head")
+            print("database upgraded to head")
+        elif args.action == "backup":
+            from backend.database.backup import backup_database
+            from backend.database.session import database_url
+            print(backup_database(database_url(), args.path or "nirl-backup.db"))
+        else:
+            from backend.database.backup import restore_database
+            from backend.database.session import database_url
+            print(restore_database(args.path, database_url(), overwrite=True))
+    elif args.cmd == "api":
+        import uvicorn
+        uvicorn.run("backend.api.main:app", host=args.host, port=args.port)
+    elif args.cmd == "bench-phase34":
+        try:
+            from benchmarks.phase34 import run_all
+        except ImportError:
+            from benchmarks.other_repositories.phase34_suite import run_all
+        print(json.dumps(run_all(), indent=2, default=str)[:8000])
 
 if __name__ == "__main__":
     main()
