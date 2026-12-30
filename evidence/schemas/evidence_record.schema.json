@@ -56,8 +56,13 @@
   "limitations": {
    "type": [
     "string",
-    "null"
-   ]
+    "null",
+    "array"
+   ],
+   "items": {
+    "type": "string"
+   },
+   "description": "string (v<=3.1) or list of strings (Omega); both accepted"
   },
   "log_hash": {
    "type": [
@@ -130,6 +135,10 @@
   },
   "timestamp": {
    "type": "string"
+  },
+  "omega_metadata": {
+   "type": "object",
+   "description": "Omega evidence metadata: domain/scale/observation_type/uncertainty/falsification"
   }
  },
  "required": [
