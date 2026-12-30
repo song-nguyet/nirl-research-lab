@@ -1,0 +1,763 @@
+{
+  "schema_version": "3.1",
+  "domains": [
+    {
+      "id": "ai-ml",
+      "name": "AI/ML",
+      "scope": "Models, training/inference methods, alignment and evaluation of ML systems.",
+      "methodology": [
+        "Pin model weights + tokenizer + config by hash before any run",
+        "Held-out split never used for tuning; report train/val/test provenance",
+        "Baselines: strongest published open baseline at matched compute",
+        "Multi-seed (>=3) with mean, sd and 95% CI; single-seed = INCONCLUSIVE"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "held-out-task-suite",
+          "protocol": "Frozen held-out tasks, fixed decoding params, 3 seeds",
+          "metric": "task score mean±95%CI vs baseline"
+        },
+        {
+          "name": "ablation",
+          "protocol": "Remove one claimed component at a time, all else identical",
+          "metric": "delta score attributable to component"
+        },
+        {
+          "name": "contamination-check",
+          "protocol": "n-gram/embedding overlap of eval set vs training corpus",
+          "metric": "overlap rate; >1% flags INVALID_RUN"
+        }
+      ],
+      "required_reviewers": [
+        "ml-methods reviewer",
+        "statistics reviewer"
+      ],
+      "evidence_records": [
+        "model card + weights hash",
+        "dataset datasheet + split hashes",
+        "raw per-seed results",
+        "compute log (GPU-hours)"
+      ],
+      "acceptance_criteria": [
+        "Primary metric beats matched-compute baseline with 95% CI excluding 0",
+        "Ablation shows claimed component contributes >0 with CI excluding 0",
+        "No eval contamination above 1% overlap"
+      ],
+      "falsification": [
+        "CI includes baseline",
+        "gain vanishes under matched compute",
+        "contamination found"
+      ]
+    },
+    {
+      "id": "neuralese-cognitive",
+      "name": "Neuralese / cognitive architectures",
+      "scope": "Latent-vector communication between agents, holographic binding, cognitive buses, world models (JEPA-class).",
+      "methodology": [
+        "Separate synthetic-vector results (E1) from real-model embeddings (E2+); never merge",
+        "Capacity claims state dimension d, codebook size, binding operator and decoder",
+        "Privacy claims tested against Gram/dictionary, noise-probe and adaptive (Procrustes) attackers",
+        "Cross-model transfer uses unseen data and reports Top-1/Top-5, not cosine alone"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "capacity-sweep",
+          "protocol": "Sweep load K at fixed d, codebook >=256, >=3 seeds",
+          "metric": "Top-1 retrieval vs K with CI"
+        },
+        {
+          "name": "attacker-suite",
+          "protocol": "Gram dictionary + sigma-noise probe + adaptive alignment attacker",
+          "metric": "token identification rate vs 1/vocab chance"
+        },
+        {
+          "name": "cross-model-relay",
+          "protocol": "Encoder model A -> relay -> model B, unseen split",
+          "metric": "Top-1/Top-5 of relayed vs direct baseline"
+        }
+      ],
+      "required_reviewers": [
+        "representation-learning reviewer",
+        "privacy/security reviewer"
+      ],
+      "evidence_records": [
+        "embedding provenance (model, layer, pooling)",
+        "attacker code + seeds",
+        "per-K raw retrieval counts"
+      ],
+      "acceptance_criteria": [
+        "Measured Top-1 at claimed K meets pre-registered threshold within CI",
+        "Identification rate not significantly above chance for any privacy claim",
+        "Relay Top-1 beats identity/no-relay baseline on unseen data"
+      ],
+      "falsification": [
+        "attacker identifies >chance+3sd",
+        "capacity collapses at claimed K on real embeddings"
+      ]
+    },
+    {
+      "id": "mathematics-formal",
+      "name": "Mathematics / formal methods",
+      "scope": "Theorems, proofs, formal verification (Lean/Coq-class), symbolic computation.",
+      "methodology": [
+        "Statement formalised exactly as claimed; informal paraphrase is not evidence",
+        "Proof checked by kernel (Lean/Coq) or independently re-derived symbolically",
+        "Numeric claims verified at >=50-digit precision (mpmath-class) with error bounds",
+        "Counterexample search (random + adversarial) before accepting universal claims"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "kernel-check",
+          "protocol": "Full proof term checked by proof-assistant kernel, no sorry/admit",
+          "metric": "kernel accept/reject + axiom list"
+        },
+        {
+          "name": "numeric-verification",
+          "protocol": "High-precision recomputation of every numeric constant",
+          "metric": "max abs/rel error vs claimed value"
+        },
+        {
+          "name": "counterexample-search",
+          "protocol": "Randomised + boundary search over stated domain",
+          "metric": "counterexample found or coverage count"
+        }
+      ],
+      "required_reviewers": [
+        "mathematician reviewer",
+        "formal-methods reviewer"
+      ],
+      "evidence_records": [
+        "formal statement file",
+        "kernel version + axiom audit",
+        "numeric verification script + output"
+      ],
+      "acceptance_criteria": [
+        "Kernel accepts proof with only standard axioms (no sorry)",
+        "All numeric constants reproduce within stated tolerance",
+        "No counterexample in >=10^5 sampled/boundary cases"
+      ],
+      "falsification": [
+        "sorry/admit or extra axiom present",
+        "counterexample found",
+        "constant mismatch beyond tolerance"
+      ]
+    },
+    {
+      "id": "physics-quantum",
+      "name": "Physics / quantum",
+      "scope": "Quantum channels, Fisher geometry, gauge/RG models, Lindblad dynamics, AdS/CFT-inspired constructions.",
+      "methodology": [
+        "Distinguish mathematical analogy from physical claim; label which is made",
+        "Conservation laws and limits (classical/thermodynamic) checked analytically",
+        "Simulations state Hilbert-space truncation and convergence in cutoff",
+        "Compare against exact solution in solvable limit before trusting numerics"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "solvable-limit",
+          "protocol": "Run model in exactly solvable regime, compare analytic result",
+          "metric": "relative error vs exact"
+        },
+        {
+          "name": "cutoff-convergence",
+          "protocol": "Double truncation cutoff, rerun",
+          "metric": "observable change < pre-registered tolerance"
+        },
+        {
+          "name": "conservation-audit",
+          "protocol": "Track energy/norm/charge over full evolution",
+          "metric": "max drift"
+        }
+      ],
+      "required_reviewers": [
+        "physics reviewer",
+        "numerical-methods reviewer"
+      ],
+      "evidence_records": [
+        "derivation or reference for equations used",
+        "cutoff/convergence table",
+        "raw time series"
+      ],
+      "acceptance_criteria": [
+        "Solvable-limit error <1% (or pre-registered bound)",
+        "Observables converge under cutoff doubling within tolerance",
+        "Conservation drift below pre-registered bound"
+      ],
+      "falsification": [
+        "no convergence in cutoff",
+        "violates conservation/limiting case",
+        "analogy presented as measurement"
+      ]
+    },
+    {
+      "id": "photonic-optical",
+      "name": "Photonic / optical computing",
+      "scope": "Optical interconnects, photonic accelerators, free-space/holographic optical processing.",
+      "methodology": [
+        "Report end-to-end energy incl. laser, DAC/ADC and control electronics, not device-only",
+        "Insertion loss, crosstalk and BER measured at stated wavelength/temperature",
+        "Compare vs electronic baseline at same precision and throughput",
+        "Fabrication claims require measured dies, not simulation-only (label E-level)"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "link-budget",
+          "protocol": "Measured loss/noise budget source->detector at operating point",
+          "metric": "BER / SNR vs spec"
+        },
+        {
+          "name": "energy-per-op",
+          "protocol": "Wall-plug energy per MAC/inference incl. converters",
+          "metric": "pJ/op vs electronic baseline"
+        },
+        {
+          "name": "thermal-drift",
+          "protocol": "Sweep temperature over stated range, no recalibration",
+          "metric": "accuracy/BER drift"
+        }
+      ],
+      "required_reviewers": [
+        "photonics reviewer",
+        "hardware-systems reviewer"
+      ],
+      "evidence_records": [
+        "measurement setup + instrument calibration",
+        "raw BER/eye data",
+        "power measurement method"
+      ],
+      "acceptance_criteria": [
+        "BER/accuracy meets spec at stated temperature range without recalibration",
+        "End-to-end energy/op beats named electronic baseline at matched precision"
+      ],
+      "falsification": [
+        "gain disappears when converters/control included",
+        "spec only met at single temperature point"
+      ]
+    },
+    {
+      "id": "cs-distributed",
+      "name": "CS / distributed systems",
+      "scope": "Protocols, consensus, replication, distributed ML systems, message buses.",
+      "methodology": [
+        "Safety/liveness properties stated formally before testing",
+        "Fault injection: crash, partition, delay, Byzantine where claimed",
+        "Linearizability/consistency checked with history checker (Jepsen/Porcupine-class)",
+        "Throughput/latency reported with workload, node count, hardware, tail percentiles"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "fault-injection",
+          "protocol": "Kill/partition nodes during load, verify invariants after heal",
+          "metric": "invariant violations count"
+        },
+        {
+          "name": "history-check",
+          "protocol": "Record client histories, run linearizability checker",
+          "metric": "checker verdict"
+        },
+        {
+          "name": "load-sweep",
+          "protocol": "Scale clients/nodes until saturation",
+          "metric": "p50/p99 latency + throughput curve"
+        }
+      ],
+      "required_reviewers": [
+        "distributed-systems reviewer",
+        "security reviewer if adversarial model claimed"
+      ],
+      "evidence_records": [
+        "protocol spec + threat/fault model",
+        "history logs",
+        "load generator config + raw latencies"
+      ],
+      "acceptance_criteria": [
+        "No invariant violation under claimed fault model",
+        "History checker accepts histories at claimed consistency level",
+        "p99 latency within pre-registered bound at claimed load"
+      ],
+      "falsification": [
+        "split-brain / lost acknowledged write",
+        "checker rejects history",
+        "tail latency unbounded under load"
+      ]
+    },
+    {
+      "id": "cryptography-privacy",
+      "name": "Cryptography / privacy",
+      "scope": "Protocols, AEAD/KEX, steganography, differential privacy, private inference.",
+      "methodology": [
+        "Primitives validated against RFC/official test vectors first (necessary, not sufficient)",
+        "Protocol analysed under explicit adversary model; unauthenticated default = finding",
+        "Nonce/IV reuse, downgrade and MITM paths tested, not just happy path",
+        "Privacy claims quantified: epsilon/delta for DP, identification rate for obfuscation",
+        "Constant-time behaviour checked for secret-dependent branches"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "rfc-vectors",
+          "protocol": "Official vectors for every primitive (7748/8439/5869-class)",
+          "metric": "pass/fail per vector"
+        },
+        {
+          "name": "mitm-downgrade",
+          "protocol": "Active MITM without credentials; strip auth fields",
+          "metric": "attack succeeds/blocks"
+        },
+        {
+          "name": "nonce-reuse",
+          "protocol": "Force nonce reuse, measure plaintext leakage",
+          "metric": "recovered bytes / XOR leakage"
+        },
+        {
+          "name": "privacy-attack",
+          "protocol": "Dictionary/Gram/adaptive attacker on protected representation",
+          "metric": "identification rate vs chance"
+        }
+      ],
+      "required_reviewers": [
+        "cryptography reviewer",
+        "privacy reviewer"
+      ],
+      "evidence_records": [
+        "adversary model statement",
+        "vector test output",
+        "attack transcripts",
+        "key-management description"
+      ],
+      "acceptance_criteria": [
+        "All RFC vectors pass",
+        "MITM/downgrade blocked by default configuration",
+        "No nonce-reuse path reachable via public API",
+        "Identification rate within chance+3sd, or DP epsilon as claimed"
+      ],
+      "falsification": [
+        "unauthenticated handshake by default",
+        "attack recovers plaintext/identity above chance"
+      ]
+    },
+    {
+      "id": "robotics-embodied",
+      "name": "Robotics / embodied AI",
+      "scope": "Manipulation, navigation, sim-to-real, embodied agents.",
+      "methodology": [
+        "Sim results labelled sim; real-robot claims need real trials with failure count",
+        "Success defined before trials; interventions counted as failures",
+        "Report trials n, success rate with Wilson CI, and failure taxonomy",
+        "Safety: e-stop, force limits and workspace constraints documented"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "task-trials",
+          "protocol": ">=20 real trials per task, randomised initial conditions",
+          "metric": "success rate + Wilson 95% CI"
+        },
+        {
+          "name": "sim-to-real-gap",
+          "protocol": "Same policy/task in sim and real",
+          "metric": "success-rate delta"
+        },
+        {
+          "name": "perturbation",
+          "protocol": "Lighting/object-pose/sensor-noise perturbations",
+          "metric": "success degradation curve"
+        }
+      ],
+      "required_reviewers": [
+        "robotics reviewer",
+        "safety reviewer"
+      ],
+      "evidence_records": [
+        "trial videos/logs incl. failures",
+        "hardware + firmware versions",
+        "intervention log"
+      ],
+      "acceptance_criteria": [
+        "Real success rate CI lower bound >= pre-registered threshold",
+        "Zero safety-limit violations across trials"
+      ],
+      "falsification": [
+        "success only in sim",
+        "interventions hidden in success count",
+        "safety violation"
+      ]
+    },
+    {
+      "id": "hardware-accelerators",
+      "name": "Hardware GPU/NPU/FPGA/ASIC",
+      "scope": "Accelerators, kernels, quantization on device, edge silicon.",
+      "methodology": [
+        "Report device, clocks, thermals, driver/firmware and precision for every number",
+        "Sustained (not burst) throughput over >=10 min; throttling disclosed",
+        "Accuracy measured on-device at deployed precision, not host FP32 proxy",
+        "Power measured at wall/rail with instrument named; TDP is not measurement"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "sustained-throughput",
+          "protocol": "10-min sustained load, log clocks/temps",
+          "metric": "tokens/s or TOPS sustained vs peak"
+        },
+        {
+          "name": "on-device-accuracy",
+          "protocol": "Full eval set executed on target device",
+          "metric": "accuracy delta vs FP32 reference"
+        },
+        {
+          "name": "energy-per-inference",
+          "protocol": "Rail/wall power integrated over eval",
+          "metric": "J/inference"
+        }
+      ],
+      "required_reviewers": [
+        "hardware reviewer",
+        "ml-systems reviewer"
+      ],
+      "evidence_records": [
+        "device + firmware identification",
+        "thermal/clock logs",
+        "power instrument + raw trace"
+      ],
+      "acceptance_criteria": [
+        "Sustained throughput within 10% of claimed (or pre-registered bound)",
+        "On-device accuracy drop within pre-registered bound",
+        "Energy/inference reproduced within 15%"
+      ],
+      "falsification": [
+        "burst-only numbers",
+        "accuracy from host simulation",
+        "thermal throttling undisclosed"
+      ]
+    },
+    {
+      "id": "hpc-scientific-computing",
+      "name": "Scientific computing / HPC",
+      "scope": "Numerical solvers, PDE simulation, large-scale simulation and optimisation.",
+      "methodology": [
+        "Convergence order verified against manufactured/exact solution",
+        "Strong/weak scaling reported with efficiency, not speedup alone",
+        "Floating-point reproducibility: reduction order and compiler flags recorded",
+        "Error bars from grid refinement (Richardson) for headline quantities"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "manufactured-solution",
+          "protocol": "Known exact solution, refine grid h, h/2, h/4",
+          "metric": "observed convergence order vs theory"
+        },
+        {
+          "name": "scaling",
+          "protocol": "Strong scaling 1..N nodes fixed problem",
+          "metric": "parallel efficiency curve"
+        },
+        {
+          "name": "grid-convergence",
+          "protocol": "Headline quantity on 3 grids",
+          "metric": "Richardson extrapolated error"
+        }
+      ],
+      "required_reviewers": [
+        "numerical-analysis reviewer",
+        "hpc-systems reviewer"
+      ],
+      "evidence_records": [
+        "solver + compiler + flags",
+        "grid/convergence tables",
+        "scaling raw timings"
+      ],
+      "acceptance_criteria": [
+        "Observed order within 10% of theoretical order",
+        "Headline quantity grid-error below pre-registered tolerance",
+        "Parallel efficiency >= pre-registered floor at claimed scale"
+      ],
+      "falsification": [
+        "wrong convergence order",
+        "headline number moves beyond tolerance under refinement"
+      ]
+    },
+    {
+      "id": "comp-bio-neuro",
+      "name": "Computational biology / neuroscience",
+      "scope": "Neural data analysis, brain-computer interfaces, computational models of cognition/biology.",
+      "methodology": [
+        "Human/animal data: ethics approval + consent basis recorded before analysis",
+        "Subject-level splits (no trials from same subject in train and test)",
+        "Decoding claims report chance level and permutation-test p-value",
+        "Preprocessing pipeline frozen before test-set evaluation"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "subject-heldout",
+          "protocol": "Leave-subjects-out cross-validation",
+          "metric": "accuracy vs chance + permutation p"
+        },
+        {
+          "name": "permutation-test",
+          "protocol": ">=1000 label permutations, full pipeline rerun",
+          "metric": "empirical p-value"
+        },
+        {
+          "name": "replication-cohort",
+          "protocol": "Independent cohort/dataset, frozen pipeline",
+          "metric": "effect size replication"
+        }
+      ],
+      "required_reviewers": [
+        "neuroscience/biology reviewer",
+        "statistics reviewer",
+        "ethics reviewer for human data"
+      ],
+      "evidence_records": [
+        "ethics/consent record reference",
+        "subject split manifest",
+        "permutation distribution"
+      ],
+      "acceptance_criteria": [
+        "Held-out-subject accuracy beats chance with permutation p<0.01",
+        "Effect replicates in independent cohort within CI overlap"
+      ],
+      "falsification": [
+        "trial-level leakage across subjects",
+        "p-value from non-permuted pipeline",
+        "no ethics record"
+      ]
+    },
+    {
+      "id": "cybersecurity-adversarial",
+      "name": "Cybersecurity / adversarial ML",
+      "scope": "Offensive/defensive security, adversarial examples, model extraction, jailbreaks.",
+      "methodology": [
+        "Authorisation/scope documented; testing only on owned/permitted targets",
+        "Attack success measured against defended system, not undefended strawman",
+        "Adaptive attacker: defence-aware attack required before robustness claim",
+        "Report attack budget (queries, perturbation norm, time) with every success rate"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "adaptive-attack",
+          "protocol": "Defence-aware attack at stated budget",
+          "metric": "attack success rate vs budget"
+        },
+        {
+          "name": "transfer-attack",
+          "protocol": "Attack crafted on surrogate, applied to target",
+          "metric": "transfer success rate"
+        },
+        {
+          "name": "detection-eval",
+          "protocol": "Detector on held-out attack + benign traffic",
+          "metric": "TPR at fixed FPR (state FPR)"
+        }
+      ],
+      "required_reviewers": [
+        "security reviewer",
+        "ml reviewer for adversarial-ML claims"
+      ],
+      "evidence_records": [
+        "scope/authorisation record",
+        "attack code + budget log",
+        "benign-traffic false-positive data"
+      ],
+      "acceptance_criteria": [
+        "Robustness holds under adaptive attack at pre-registered budget",
+        "Detector TPR/FPR meets pre-registered operating point on held-out data"
+      ],
+      "falsification": [
+        "only non-adaptive attack tested",
+        "FPR unreported",
+        "out-of-scope target tested"
+      ]
+    },
+    {
+      "id": "energy-materials",
+      "name": "Energy / materials",
+      "scope": "Batteries, materials discovery, energy systems, computational chemistry.",
+      "methodology": [
+        "Computational predictions labelled as such until synthesised/measured",
+        "DFT/simulation settings: functional, k-points, convergence thresholds recorded",
+        "Experimental claims: replicates, controls, and instrument calibration",
+        "Stability claims state conditions (temperature, humidity, cycles) and duration"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "convergence-check",
+          "protocol": "Tighten cutoff/k-grid until property stable",
+          "metric": "property change vs tolerance"
+        },
+        {
+          "name": "replicate-measurement",
+          "protocol": ">=3 independent samples/batches",
+          "metric": "mean±sd of headline property"
+        },
+        {
+          "name": "cycling-stability",
+          "protocol": "Cycle/age under stated conditions to claimed lifetime",
+          "metric": "retention % vs cycle/time"
+        }
+      ],
+      "required_reviewers": [
+        "materials/chemistry reviewer",
+        "measurement reviewer"
+      ],
+      "evidence_records": [
+        "simulation input files",
+        "raw instrument data",
+        "sample provenance + batch ids"
+      ],
+      "acceptance_criteria": [
+        "Property converged within pre-registered tolerance",
+        "Replicate mean meets claim with sd reported",
+        "Retention at claimed lifetime >= pre-registered floor"
+      ],
+      "falsification": [
+        "single sample, no replicates",
+        "unconverged simulation",
+        "stability extrapolated beyond measured range"
+      ]
+    },
+    {
+      "id": "data-science-statistics",
+      "name": "Data science / statistics",
+      "scope": "Statistical inference, causal claims, forecasting, experimental design.",
+      "methodology": [
+        "Estimand and analysis plan pre-registered before outcome data inspected",
+        "Multiple-comparison correction stated; uncorrected p-values flagged",
+        "Causal language only with identification strategy (RCT/IV/DiD-class) defended",
+        "Effect sizes with CI reported alongside any p-value"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "preregistered-analysis",
+          "protocol": "Execute frozen analysis plan on locked dataset",
+          "metric": "effect estimate + 95% CI"
+        },
+        {
+          "name": "sensitivity",
+          "protocol": "Alternative specs/exclusions, pre-listed",
+          "metric": "estimate stability range"
+        },
+        {
+          "name": "holdout-forecast",
+          "protocol": "Forecast evaluated on untouched future period",
+          "metric": "error vs naive baseline"
+        }
+      ],
+      "required_reviewers": [
+        "statistics reviewer",
+        "domain reviewer for causal claims"
+      ],
+      "evidence_records": [
+        "pre-registration record",
+        "data provenance + exclusion log",
+        "analysis code + seed"
+      ],
+      "acceptance_criteria": [
+        "Primary CI excludes null (or pre-registered equivalence bound met)",
+        "Conclusion stable across pre-listed sensitivity specs",
+        "Forecast beats naive baseline on holdout"
+      ],
+      "falsification": [
+        "HARKing / unregistered outcome switch",
+        "causal claim from observational correlation alone"
+      ]
+    },
+    {
+      "id": "software-engineering-pl",
+      "name": "Software engineering / programming languages",
+      "scope": "Compilers, languages, runtimes, dev tools, software correctness/performance.",
+      "methodology": [
+        "Correctness: test suite + property/fuzz testing; coverage of claimed feature",
+        "Performance: benchmark harness with warmup, repetitions, and variance; same machine",
+        "Compatibility claims tested against stated spec/version matrix",
+        "Security-sensitive code (crypto/TLS parsers) needs fuzzing + audit note"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "test-suite",
+          "protocol": "Upstream + new tests on clean checkout",
+          "metric": "pass/fail counts, coverage of new code"
+        },
+        {
+          "name": "fuzzing",
+          "protocol": ">=1 CPU-hour fuzzing of parsers/inputs, seed corpus recorded",
+          "metric": "crashes / sanitizer findings"
+        },
+        {
+          "name": "perf-benchmark",
+          "protocol": "Criterion/hyperfine-class harness, >=30 reps",
+          "metric": "median + IQR vs baseline version"
+        }
+      ],
+      "required_reviewers": [
+        "software-engineering reviewer",
+        "security reviewer for parsers/crypto"
+      ],
+      "evidence_records": [
+        "commit SHA + build recipe",
+        "test/fuzz logs",
+        "benchmark raw samples"
+      ],
+      "acceptance_criteria": [
+        "All tests pass on clean checkout at pinned commit",
+        "No crash/sanitizer finding in fuzz budget",
+        "Performance claim reproduced within 10% median"
+      ],
+      "falsification": [
+        "tests only pass with local patches",
+        "fuzz crash unfixed",
+        "benchmark without variance"
+      ]
+    },
+    {
+      "id": "hci-edge-ai",
+      "name": "HCI / edge AI",
+      "scope": "On-device AI UX, mobile/embedded deployment, human-centred evaluation.",
+      "methodology": [
+        "Device matrix stated (SoC, RAM, OS); results per device, not flagship-only",
+        "Latency measured end-to-end incl. model load; cold vs warm separated",
+        "User claims need user study: n, tasks, success/time/error, consent",
+        "Offline claims verified with radios off; network calls logged"
+      ],
+      "benchmark_protocols": [
+        {
+          "name": "device-matrix",
+          "protocol": "Run full task suite on each claimed device class",
+          "metric": "latency p50/p95 + success per device"
+        },
+        {
+          "name": "cold-start",
+          "protocol": "Process kill, cold launch to first result, 10 reps",
+          "metric": "cold latency median/IQR"
+        },
+        {
+          "name": "offline-check",
+          "protocol": "Airplane mode + traffic log during full task",
+          "metric": "network calls count = 0 for offline claim"
+        },
+        {
+          "name": "user-study",
+          "protocol": "Pre-registered tasks, >=8 participants for formative claims",
+          "metric": "task success + time + errors"
+        }
+      ],
+      "required_reviewers": [
+        "hci reviewer",
+        "mobile-systems reviewer"
+      ],
+      "evidence_records": [
+        "device/OS inventory",
+        "latency traces",
+        "study protocol + consent record"
+      ],
+      "acceptance_criteria": [
+        "p95 latency within pre-registered bound on lowest claimed device",
+        "Offline claim: zero network calls in traffic log",
+        "User task success meets pre-registered threshold"
+      ],
+      "falsification": [
+        "flagship-only results for low-end claim",
+        "hidden network dependency",
+        "anecdote presented as user evidence"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,19 @@
 # NIRL Research Lab — Kiểm toán độc lập hệ Neuralese
+## V3.1.0 (2026-12-30) — Universal Research Expansion
+
+NIRL expanded from a Neuralese-focused lab to universal multi-domain research
+infrastructure: 16 research domains (`nirl/domains/`), universal target
+registry (22 targets), claim intelligence with enforced PASS gate, universal
+experiment engine, 6-suite benchmark matrix executed and recorded in the signed
+evidence ledger (30 records, verify valid), model adapter hub (12 providers),
+dataset provenance, hardware profiler, security lab, cross-lab review with
+conflict registry, reproduction manager, evidence portal with RBAC, and
+`/api/v1/*` universal API groups. See `docs/V31-ARCHITECTURE.md`,
+`docs/V31-MIGRATION.md`, `docs/V31-ACCEPTANCE.md`,
+`docs/V31-IMPLEMENTATION-REPORT.md`. Negative/NOT_RUN results preserved:
+cloud adapters, OLMoE, Android physical device, Docker execution and E4
+independent reproduction remain NOT_RUN on this VM.
+
 
 ## V3.0.0 (2026-12-30) — Deep Independent Research Lab
 Fail-closed sandbox + hardened runner, original-code adapters (NTP/UCB),

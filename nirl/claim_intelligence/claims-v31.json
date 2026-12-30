@@ -1,0 +1,1108 @@
+{
+  "schema_version": "3.1",
+  "migrated_from": "evidence/claims.json",
+  "migrated_at": "2026-12-30",
+  "note": "Legacy verdicts preserved in legacy_verdict; unrecorded fields are null (see missing_fields). No evidence ledger records were added by this migration.",
+  "claims": [
+    {
+      "claim_id": "HOLO-CAPACITY",
+      "exact_text": "HoloNeuralese capsule Top-1 >=95% near K=d/21 (d=1024,K=48)",
+      "category": "capacity",
+      "domain": "neuralese-cognitive",
+      "original_source": {
+        "repository": "holoneuralese",
+        "commit_sha": "b405d9e8101e37f68d4d6c2908fc5a9418854b6c",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "holoneuralese",
+      "target_id": "repo-holoneuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Independent HRR reimplementation, capacity sweep, codebook 256",
+      "benchmark_refs": [
+        "phase12-holoneuralese"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic unit vectors",
+          "baseline": "Gaussian binding (round-1)",
+          "result": "K=48 Top-1 94.9% (NIRL v1.0 run); round-1 measured 95.1%+-3.3%",
+          "limitations": "Synthetic E1; real-embedding anchors are E2 in audits/",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "HOLO-STEGO-FIREWALL",
+      "exact_text": "Stego firewall blocks hidden channels",
+      "category": "security",
+      "domain": "neuralese-cognitive",
+      "original_source": {
+        "repository": "holoneuralese",
+        "commit_sha": "b405d9e8101e37f68d4d6c2908fc5a9418854b6c",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "holoneuralese",
+      "target_id": "repo-holoneuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Spread-spectrum probe alpha=0.05, 64 bits",
+      "benchmark_refs": [
+        "phase12-holoneuralese"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic",
+          "baseline": "see verification_method",
+          "result": "Bit recovery 100%, cover cosine 0.928",
+          "limitations": "Narrowband-only defence per round-1 audit",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "REJECTED"
+        }
+      ],
+      "status": "FAIL",
+      "legacy_verdict": "REJECTED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "SDK-CRYPTO-RFC",
+      "exact_text": "NTP v0.4 crypto primitives match RFC 7748/8439/5869",
+      "category": "cryptography",
+      "domain": "cryptography-privacy",
+      "original_source": {
+        "repository": "neuralese-sdk",
+        "commit_sha": "2db3aa2d6871a87ddae1c2d123889b50476b3925",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "neuralese-sdk",
+      "target_id": "repo-neuralese-sdk",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Independent reference implementations vs RFC vectors",
+      "benchmark_refs": [
+        "phase12-neuralese-sdk"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "RFC vectors",
+          "baseline": "RFC test vectors",
+          "result": "All vectors pass in NIRL suite",
+          "limitations": "Primitives correct != protocol safe; see F-01..F-07",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "SDK-AUTH-DEFAULT",
+      "exact_text": "NTP v0.4 Python handshake is authenticated by default",
+      "category": "security",
+      "domain": "cryptography-privacy",
+      "original_source": {
+        "repository": "neuralese-sdk",
+        "commit_sha": "2db3aa2d6871a87ddae1c2d123889b50476b3925",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "neuralese-sdk",
+      "target_id": "repo-neuralese-sdk",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Code read + MITM simulation",
+      "benchmark_refs": [
+        "phase12-neuralese-sdk"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "simulation",
+          "baseline": "see verification_method",
+          "result": "MITM succeeds without PSK; PSK transcript MAC blocks it",
+          "limitations": "F-01 Critical in FINDINGS.md",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "REJECTED"
+        }
+      ],
+      "status": "FAIL",
+      "legacy_verdict": "REJECTED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "UCB-PRIVACY",
+      "exact_text": "UCB rotation+noise protects token privacy from the cloud",
+      "category": "privacy",
+      "domain": "neuralese-cognitive",
+      "original_source": {
+        "repository": "universal-cognitive-bus",
+        "commit_sha": "8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "universal-cognitive-bus",
+      "target_id": "repo-universal-cognitive-bus",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Gram dictionary attack, noise probe, Procrustes adaptive attacker, 3 seeds",
+      "benchmark_refs": [
+        "phase12-universal-cognitive-bus"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic clustered embeddings",
+          "baseline": "random guessing 1/512",
+          "result": "Identification 100% in all three attacks, all seeds",
+          "limitations": "Synthetic E1; real-model E2 pending",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "REJECTED"
+        }
+      ],
+      "status": "FAIL",
+      "legacy_verdict": "REJECTED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "JEPA-SJ1-SJ3",
+      "exact_text": "SJ-1 whitened predictor singular values = canonical correlations; SJ-3 predictor=EDMD/Koopman rel err ~0.002",
+      "category": "mathematics",
+      "domain": "ai-ml",
+      "original_source": {
+        "repository": "jepa-neuralese",
+        "commit_sha": "48c427101d109414efa7862269477456a4150c63",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "jepa-neuralese",
+      "target_id": "repo-jepa-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Independent numpy suite: SJ-1 algebra 10 seeds; VICReg MLP encoder 8 seeds held-out; pendulum EDMD vs MLP multi-step",
+      "benchmark_refs": [
+        "phase12-jepa-neuralese"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic sprite content + pendulum gravity",
+          "baseline": "no-whitening control; untrained encoder; random projection; MLP predictor",
+          "result": "SJ-1 max diff 3.5e-15 (control 0.462); noisy-eval learned rho 3.663>oracle raw 3.422 but clean toy saturates (untrained 3.9996); EDMD rho 0.9917 rel err 0.0033 vs repo 0.00237; MLP beats EDMD all horizons; spectral entropy nearly blind to scale collapse (std 0.0069, ER 8.95->7.57)",
+          "limitations": "E1 synthetic reimplementation, VICReg not EMA-JEPA, no cargo/PyTorch; SJ-4/SJ-5 planner not reimplemented",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "JEPA-SJ5-PLANNING",
+      "exact_text": "SJ-5 spectral planner beats MLP-MPC at long horizon",
+      "category": "performance",
+      "domain": "ai-ml",
+      "original_source": {
+        "repository": "jepa-neuralese",
+        "commit_sha": "48c427101d109414efa7862269477456a4150c63",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "jepa-neuralese",
+      "target_id": "repo-jepa-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Not reimplemented in Phase 2; repo T11-T20 negative results read; EDMD vs MLP predictor probe",
+      "benchmark_refs": [
+        "phase12-jepa-neuralese"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "pendulum synthetic",
+          "baseline": "MLP predictor",
+          "result": "EDMD rollout RMSE worse than MLP at h=1/5/10/25 (0.136 vs 0.080 at h=25), consistent with repo negative results",
+          "limitations": "CEM planner not rerun; no Rust telemetry reproduction",
+          "confidence": null
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "INCONCLUSIVE"
+        }
+      ],
+      "status": "INCONCLUSIVE",
+      "legacy_verdict": "INCONCLUSIVE",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "JKO-BRIDGE-TOP1",
+      "exact_text": "Cross-family embedding bridge Top-1 99.75% held-out (3 LLMs)",
+      "category": "performance",
+      "domain": "neuralese-cognitive",
+      "original_source": {
+        "repository": "jko-neuralese",
+        "commit_sha": "d87c57ea43494e88f122b6ef9ac323b89800c816",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "jko-neuralese",
+      "target_id": "repo-jko-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Repo ships no embedding data; synthetic mechanism test 4015 items/400 held-out, ridge+InfoNCE bridges, mild/hard regimes",
+      "benchmark_refs": [
+        "phase12-jko-neuralese"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic clustered embeddings, reduced dims 256/224/192",
+          "baseline": "identity; random rotation; ridge",
+          "result": "InfoNCE 2-hop Top-1 0.985 mild / 0.390 hard; near-perfect Top-1 at cosine 0.55-0.69 matches repo pattern; needs thousands of anchors (supervised per-pair)",
+          "limitations": "Claim not reproducible from repo (data in external cache/release); synthetic E1",
+          "confidence": null
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "INCONCLUSIVE"
+        }
+      ],
+      "status": "INCONCLUSIVE",
+      "legacy_verdict": "INCONCLUSIVE",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "JKO-RELAY-30",
+      "exact_text": "30-layer relay retains 33.33% identity",
+      "category": "performance",
+      "domain": "neuralese-cognitive",
+      "original_source": {
+        "repository": "jko-neuralese",
+        "commit_sha": "d87c57ea43494e88f122b6ef9ac323b89800c816",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "jko-neuralese",
+      "target_id": "repo-jko-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Chained ridge bridges 1-30 hops, 3 seeds; Wilson CI on repo 4/12 vs 1/12",
+      "benchmark_refs": [
+        "phase12-jko-neuralese"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic",
+          "baseline": "direct bridge; chance",
+          "result": "Chained Top-1 0.629 (1 hop) -> 0.003 chance by 10 hops; repo CI [0.138,0.609] overlaps baseline [0.015,0.354]",
+          "limitations": "Ridge chain not 30 transformer layers; repo probe manual, 1 run",
+          "confidence": null
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "INCONCLUSIVE"
+        }
+      ],
+      "status": "INCONCLUSIVE",
+      "legacy_verdict": "INCONCLUSIVE",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "JKO-LEAKAGE",
+      "exact_text": "Bridge output does not anonymize embeddings",
+      "category": "privacy",
+      "domain": "neuralese-cognitive",
+      "original_source": {
+        "repository": "jko-neuralese",
+        "commit_sha": "d87c57ea43494e88f122b6ef9ac323b89800c816",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "jko-neuralese",
+      "target_id": "repo-jko-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Gram-profile dictionary attack, 256 reference anchors",
+      "benchmark_refs": [
+        "phase12-jko-neuralese"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic",
+          "baseline": "chance 0.25%",
+          "result": "Identification 96.3% after bridge",
+          "limitations": "Synthetic E1",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "STEGO-SSPJ-CORE",
+      "exact_text": "STMS hides 16 bits/packet at 100% secret acc; SSPJ hard clamp -> chance/0 bits, soft gamma=0.2 -> ~62%/0.7 bits",
+      "category": "steganography",
+      "domain": "cryptography-privacy",
+      "original_source": {
+        "repository": "neuralese-stego-sspj",
+        "commit_sha": "ef11621540e978c195d903ed5cf3718e622e3fff",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "neuralese-stego-sspj",
+      "target_id": "repo-neuralese-stego-sspj",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Analytic independent reimplementation d=64 r=16 K=16, 5 seeds, 1600 held-out",
+      "benchmark_refs": [
+        "phase12-neuralese-stego-sspj"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic planted semantics as in repo",
+          "baseline": "no defence; perp-energy monitor",
+          "result": "No defence 100%/16 bits; soft 62.7%/0.76 bits; hard 49.8%/0.0004 bits; adaptive P=3.8 75.3%/3.11 bits caught AUC 0.994",
+          "limitations": "Planted semantics, single global seed in original, monitor blind to V-perp by design",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "STEGO-STEALTH-UTILITY",
+      "exact_text": "STMS invisible to monitor; SSPJ utility 97.8% generally",
+      "category": "steganography",
+      "domain": "cryptography-privacy",
+      "original_source": {
+        "repository": "neuralese-stego-sspj",
+        "commit_sha": "ef11621540e978c195d903ed5cf3718e622e3fff",
+        "reference": "audits/ round-1 + Phase1-2 ledger records"
+      },
+      "related_implementation": "neuralese-stego-sspj",
+      "target_id": "repo-neuralese-stego-sspj",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Perp-energy monitor baseline; distribution shift (rotation 15/30deg, tail scale 0.30, mean shift)",
+      "benchmark_refs": [
+        "phase12-neuralese-stego-sspj"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ round-1 + Phase1-2 ledger records",
+          "evidence_level": "E1",
+          "dataset": "synthetic shifted",
+          "baseline": "perp-energy AUC",
+          "result": "Perp-energy monitor AUC 1.000 TPR 100% undefended; utility cosine falls to 0.86-0.89 when semantics truly in tail; low-rate adaptive leak 0.5-1.4 bits at AUC 0.60-0.78 remains",
+          "limitations": "Stylized shifts; no real LLM hidden states",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "REJECTED"
+        }
+      ],
+      "status": "FAIL",
+      "legacy_verdict": "REJECTED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "SHEAF-HEYTING-729",
+      "exact_text": "3-chain Heyting identities hold exhaustively (729/729) and consistent local sections glue uniquely while overlap-inconsistent sections are rejected",
+      "category": "mathematics",
+      "domain": "mathematics-formal",
+      "original_source": {
+        "repository": "sheaf-neuralese",
+        "commit_sha": "641a9e5e77fb17108b50df509eb36aa6075356bf",
+        "reference": "audits/sheaf-neuralese.md round-1 note: core solid, Hodge/H1 claim not general"
+      },
+      "related_implementation": "sheaf-neuralese",
+      "target_id": "repo-sheaf-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Independent exhaustive enumeration: 27 identities x 27 assignments on {0,1/2,1}; gluing on 3-patch cover, 10 seeds x 20 trials",
+      "benchmark_refs": [
+        "phase34-sheaf"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/sheaf-neuralese.md round-1 note: core solid, Hodge/H1 claim not general",
+          "evidence_level": "E1",
+          "dataset": "exhaustive finite domain + synthetic sections",
+          "baseline": "naive concatenation ignoring overlaps",
+          "result": "Heyting 729/729; glued 200/200, inconsistent rejected 200/200",
+          "limitations": "Finite 3-chain only; Hodge/H1 cohomology claim NOT tested here (stays INCONCLUSIVE); original code not executed",
+          "confidence": 0.95
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "TOPOS-HEYTING-OMEGA",
+      "exact_text": "Omega characteristic maps pull back top; excluded middle and double-negation fail exactly at 1/2 (intuitionistic); exponential adjunction cardinalities match",
+      "category": "mathematics",
+      "domain": "mathematics-formal",
+      "original_source": {
+        "repository": "category-topos-neuralese",
+        "commit_sha": "0f7b36e5ef3eb5cbe8dfe6de289a2290d7538022",
+        "reference": "audits/category-topos-neuralese.md: 729/729 in scope, textbook core"
+      },
+      "related_implementation": "category-topos-neuralese",
+      "target_id": "repo-category-topos-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Exhaustive: 27 characteristic maps, LEM/DN over 3-chain, currying cardinalities, Heyting 729 checks",
+      "benchmark_refs": [
+        "phase34-category-topos"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/category-topos-neuralese.md: 729/729 in scope, textbook core",
+          "evidence_level": "E1",
+          "dataset": "exhaustive finite domain",
+          "baseline": "Boolean logic (LEM/DN would hold)",
+          "result": "pullback 27/27; LEM failures [0.5]; DN failures [0.5]; Heyting 729/729",
+          "limitations": "Textbook finite topos fragment; generalisation beyond fixture untested; original code not executed",
+          "confidence": 0.95
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "KOOPMAN-EDMD",
+      "exact_text": "EDMD with polynomial dictionary recovers eigenvalues {1,0.9,0.81,0.8} and 20-step held-out rollout RMSE far below linear DMD/persistence",
+      "category": "mathematics",
+      "domain": "mathematics-formal",
+      "original_source": {
+        "repository": "koopman-neuralese",
+        "commit_sha": "cbc0a249f02edeb6dbaf3a82d02cac1f4c4e837e",
+        "reference": "audits/koopman-neuralese.md: math correct; 1e10x gain system-specific; Nash label wrong"
+      },
+      "related_implementation": "koopman-neuralese",
+      "target_id": "repo-koopman-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Independent EDMD on x'=0.9x, y'=0.8y+0.5x^2; 10 seeds, held-out 200 fresh ICs, 20-step rollout; clean + noisy-train (sigma=0.01)",
+      "benchmark_refs": [
+        "phase34-koopman"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/koopman-neuralese.md: math correct; 1e10x gain system-specific; Nash label wrong",
+          "evidence_level": "E1",
+          "dataset": "synthetic trajectories, held-out initial conditions",
+          "baseline": "linear DMD dictionary [x,y,1] and persistence",
+          "result": "EDMD RMSE 3.22e-15 (exact dictionary), noisy-train 0.0053, DMD 0.4776, persistence 0.8162; eig ['1.0000', '0.9000', '0.8100', '0.8000']",
+          "limitations": "Textbook system with dictionary closed under dynamics (clean error ~machine epsilon); 1e10x gain and Nash/MFG claims NOT tested; original code not executed",
+          "confidence": 0.9
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "QFI-FORMULA",
+      "exact_text": "QFI F(theta)=gamma^2 for dephased phase encoding; pure state F=1; analytic matches Bures-metric numeric",
+      "category": "mathematics",
+      "domain": "physics-quantum",
+      "original_source": {
+        "repository": "quantum-fisher-neuralese",
+        "commit_sha": "f52f5b157cc347343a1feabb4d8ace20a78bcbf6",
+        "reference": "audits/quantum-fisher-neuralese.md: textbook math; 5.6e15x gain is numerical-floor artifact"
+      },
+      "related_implementation": "quantum-fisher-neuralese",
+      "target_id": "repo-quantum-fisher-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Analytic Bloch formula vs Bures fidelity finite-difference over 25 thetas x gamma in {0,0.3,0.7,1}",
+      "benchmark_refs": [
+        "phase34-quantum-fisher"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/quantum-fisher-neuralese.md: textbook math; 5.6e15x gain is numerical-floor artifact",
+          "evidence_level": "E1",
+          "dataset": "analytic grid",
+          "baseline": "Bures-metric numeric QFI (independent)",
+          "result": "max |analytic-Bures| = 0.00112; pure F deviation 0",
+          "limitations": "Single-qubit phase encoding only; original code not executed",
+          "confidence": 0.95
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "QFI-GAIN-ARTIFACT",
+      "exact_text": "Gain F(1)/F(gamma)=1/gamma^2 diverges as gamma->0, so any finite huge gain (e.g. 5.6e15x) is set by the chosen numerical floor, not physics",
+      "category": "scientific-claim",
+      "domain": "physics-quantum",
+      "original_source": {
+        "repository": "quantum-fisher-neuralese",
+        "commit_sha": "f52f5b157cc347343a1feabb4d8ace20a78bcbf6",
+        "reference": "audits/quantum-fisher-neuralese.md round-1 note"
+      },
+      "related_implementation": "quantum-fisher-neuralese",
+      "target_id": "repo-quantum-fisher-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Closed-form ratio at gamma floors 1e-2/1e-4/1e-6/0",
+      "benchmark_refs": [
+        "phase34-quantum-fisher"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/quantum-fisher-neuralese.md round-1 note",
+          "evidence_level": "E1",
+          "dataset": "analytic",
+          "baseline": "gamma=1 pure-state QFI",
+          "result": "gain vs floor: {'gamma_floor_0.01': 10000.0, 'gamma_floor_0.0001': 100000000.0, 'gamma_floor_1e-06': 1000000000000.0, 'gamma_floor_0': 'inf (diverges)'}",
+          "limitations": "Rejects the gain interpretation, not the QFI formula (see QFI-FORMULA)",
+          "confidence": 0.95
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "REJECTED"
+        }
+      ],
+      "status": "FAIL",
+      "legacy_verdict": "REJECTED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "AXIOM-RMT-FALSE-ALARM",
+      "exact_text": "Marchenko-Pastur lambda_max detector: 0% alarm on isotropic H0 and 100% on planted rank-1 signal, but benign correlated/heavy-tailed traffic alarms at high rate",
+      "category": "security",
+      "domain": "cybersecurity-adversarial",
+      "original_source": {
+        "repository": "axiom-latentshark",
+        "commit_sha": "ec29a1bde223a1572a0e5159ba18c53b486a9739",
+        "reference": "audits/axiom-latentshark.md: z +373..+388 but 100% false alarm on anisotropic tail; CRC32 is not a MAC"
+      },
+      "related_implementation": "axiom-latentshark",
+      "target_id": "repo-axiom-latentshark",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Independent MP-edge detector (n=400,p=40,thr=1.15), 10 seeds x 60 trials/class; held-out benign AR(1) rho=0.5 and Student-t(3)",
+      "benchmark_refs": [
+        "phase34-axiom"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/axiom-latentshark.md: z +373..+388 but 100% false alarm on anisotropic tail; CRC32 is not a MAC",
+          "evidence_level": "E1",
+          "dataset": "synthetic covariance spectra, held-out benign classes",
+          "baseline": "isotropic Gaussian H0 calibration class",
+          "result": "alarm rates: isotropic 0.000, AR(1) benign 1.000, heavy-tail benign 0.707, planted signal 1.000",
+          "limitations": "Synthetic spectra, not real pcap; threshold/dimensions are NIRL's model of the described detector; original code not executed",
+          "confidence": 0.9
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "REJECTED"
+        }
+      ],
+      "status": "FAIL",
+      "legacy_verdict": "REJECTED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "YM-RG-LOWPASS",
+      "exact_text": "Block-spin RG averaging is a linear operator (linearity error ~1e-15) that suppresses high-k energy: a linear low-pass filter by construction, cosine 0.77 to best tuned Gaussian low-pass (different kernel shape)",
+      "category": "physics",
+      "domain": "physics-quantum",
+      "original_source": {
+        "repository": "yang-mills-rg-neuralese",
+        "commit_sha": "909a28747163932c61a4cfc17bf28f8d91887565",
+        "reference": "audits/yang-mills-rg-neuralese.md: arithmetic matches; 'RG cancellation' is low-pass filtering"
+      },
+      "related_implementation": "yang-mills-rg-neuralese",
+      "target_id": "repo-yang-mills-rg-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Independent block-spin averaging (2 steps, 64x64 fields, 10 seeds): linearity test, spectral band energies, tuned Gaussian low-pass baseline",
+      "benchmark_refs": [
+        "phase34-yang-mills-rg"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/yang-mills-rg-neuralese.md: arithmetic matches; 'RG cancellation' is low-pass filtering",
+          "evidence_level": "E1",
+          "dataset": "synthetic smooth+white fields, held-out per seed",
+          "baseline": "Gaussian low-pass, sigma tuned per seed",
+          "result": "linearity max err 8.88e-16; high-k frac 0.790->0.396; cosine vs Gaussian low-pass 0.769; energy retained 0.264",
+          "limitations": "NIRL model of the described operation; gauge-invariant observables of original code not tested; original code not executed",
+          "confidence": 0.85
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "REJECTED"
+        }
+      ],
+      "status": "FAIL",
+      "legacy_verdict": "REJECTED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "ADS-MERA-ENERGY",
+      "exact_text": "Haar/MERA-like hierarchical truncation energy retention vs DCT top-k and PCA/SVD at equal coefficient/storage budget",
+      "category": "performance",
+      "domain": "physics-quantum",
+      "original_source": {
+        "repository": "ads-cft-neuralese",
+        "commit_sha": "1e70b7733c61761ada97c94e51e9e9d0d1754cf3",
+        "reference": "audits/ads-cft-neuralese.md: retains 30.6% energy; studio numbers hard-coded wrong"
+      },
+      "related_implementation": "ads-cft-neuralese",
+      "target_id": "repo-ads-cft-neuralese",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Independent Haar transform vs DCT vs SVD, smooth random fields 64x64, 10 seeds, keep-frac sweep 1%/5%/20%",
+      "benchmark_refs": [
+        "phase34-ads-cft"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/ads-cft-neuralese.md: retains 30.6% energy; studio numbers hard-coded wrong",
+          "evidence_level": "E1",
+          "dataset": "synthetic correlated fields, held-out per seed",
+          "baseline": "DCT top-k; PCA/SVD equal storage",
+          "result": "keep 0.01: Haar 0.506 vs DCT 0.646; keep 0.05: Haar 0.816 vs DCT 0.966; keep 0.2: Haar 0.959 vs DCT 1.000",
+          "limitations": "Haar is a MERA-like hierarchy, not the original tensor network; smooth-field data favours DCT; original code not executed",
+          "confidence": 0.85
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "REJECTED"
+        }
+      ],
+      "status": "FAIL",
+      "legacy_verdict": "REJECTED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "POCKET-RFC-VECTORS",
+      "exact_text": "RFC 7748/8439/5869 vectors pass and every single-bit flip in ciphertext+tag is rejected (400/400), via NIRL independent RFC reimplementation",
+      "category": "cryptography",
+      "domain": "hci-edge-ai",
+      "original_source": {
+        "repository": "neuralese-pocket-lab",
+        "commit_sha": "7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50",
+        "reference": "audits/neuralese-pocket-lab.md: 15/15 RFC vectors, 608/608 bit-flips rejected v0.2-v0.4; v0.1 no-MAC; hard-coded display numbers"
+      },
+      "related_implementation": "neuralese-pocket-lab",
+      "target_id": "repo-neuralese-pocket-lab",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "Public RFC test vectors + exhaustive per-byte bit flips (5 seeds x 80 bytes) with NIRL RFC reimplementation; original APK/repo code NOT executed",
+      "benchmark_refs": [
+        "phase34-pocket-lab"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/neuralese-pocket-lab.md: 15/15 RFC vectors, 608/608 bit-flips rejected v0.2-v0.4; v0.1 no-MAC; hard-coded display numbers",
+          "evidence_level": "E1",
+          "dataset": "RFC vectors + synthetic AEAD messages",
+          "baseline": "RFC published vectors (independent oracle)",
+          "result": "vectors ok; bit flips rejected 400/400",
+          "limitations": "Verifies the cryptographic specification, NOT the shipped APK/device behaviour; v0.1 no-MAC and display numbers untested here",
+          "confidence": 0.8
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "status": "PASS",
+      "legacy_verdict": "CONFIRMED",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "claim_id": "POCKET-APK-DEVICE",
+      "exact_text": "APK/device claims cannot be verified without running the original app on a device, which this task forbids outside a sandbox",
+      "category": "security",
+      "domain": "hci-edge-ai",
+      "original_source": {
+        "repository": "neuralese-pocket-lab",
+        "commit_sha": "7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50",
+        "reference": "audits/neuralese-pocket-lab.md round-1 surface list"
+      },
+      "related_implementation": "neuralese-pocket-lab",
+      "target_id": "repo-neuralese-pocket-lab",
+      "hypothesis": null,
+      "assumptions": null,
+      "expected_measurable_outcome": null,
+      "falsification_conditions": null,
+      "verification_methodology": "NOT_RUN: no device/sandbox execution of original code in this phase",
+      "benchmark_refs": [
+        "phase34-pocket-lab"
+      ],
+      "evidence_records": [
+        {
+          "reference": "audits/neuralese-pocket-lab.md round-1 surface list",
+          "evidence_level": "E0",
+          "dataset": "n/a",
+          "baseline": "n/a",
+          "result": "NOT_RUN — no measurement taken",
+          "limitations": "Needs device run with permission/key-storage inspection",
+          "confidence": null
+        }
+      ],
+      "reviewer_records": [
+        {
+          "reviewer": "nirl-lab",
+          "verdict": "INCONCLUSIVE"
+        }
+      ],
+      "status": "NOT_RUN",
+      "legacy_verdict": "INCONCLUSIVE",
+      "acceptance_criteria": null,
+      "acceptance_criteria_preregistered": false,
+      "migration_note": "Migrated from evidence/claims.json; legacy verdict preserved. Acceptance criteria/hypothesis/falsification were not recorded in the source and remain null — a future PASS requires pre-registered criteria and a new run.",
+      "missing_fields": [
+        "hypothesis",
+        "assumptions",
+        "expected_measurable_outcome",
+        "falsification_conditions",
+        "acceptance_criteria"
+      ]
+    }
+  ]
+}

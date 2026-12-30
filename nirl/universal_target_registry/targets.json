@@ -1,0 +1,503 @@
+{
+  "schema_version": "3.1",
+  "target_types": [
+    "repository",
+    "source_code",
+    "software_package",
+    "api",
+    "ai_model",
+    "model_weights",
+    "dataset",
+    "mathematical_claim",
+    "scientific_hypothesis",
+    "research_paper",
+    "hardware_device",
+    "cryptographic_protocol",
+    "benchmark",
+    "experimental_result",
+    "product_technical_system"
+  ],
+  "targets": [
+    {
+      "target_id": "benchmark-nirl-phase34",
+      "name": "NIRL phase 3-4 benchmark suites",
+      "description": "Independent E1 suites for sheaf/category-topos/koopman/quantum-fisher/axiom/yang-mills-rg/ads-cft/pocket-lab.",
+      "type": "benchmark",
+      "source_url": null,
+      "owner": "nirl-lab",
+      "version": null,
+      "license": null,
+      "date_registered": "2026-12-30",
+      "provenance": "benchmarks/phase34/ in this repository (suites_math.py, suites_phys.py, runner.py)",
+      "domain": "data-science-statistics",
+      "related_claims": [
+        "ADS-MERA-ENERGY",
+        "AXIOM-RMT-FALSE-ALARM",
+        "KOOPMAN-EDMD",
+        "POCKET-APK-DEVICE",
+        "POCKET-RFC-VECTORS",
+        "QFI-FORMULA",
+        "QFI-GAIN-ARTIFACT",
+        "SHEAF-HEYTING-729",
+        "TOPOS-HEYTING-OMEGA",
+        "YM-RG-LOWPASS"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "benchmarks/phase34/README.md",
+        "evidence/claims.json"
+      ]
+    },
+    {
+      "target_id": "protocol-ntp-v04",
+      "name": "NTP v0.4 (Neuralese Transport Protocol)",
+      "description": "Wire protocol in neuralese-sdk: X25519 + AEAD; Python handshake unauthenticated by default (F-01), Rust fail-closed.",
+      "type": "cryptographic_protocol",
+      "source_url": "https://github.com/song-nguyet/neuralese-sdk",
+      "owner": "song-nguyet",
+      "version": "2db3aa2d6871a87ddae1c2d123889b50476b3925",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "audits/neuralese-sdk.md + evidence/claims.json (SDK-CRYPTO-RFC, SDK-AUTH-DEFAULT)",
+      "domain": "cryptography-privacy",
+      "related_claims": [
+        "SDK-AUTH-DEFAULT",
+        "SDK-CRYPTO-RFC"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "audits/neuralese-sdk.md",
+        "evidence/claims.json",
+        "FINDINGS.md"
+      ]
+    },
+    {
+      "target_id": "repo-ads-cft-neuralese",
+      "name": "ads-cft-neuralese",
+      "description": "Holographic compression for AI thought vectors, borrowed from physics. Poincaré bulk geometry, Ryu–Takayanagi entanglement entropy and exact MERA compression in zero-dependency Rust + WASM SIMD128.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/ads-cft-neuralese",
+      "owner": "song-nguyet",
+      "version": "1e70b7733c61761ada97c94e51e9e9d0d1754cf3",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 1e70b7733c61761ada97c94e51e9e9d0d1754cf3, commit_date 2026-12-27T12:13:09Z, 26 files)",
+      "domain": "physics-quantum",
+      "related_claims": [
+        "ADS-MERA-ENERGY"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/ads-cft-neuralese.md",
+        "reports/ads-cft-neuralese.md"
+      ]
+    },
+    {
+      "target_id": "repo-axiom-latentshark",
+      "name": "axiom-latentshark",
+      "description": "Deep-science engine and 3D observatory in Rust: wiretap detection on packet captures, a dependent-type kernel, PDE simulation studio.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/axiom-latentshark",
+      "owner": "song-nguyet",
+      "version": "ec29a1bde223a1572a0e5159ba18c53b486a9739",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit ec29a1bde223a1572a0e5159ba18c53b486a9739, commit_date 2026-12-27T11:00:56Z, 44 files)",
+      "domain": "cybersecurity-adversarial",
+      "related_claims": [
+        "AXIOM-RMT-FALSE-ALARM"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/axiom-latentshark.md",
+        "reports/axiom-latentshark.md"
+      ]
+    },
+    {
+      "target_id": "repo-category-topos-neuralese",
+      "name": "category-topos-neuralese",
+      "description": "Category theory as a logic layer for post-language AI. Grothendieck topos, Heyting algebra and simplicial Kan complexes in zero-dependency Rust + LLVM wasm32 SIMD128.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/category-topos-neuralese",
+      "owner": "song-nguyet",
+      "version": "0f7b36e5ef3eb5cbe8dfe6de289a2290d7538022",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 0f7b36e5ef3eb5cbe8dfe6de289a2290d7538022, commit_date 2026-12-29T11:41:14Z, 24 files)",
+      "domain": "mathematics-formal",
+      "related_claims": [
+        "TOPOS-HEYTING-OMEGA"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/category-topos-neuralese.md",
+        "reports/category-topos-neuralese.md"
+      ]
+    },
+    {
+      "target_id": "repo-holoneuralese",
+      "name": "holoneuralese",
+      "description": "Neuralese experiments: AI agents exchanging continuous thought vectors instead of text. Holographic composition, resonator factorization, MCP server. Measured, not hyped.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/holoneuralese",
+      "owner": "song-nguyet",
+      "version": "b405d9e8101e37f68d4d6c2908fc5a9418854b6c",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit b405d9e8101e37f68d4d6c2908fc5a9418854b6c, commit_date 2026-12-30T08:19:11Z, 186 files)",
+      "domain": "neuralese-cognitive",
+      "related_claims": [
+        "HOLO-CAPACITY",
+        "HOLO-STEGO-FIREWALL"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/holoneuralese.md",
+        "reports/holoneuralese.md"
+      ]
+    },
+    {
+      "target_id": "repo-jepa-neuralese",
+      "name": "jepa-neuralese",
+      "description": "Reproducible pocket JEPA lab (v8.0.2, schema 8.0.0): CCA/Koopman spectral predictors (SJ-1–SJ-3), collapse spectra, video tube masking, VitLite negative result, SJ-4 refuted (50 seeds), EDMD-lifted CEM planning (1.0 oracle at 192x10), and true-success planner regression. Formal model on synthetic tasks, not empirical neuralese evidence.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/jepa-neuralese",
+      "owner": "song-nguyet",
+      "version": "48c427101d109414efa7862269477456a4150c63",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 48c427101d109414efa7862269477456a4150c63, commit_date 2026-12-30T08:09:40Z, 76 files)",
+      "domain": "ai-ml",
+      "related_claims": [
+        "JEPA-SJ1-SJ3",
+        "JEPA-SJ5-PLANNING"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/jepa-neuralese.md",
+        "reports/jepa-neuralese.md"
+      ]
+    },
+    {
+      "target_id": "repo-jko-neuralese",
+      "name": "jko-neuralese",
+      "description": "Can one model's thoughts be handed to a different model family? Wasserstein-2 JKO latent relay Qwen2.5→SmolLM2, 30 layers: 8.33%→33.33% Top-1 / 75% Top-5 on unseen data. Rust + WASM.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/jko-neuralese",
+      "owner": "song-nguyet",
+      "version": "d87c57ea43494e88f122b6ef9ac323b89800c816",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit d87c57ea43494e88f122b6ef9ac323b89800c816, commit_date 2026-12-27T12:15:47Z, 42 files)",
+      "domain": "neuralese-cognitive",
+      "related_claims": [
+        "JKO-BRIDGE-TOP1",
+        "JKO-LEAKAGE",
+        "JKO-RELAY-30"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/jko-neuralese.md",
+        "reports/jko-neuralese.md"
+      ]
+    },
+    {
+      "target_id": "repo-koopman-neuralese",
+      "name": "koopman-neuralese",
+      "description": "Predicting swarms of vector-talking agents. Koopman operator linearization (EDMD) + Lasry–Lions mean-field games with 10,000 agents in zero-dependency Rust + WASM SIMD128.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/koopman-neuralese",
+      "owner": "song-nguyet",
+      "version": "cbc0a249f02edeb6dbaf3a82d02cac1f4c4e837e",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit cbc0a249f02edeb6dbaf3a82d02cac1f4c4e837e, commit_date 2026-12-29T11:41:02Z, 25 files)",
+      "domain": "mathematics-formal",
+      "related_claims": [
+        "KOOPMAN-EDMD"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/koopman-neuralese.md",
+        "reports/koopman-neuralese.md"
+      ]
+    },
+    {
+      "target_id": "repo-neuralese-pocket-lab",
+      "name": "neuralese-pocket-lab",
+      "description": "A neuralese observatory that runs offline on your phone. Android APK with 3D visualization, LLVM WASM SIMD128 kernels and local Ollama auditing via Termux.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/neuralese-pocket-lab",
+      "owner": "song-nguyet",
+      "version": "7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50, commit_date 2026-12-30T06:24:59Z, 32 files)",
+      "domain": "hci-edge-ai",
+      "related_claims": [
+        "POCKET-APK-DEVICE",
+        "POCKET-RFC-VECTORS"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/neuralese-pocket-lab.md",
+        "reports/neuralese-pocket-lab.md"
+      ]
+    },
+    {
+      "target_id": "repo-neuralese-sdk",
+      "name": "neuralese-sdk",
+      "description": "One Rust CLI to verify the whole neuralese stack. Zero-dependency verifier for all 10 Decalogy layers, native .safetensors executor, local HTTP firewall proxy, MCP server, Python Ollama bridge.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/neuralese-sdk",
+      "owner": "song-nguyet",
+      "version": "2db3aa2d6871a87ddae1c2d123889b50476b3925",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 2db3aa2d6871a87ddae1c2d123889b50476b3925, commit_date 2026-12-30T08:13:50Z, 70 files)",
+      "domain": "cryptography-privacy",
+      "related_claims": [
+        "SDK-AUTH-DEFAULT",
+        "SDK-CRYPTO-RFC"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/neuralese-sdk.md",
+        "reports/neuralese-sdk.md"
+      ]
+    },
+    {
+      "target_id": "repo-neuralese-stego-sspj",
+      "name": "neuralese-stego-sspj",
+      "description": "Can hidden messages ride inside AI latent vectors? Steganography attacks on neuralese channels — and spectral defenses against them.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/neuralese-stego-sspj",
+      "owner": "song-nguyet",
+      "version": "ef11621540e978c195d903ed5cf3718e622e3fff",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit ef11621540e978c195d903ed5cf3718e622e3fff, commit_date 2026-12-27T12:15:20Z, 50 files)",
+      "domain": "cryptography-privacy",
+      "related_claims": [
+        "STEGO-SSPJ-CORE",
+        "STEGO-STEALTH-UTILITY"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/neuralese-stego-sspj.md",
+        "reports/neuralese-stego-sspj.md"
+      ]
+    },
+    {
+      "target_id": "repo-quantum-fisher-neuralese",
+      "name": "quantum-fisher-neuralese",
+      "description": "Measuring how much information survives in a neuralese channel. Lindblad decoherence firewalls, Bell–CHSH entanglement witnesses and Fisher–Rao information geometry in zero-dependency Rust + WASM.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/quantum-fisher-neuralese",
+      "owner": "song-nguyet",
+      "version": "f52f5b157cc347343a1feabb4d8ace20a78bcbf6",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit f52f5b157cc347343a1feabb4d8ace20a78bcbf6, commit_date 2026-12-29T11:40:57Z, 25 files)",
+      "domain": "physics-quantum",
+      "related_claims": [
+        "QFI-FORMULA",
+        "QFI-GAIN-ARTIFACT"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/quantum-fisher-neuralese.md",
+        "reports/quantum-fisher-neuralese.md"
+      ]
+    },
+    {
+      "target_id": "repo-sheaf-neuralese",
+      "name": "sheaf-neuralese",
+      "description": "Can AI agents that talk in vectors stay consistent? Sheaf cohomology engine in Rust that measures and repairs disagreement in latent swarms. Measured, not hyped.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/sheaf-neuralese",
+      "owner": "song-nguyet",
+      "version": "641a9e5e77fb17108b50df509eb36aa6075356bf",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 641a9e5e77fb17108b50df509eb36aa6075356bf, commit_date 2026-12-29T11:40:50Z, 28 files)",
+      "domain": "mathematics-formal",
+      "related_claims": [
+        "SHEAF-HEYTING-729"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/sheaf-neuralese.md",
+        "reports/sheaf-neuralese.md"
+      ]
+    },
+    {
+      "target_id": "repo-song-nguyet",
+      "name": "song-nguyet",
+      "description": "Profile README for @song-nguyet — evidence-first post-language AI (neuralese) hub, on-device phone agents, pre-registered research, and AI filmmaking.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/song-nguyet",
+      "owner": "song-nguyet",
+      "version": "80d2d3b770f93aaf1ae07de6efbbc1c1a0e6b2f0",
+      "license": null,
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 80d2d3b770f93aaf1ae07de6efbbc1c1a0e6b2f0, commit_date 2026-12-29T11:57:55Z, 2 files)",
+      "domain": "neuralese-cognitive",
+      "related_claims": [],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "reports/song-nguyet.md"
+      ]
+    },
+    {
+      "target_id": "repo-song-nguyet.github.io",
+      "name": "song-nguyet.github.io",
+      "description": "Neuralese Baseline 2026 (v5.0.0): claims ledger, one-command CPU reproduction, licenses and community files for the 13-repo post-language AI ecosystem.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/song-nguyet.github.io",
+      "owner": "song-nguyet",
+      "version": "1d900de030f0511af52095508116fc934e288b4b",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 1d900de030f0511af52095508116fc934e288b4b, commit_date 2026-12-30T08:56:32Z, 661 files)",
+      "domain": "neuralese-cognitive",
+      "related_claims": [],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/song-nguyet.github.io.md",
+        "reports/song-nguyet.github.io.md"
+      ]
+    },
+    {
+      "target_id": "repo-universal-cognitive-bus",
+      "name": "universal-cognitive-bus",
+      "description": "A shared memory bus so several LLMs can reason together in vectors instead of text. Gauge-invariant MERA + Grothendieck topos memory, K=3 multi-slot 3-LLM 30-layer reasoning (NeuraleseBench-v2), split privacy.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/universal-cognitive-bus",
+      "owner": "song-nguyet",
+      "version": "8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 8c3b787bcd6a9e1f66174d4914314cee4d4d4fa4, commit_date 2026-12-27T12:14:02Z, 32 files)",
+      "domain": "neuralese-cognitive",
+      "related_claims": [
+        "UCB-PRIVACY"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/universal-cognitive-bus.md",
+        "reports/universal-cognitive-bus.md"
+      ]
+    },
+    {
+      "target_id": "repo-yang-mills-rg-neuralese",
+      "name": "yang-mills-rg-neuralese",
+      "description": "Gauge theory tools for keeping vector-talking agents consistent. SO(3) lattice gauge theory (Wilson loops) + Kadanoff–Wilson renormalization group in zero-dependency Rust + WASM SIMD128.",
+      "type": "repository",
+      "source_url": "https://github.com/song-nguyet/yang-mills-rg-neuralese",
+      "owner": "song-nguyet",
+      "version": "909a28747163932c61a4cfc17bf28f8d91887565",
+      "license": "MIT",
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/manifests/scan.json (commit 909a28747163932c61a4cfc17bf28f8d91887565, commit_date 2026-12-29T11:41:08Z, 25 files)",
+      "domain": "physics-quantum",
+      "related_claims": [
+        "YM-RG-LOWPASS"
+      ],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/manifests/scan.json",
+        "audits/yang-mills-rg-neuralese.md",
+        "reports/yang-mills-rg-neuralese.md"
+      ]
+    },
+    {
+      "target_id": "result-nirl-v3-raw",
+      "name": "NIRL v3 raw experiment results",
+      "description": "Raw results file of the v3.0 real-data (E2) experiment run recorded in the signed ledger.",
+      "type": "experimental_result",
+      "source_url": null,
+      "owner": "nirl-lab",
+      "version": "3.0.0",
+      "license": null,
+      "date_registered": "2026-12-30",
+      "provenance": "evidence/raw_results/v3-results.json in this repository; ledger not modified by v3.1 seeding",
+      "domain": "neuralese-cognitive",
+      "related_claims": [],
+      "audit_status": "AUDITED",
+      "evidence_references": [
+        "evidence/raw_results/v3-results.json",
+        "docs/ACCEPTANCE-V3.md"
+      ]
+    },
+    {
+      "target_id": "weights-bonsai-4b-gguf",
+      "name": "Bonsai-4B (GGUF)",
+      "description": "Ternary/quantized 4B model weights present on lab VM; local run measured 2026-12-26/27 per lab records.",
+      "type": "model_weights",
+      "source_url": null,
+      "owner": null,
+      "version": null,
+      "license": null,
+      "date_registered": "2026-12-30",
+      "provenance": "Local file on lab VM: ~/workspace/local-llm/bonsai-4b.gguf (949549920 bytes, mtime 2026-12-26T14:22:12.002109+00:00); license not recorded on VM, left null",
+      "domain": "ai-ml",
+      "related_claims": [],
+      "audit_status": "REGISTERED",
+      "evidence_references": [
+        "~/workspace/local-llm/bonsai-4b.gguf"
+      ]
+    },
+    {
+      "target_id": "weights-olmoe-1b-7b-q4km",
+      "name": "OLMoE-1B-7B-Instruct Q4_K_M (GGUF)",
+      "description": "MoE model weights run locally via SLIM-ARC on the lab VM (decode/prefill measured 2026-12-27 per lab records).",
+      "type": "model_weights",
+      "source_url": null,
+      "owner": null,
+      "version": null,
+      "license": null,
+      "date_registered": "2026-12-30",
+      "provenance": "Local file on lab VM: ~/workspace/slim-arc/data/models/olmoe-1b-7b-0924-instruct-q4_k_m.gguf (4213513024 bytes, mtime 2026-12-27T14:31:18.170246+00:00); license not recorded on VM, left null",
+      "domain": "ai-ml",
+      "related_claims": [],
+      "audit_status": "REGISTERED",
+      "evidence_references": [
+        "~/workspace/slim-arc/data/models/olmoe-1b-7b-0924-instruct-q4_k_m.gguf"
+      ]
+    },
+    {
+      "target_id": "weights-qwen25-15b-q4km",
+      "name": "Qwen2.5-1.5B Q4_K_M (GGUF)",
+      "description": "On-device model weights packaged for the Redmi-class phone app built 2026-12-28.",
+      "type": "model_weights",
+      "source_url": null,
+      "owner": null,
+      "version": null,
+      "license": null,
+      "date_registered": "2026-12-30",
+      "provenance": "Local file on lab VM: ~/workspace/ondevice-ai/qwen2.5-1.5b-q4_k_m.gguf (1117320736 bytes, mtime 2026-12-28T11:40:17.838546+00:00); license not recorded on VM, left null",
+      "domain": "hci-edge-ai",
+      "related_claims": [],
+      "audit_status": "REGISTERED",
+      "evidence_references": [
+        "~/workspace/ondevice-ai/qwen2.5-1.5b-q4_k_m.gguf"
+      ]
+    }
+  ]
+}

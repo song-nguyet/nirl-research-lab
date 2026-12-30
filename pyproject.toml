@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nirl-research-lab"
-version = "3.0.0"
+version = "3.1.0"
 description = "Neuralese Independent Research Lab: audit, benchmark, reproduction, evidence"
 requires-python = ">=3.11"
 dependencies = [
@@ -25,6 +25,9 @@ nirl = "nirl:main"
 
 [tool.setuptools]
 py-modules = ["nirl"]
+
+[tool.setuptools.packages.find]
+include = ["nirl*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

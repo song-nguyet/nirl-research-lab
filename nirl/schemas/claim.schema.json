@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "$id": "nirl/v31/claim.schema.json",
+  "title": "NIRL v3.1 claim",
+  "required": [
+    "claim_id",
+    "exact_text",
+    "category",
+    "domain",
+    "original_source",
+    "related_implementation",
+    "hypothesis",
+    "assumptions",
+    "expected_measurable_outcome",
+    "falsification_conditions",
+    "verification_methodology",
+    "benchmark_refs",
+    "evidence_records",
+    "reviewer_records",
+    "status"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exact_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "original_source": {
+      "type": [
+        "object",
+        "string",
+        "null"
+      ]
+    },
+    "related_implementation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hypothesis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assumptions": {
+      "type": [
+        "array",
+        "string",
+        "null"
+      ]
+    },
+    "expected_measurable_outcome": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "falsification_conditions": {
+      "type": [
+        "array",
+        "string",
+        "null"
+      ]
+    },
+    "verification_methodology": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "benchmark_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reviewer_records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "acceptance_criteria": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "met": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "acceptance_criteria_preregistered": {
+      "type": "boolean"
+    },
+    "legacy_verdict": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "UNVERIFIED",
+        "REGISTERED",
+        "TESTING",
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "NOT_RUN",
+        "NOT_TESTABLE_YET",
+        "INVALID_RUN",
+        "RETRACTED"
+      ]
+    }
+  }
+}

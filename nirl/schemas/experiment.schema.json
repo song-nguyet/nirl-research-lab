@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "$id": "nirl/v31/experiment.schema.json",
+  "title": "NIRL v3.1 experiment",
+  "required": [
+    "experiment_id",
+    "claim_id",
+    "target_id",
+    "protocol",
+    "environment",
+    "seeds",
+    "status",
+    "started_at",
+    "raw_results_reference"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "object",
+      "description": "hardware, OS, library versions, sandbox mode"
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "status": {
+      "enum": [
+        "NOT_RUN",
+        "TESTING",
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "INVALID_RUN"
+      ]
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "finished_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "acceptance_criteria": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "baselines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "raw_results_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sandbox": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "docker",
+            "process",
+            "none",
+            "not_run"
+          ]
+        },
+        "network": {
+          "type": "boolean"
+        },
+        "filesystem_write_scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

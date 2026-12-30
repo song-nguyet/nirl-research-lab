@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "$id": "nirl/v31/evidence.schema.json",
+  "title": "NIRL v3.1 evidence record",
+  "required": [
+    "evidence_id",
+    "claim_id",
+    "target_id",
+    "evidence_level",
+    "method",
+    "result",
+    "recorded_at",
+    "provenance"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_level": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "description": "E0 source/CI, E1 unit/synthetic, E2 real models/data, E3 held-out+baselines+multi-seed+stats, E4 independent reproduction"
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "recorded_at": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifact_hashes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "ledger_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

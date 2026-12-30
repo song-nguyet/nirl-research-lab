@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "$id": "nirl/v31/target.schema.json",
+  "title": "NIRL v3.1 universal target",
+  "required": [
+    "target_id",
+    "name",
+    "description",
+    "type",
+    "source_url",
+    "owner",
+    "version",
+    "license",
+    "date_registered",
+    "provenance",
+    "domain",
+    "related_claims",
+    "audit_status",
+    "evidence_references"
+  ],
+  "properties": {
+    "target_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "enum": [
+        "repository",
+        "source_code",
+        "software_package",
+        "api",
+        "ai_model",
+        "model_weights",
+        "dataset",
+        "mathematical_claim",
+        "scientific_hypothesis",
+        "research_paper",
+        "hardware_device",
+        "cryptographic_protocol",
+        "benchmark",
+        "experimental_result",
+        "product_technical_system"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "owner": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_registered": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "provenance": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "related_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "audit_status": {
+      "enum": [
+        "REGISTERED",
+        "AUDITING",
+        "AUDITED",
+        "RE_AUDIT_DUE",
+        "ARCHIVED",
+        "UNKNOWN"
+      ]
+    },
+    "evidence_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,4 +1,29 @@
 # Changelog
+## v3.1.0 — 2026-12-30
+- Universal Research Expansion: 16 research domains with methodology/protocols/
+  acceptance criteria; universal target registry (15 target types, 22 targets
+  incl. all 16 Neuralese repos with scanned commit SHAs); claim intelligence
+  (10 statuses incl. UNVERIFIED/REGISTERED/TESTING/RETRACTED, PASS gate enforced,
+  22 claims migrated with legacy verdicts preserved, missing fields null);
+  universal experiment engine (12 components, reproducible manifests);
+  benchmark matrix 6 suites executed on the audit VM and recorded in the signed
+  ledger (24 -> 30 records, verify valid, head c73f626c0b43): mathematical E1
+  (RK4 order 4.02-4.06), AI capability E2 (embedding retrieval recall@1 0.836,
+  llama.cpp+Bonsai-4B generation 5.7 t/s; OLMoE/cloud NOT_RUN), scientific E1
+  synthetic, security E1 (9/9 checks on the v3 runner), hardware E2
+  (matmul 3.03 GFLOPS, memory bandwidth 44.7 GB/s on shared VM),
+  reproducibility E1 (cross-platform/clean-venv NOT_RUN). No aggregate score.
+- Model adapter hub (12 providers, capability profiles, cost/rate-limit,
+  env-only credentials; cloud NOT_RUN without keys/network opt-in), dataset
+  provenance (real_emb2000 + AG News registered with hashes, licenses unknown),
+  hardware profiler + distributed lab, security lab, cross-lab reviewer
+  (5 layers, E4 self-certification blocked in code), conflict registry,
+  reproduction manager (bundle create/verify/extract tested), evidence portal
+  with RBAC, API groups /api/v1/{targets,claims,experiments,benchmarks,models,
+  datasets,hardware,evidence,reviews,reproductions,reports}.
+- Tests: 144 passed. Acceptance: docs/V31-ACCEPTANCE.md
+  (NOT_RUN: Android physical device, cloud/GPU cluster, E4 independent
+  reproduction, Docker container execution on this VM).
 ## v3.0.0 — 2026-12-30
 - Deep research lab upgrade: fail-closed Docker sandbox + hardened runner
   (no shell, executable allowlist, minimal env, post-merge credential filter,
