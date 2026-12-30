@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+evidence/ledger/signing_seed.hex
+*.key
+.env
+.hypothesis/
