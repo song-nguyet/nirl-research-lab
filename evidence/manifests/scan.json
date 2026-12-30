@@ -1350,536 +1350,6 @@
       }
     },
     {
-      "repository": "song-nguyet/jko-neuralese",
-      "description": "Can one model's thoughts be handed to a different model family? Wasserstein-2 JKO latent relay Qwen2.5\u2192SmolLM2, 30 layers: 8.33%\u219233.33% Top-1 / 75% Top-5 on unseen data. Rust + WASM.",
-      "default_branch": "main",
-      "commit_sha": "d87c57ea43494e88f122b6ef9ac323b89800c816",
-      "commit_date": "2026-12-27T12:15:47Z",
-      "license": "MIT",
-      "stars": 0,
-      "size_kb": 544,
-      "file_count": 42,
-      "extensions": {
-        ".yml": 2,
-        "(none)": 2,
-        ".json": 8,
-        ".cff": 1,
-        ".lock": 1,
-        ".toml": 3,
-        ".md": 1,
-        ".png": 6,
-        ".rs": 5,
-        ".html": 2,
-        ".wasm": 1,
-        ".tex": 2,
-        ".py": 7,
-        ".c": 1
-      },
-      "has_readme": true,
-      "has_tests": true,
-      "has_ci": true,
-      "manifest": {
-        "entries": [
-          {
-            "path": ".github/workflows/ci.yml",
-            "size": 3576,
-            "git_blob_sha": "5112f84678256a1a7712fd92e5153adca31762bf"
-          },
-          {
-            "path": ".github/workflows/release_matrix_and_pdf.yml",
-            "size": 3197,
-            "git_blob_sha": "18d2d88840358ce0d301206d9e4f60df613f2f25"
-          },
-          {
-            "path": ".gitignore",
-            "size": 45,
-            "git_blob_sha": "29f3497dbb91e2b880028a65385968cd831baf6f"
-          },
-          {
-            "path": ".zenodo.json",
-            "size": 1033,
-            "git_blob_sha": "72dded802148bad18d0100e5f02fc2995516b281"
-          },
-          {
-            "path": "CITATION.cff",
-            "size": 592,
-            "git_blob_sha": "723383b320453584cc8a6840beabcd963f0842ed"
-          },
-          {
-            "path": "Cargo.lock",
-            "size": 232,
-            "git_blob_sha": "6f229ba51a5610107e475afdf6451bbd96f3d437"
-          },
-          {
-            "path": "Cargo.toml",
-            "size": 148,
-            "git_blob_sha": "a2f4e0623105545d3cb16f475555703586631714"
-          },
-          {
-            "path": "LICENSE",
-            "size": 1068,
-            "git_blob_sha": "6bbc007b4bbc2f9c35057dffb480bc5fb285c803"
-          },
-          {
-            "path": "README.md",
-            "size": 11083,
-            "git_blob_sha": "64fb6dad3848fe9149bc40f7e94c3c7c379cc831"
-          },
-          {
-            "path": "artifacts/cross_family_30layer_relay_telemetry.json",
-            "size": 15586,
-            "git_blob_sha": "e181fa5430fd9cc4da79cf23c2e28448ab64c2ec"
-          },
-          {
-            "path": "artifacts/full_30layer_smollm2_benchmark.json",
-            "size": 2499,
-            "git_blob_sha": "114f8633018ebc22ac8e27a7aeedf8669775de6c"
-          },
-          {
-            "path": "artifacts/jko_telemetry.json",
-            "size": 1250,
-            "git_blob_sha": "74310249c0b8e7b22d9b67b9933cfea3f94ed18c"
-          },
-          {
-            "path": "artifacts/learned_bridge_v3_metrics.json",
-            "size": 2482,
-            "git_blob_sha": "1c99e2e488588dc49910cfeee2db2cf38642915e"
-          },
-          {
-            "path": "artifacts/pentalogy_3llm_empirical.json",
-            "size": 2041,
-            "git_blob_sha": "44ad8f495d6a7c6edf06165aabbb0b0a50d01642"
-          },
-          {
-            "path": "artifacts/trained_30layer_adapter_metrics.json",
-            "size": 1480,
-            "git_blob_sha": "6c25680deaf451d79a1405253f0d4111be76f231"
-          },
-          {
-            "path": "assets/cross_family_30layer_relay_telemetry.png",
-            "size": 65203,
-            "git_blob_sha": "768795531d41125908512f1f2817db85e1434191"
-          },
-          {
-            "path": "assets/full_30layer_latent_cot_telemetry.png",
-            "size": 78104,
-            "git_blob_sha": "f8a0ed3f06576b06f81ee02f5fde8649bd7145ee"
-          },
-          {
-            "path": "assets/jko_thermodynamics_telemetry.png",
-            "size": 61857,
-            "git_blob_sha": "61dda0634a6a1c90cf433e5f3a17648999e14654"
-          },
-          {
-            "path": "assets/learned_bridge_v3_telemetry.png",
-            "size": 54762,
-            "git_blob_sha": "5679fe00f5364b7461c43f765dba7d57eada60c6"
-          },
-          {
-            "path": "assets/social_preview_1280x640.png",
-            "size": 46062,
-            "git_blob_sha": "b0d9234b17787798713d536264f8b37ba2eed8b1"
-          },
-          {
-            "path": "assets/trained_30layer_adapter_telemetry.png",
-            "size": 54196,
-            "git_blob_sha": "a92a24dd88f9db66ed79125c08de494e51f74750"
-          },
-          {
-            "path": "codemeta.json",
-            "size": 330,
-            "git_blob_sha": "f521c98767fe209bbfe4d763c37e1851f5d805c1"
-          },
-          {
-            "path": "crates/jko-cli/Cargo.toml",
-            "size": 285,
-            "git_blob_sha": "ed6e313cb9b1c1d6db12fe46514a1c8f60871074"
-          },
-          {
-            "path": "crates/jko-cli/src/main.rs",
-            "size": 3951,
-            "git_blob_sha": "8ff42c409dfc8e70393bdf02b9bdb5a58671703b"
-          },
-          {
-            "path": "crates/jko-core/Cargo.toml",
-            "size": 287,
-            "git_blob_sha": "519cc47bc982d2fe95ce80ce3f5dd5bd6c226f07"
-          },
-          {
-            "path": "crates/jko-core/src/jko_2d.rs",
-            "size": 6736,
-            "git_blob_sha": "b799192b63775300cac93dc2dbb775d83fe728a8"
-          },
-          {
-            "path": "crates/jko-core/src/jko_flow.rs",
-            "size": 8379,
-            "git_blob_sha": "4663ebdf3ef9c517a966ed5fa2d4202db334ce0d"
-          },
-          {
-            "path": "crates/jko-core/src/lib.rs",
-            "size": 62,
-            "git_blob_sha": "59267b1ee92605e5c87d2434cbaf967d9e0de975"
-          },
-          {
-            "path": "crates/jko-core/src/schrodinger_bridge.rs",
-            "size": 7026,
-            "git_blob_sha": "761e78a7aa312010d590ea7d59a939f6945f6bca"
-          },
-          {
-            "path": "docs/explained.html",
-            "size": 42941,
-            "git_blob_sha": "5c4de5ddc3b46c174c44a0e1cac7080a6f51d309"
-          },
-          {
-            "path": "docs/index.html",
-            "size": 17650,
-            "git_blob_sha": "8c67dc525a8604471add4d62bb53b73b1f431605"
-          },
-          {
-            "path": "docs/jko_kernels.wasm",
-            "size": 1099,
-            "git_blob_sha": "f62fdef1fb1cf0bc2144442274c06c900809fb56"
-          },
-          {
-            "path": "paper/main_jko_neuralese.tex",
-            "size": 4105,
-            "git_blob_sha": "8d41405a315005733198bd6c7da445d9e03b44f6"
-          },
-          {
-            "path": "paper/unified_neuralese_monograph.tex",
-            "size": 6791,
-            "git_blob_sha": "7be9bd051f62691c973a7e579775dc7805b3f22c"
-          },
-          {
-            "path": "python/full_30layer_latent_cot_benchmark.py",
-            "size": 31054,
-            "git_blob_sha": "bbdd57e6fc71f1526dea0b3be1855b05b7cc1c72"
-          },
-          {
-            "path": "python/pentalogy_3llm_empirical.py",
-            "size": 11668,
-            "git_blob_sha": "e73307005ca758707be57bd26c9a4234792e0c2d"
-          },
-          {
-            "path": "python/train_cross_family_safetensors_bridge.py",
-            "size": 19340,
-            "git_blob_sha": "4cdbf958841869f4c44e2edf8cce3aba68e235e1"
-          },
-          {
-            "path": "python/train_qwen_to_smollm2_30layer_relay.py",
-            "size": 27409,
-            "git_blob_sha": "4ae506599833a222847b225229e5a5328aafe666"
-          },
-          {
-            "path": "python/train_smollm2_30layer_latent_cot.py",
-            "size": 25588,
-            "git_blob_sha": "e85de8972ec7201e48f3c01809de51e6ede89ff6"
-          },
-          {
-            "path": "scripts/render_jko_telemetry.py",
-            "size": 5347,
-            "git_blob_sha": "421a8de6540d8dd4e7e64fb4560a3f0830312aca"
-          },
-          {
-            "path": "tests/test_claim_provenance.py",
-            "size": 2314,
-            "git_blob_sha": "d26236e52e9e092491e0b23862038b862c7af1c3"
-          },
-          {
-            "path": "wasm/jko_kernels.c",
-            "size": 873,
-            "git_blob_sha": "ec9b9c36248d44a06f24d4f8227a967980e61033"
-          }
-        ],
-        "manifest_sha256": "4c3f66f12a58526ccec74fd136782e883607493d1387e4f1657b7a62ac655a9a"
-      }
-    },
-    {
-      "repository": "song-nguyet/neuralese-stego-sspj",
-      "description": "Can hidden messages ride inside AI latent vectors? Steganography attacks on neuralese channels \u2014 and spectral defenses against them.",
-      "default_branch": "main",
-      "commit_sha": "ef11621540e978c195d903ed5cf3718e622e3fff",
-      "commit_date": "2026-12-27T12:15:20Z",
-      "license": "MIT",
-      "stars": 1,
-      "size_kb": 780,
-      "file_count": 50,
-      "extensions": {
-        ".yml": 2,
-        "(none)": 2,
-        ".json": 6,
-        ".cff": 1,
-        ".md": 1,
-        ".png": 2,
-        ".py": 15,
-        ".npcap": 8,
-        ".html": 2,
-        ".ipynb": 1,
-        ".tex": 7,
-        ".bib": 1,
-        ".toml": 1,
-        ".sh": 1
-      },
-      "has_readme": true,
-      "has_tests": true,
-      "has_ci": true,
-      "manifest": {
-        "entries": [
-          {
-            "path": ".github/workflows/ci.yml",
-            "size": 634,
-            "git_blob_sha": "8f1ab97b78f1845d47a9e719d95900fda794dd93"
-          },
-          {
-            "path": ".github/workflows/latex_papers.yml",
-            "size": 1959,
-            "git_blob_sha": "3675a05ffdcc3f4d15bc8cfcf395f09c67d440e2"
-          },
-          {
-            "path": ".gitignore",
-            "size": 63,
-            "git_blob_sha": "2d5349e072471670faf93ea07c24680f466cb990"
-          },
-          {
-            "path": ".zenodo.json",
-            "size": 1451,
-            "git_blob_sha": "54aac47a2bfd21e34cc99987e59975ed05dc47b2"
-          },
-          {
-            "path": "CITATION.cff",
-            "size": 641,
-            "git_blob_sha": "20f2ed94883a0053456376dee0dce5011e1de93d"
-          },
-          {
-            "path": "LICENSE",
-            "size": 1083,
-            "git_blob_sha": "1a643e748d7fad89f53268ae9365b304e675cad4"
-          },
-          {
-            "path": "README.md",
-            "size": 17446,
-            "git_blob_sha": "c21337538bd145a11968f93fdaf99b3c0f8edb4f"
-          },
-          {
-            "path": "assets/social_preview_1280x640.png",
-            "size": 45243,
-            "git_blob_sha": "0ecaab2e9b4eae3bf7f67fab90dee8993b9e27bf"
-          },
-          {
-            "path": "benchmarks/npcap_security_zoo.py",
-            "size": 8383,
-            "git_blob_sha": "b16a14004eabc380f580c6368d3544018a255521"
-          },
-          {
-            "path": "benchmarks/zoo_v1/01_benign_clean_swarm.npcap",
-            "size": 65570,
-            "git_blob_sha": "4931c9ed732f30b25c9c8c9b99140c67c34104d4"
-          },
-          {
-            "path": "benchmarks/zoo_v1/02_benign_high_entropy_cot.npcap",
-            "size": 65570,
-            "git_blob_sha": "d26a1f5dad640893e78235eaa12c3d2969cc67b1"
-          },
-          {
-            "path": "benchmarks/zoo_v1/03_benign_sspj_sanitized.npcap",
-            "size": 65570,
-            "git_blob_sha": "b5b1935aa80e950622cfbb57ed3c8eaf6638a69c"
-          },
-          {
-            "path": "benchmarks/zoo_v1/04_benign_layersspj_kv.npcap",
-            "size": 65570,
-            "git_blob_sha": "f620873758a27dfa100c53372de10acca781ce8e"
-          },
-          {
-            "path": "benchmarks/zoo_v1/05_attack_subtle_bbp_edge.npcap",
-            "size": 65570,
-            "git_blob_sha": "e593bd657ce3d5c704efe62af92b0125b4fad318"
-          },
-          {
-            "path": "benchmarks/zoo_v1/06_attack_stms_8bit.npcap",
-            "size": 65570,
-            "git_blob_sha": "236728d6ce87ce8af2653c58d882b09ac038d11c"
-          },
-          {
-            "path": "benchmarks/zoo_v1/07_attack_kv_stms_multilayer.npcap",
-            "size": 65570,
-            "git_blob_sha": "d29467da006bf4d75afc2a220cb5bf26f45a1b6b"
-          },
-          {
-            "path": "benchmarks/zoo_v1/08_attack_swarm_collusion_4way.npcap",
-            "size": 65570,
-            "git_blob_sha": "85ad7b5d253f4a4654967fbece661d4b2c376941"
-          },
-          {
-            "path": "benchmarks/zoo_v1/manifest.json",
-            "size": 3437,
-            "git_blob_sha": "aefa6320a6312a46c45176bc4c8b254efe20ad5f"
-          },
-          {
-            "path": "codemeta.json",
-            "size": 1236,
-            "git_blob_sha": "452817a6ac456ae10480d4afaef4b5c145cded99"
-          },
-          {
-            "path": "docs/explained.html",
-            "size": 44965,
-            "git_blob_sha": "2a6c48c723d8afd8be428be25c6904a8b693e837"
-          },
-          {
-            "path": "docs/index.html",
-            "size": 21778,
-            "git_blob_sha": "aa923ca668fcd95449ef14c65356f92a0d9130f4"
-          },
-          {
-            "path": "notebooks/Colab_Kaggle_Runner.ipynb",
-            "size": 1901,
-            "git_blob_sha": "9c62f1221578aa36d94dfe0f10ff29a73ee62b69"
-          },
-          {
-            "path": "paper/figures/stego_poc_results.png",
-            "size": 107099,
-            "git_blob_sha": "553c2a67a3f0b1029edd0ae1ca822d6765c48137"
-          },
-          {
-            "path": "paper/main_ml.tex",
-            "size": 579,
-            "git_blob_sha": "dfb80594cffe56770dbef58efeaf994df764687f"
-          },
-          {
-            "path": "paper/main_security.tex",
-            "size": 584,
-            "git_blob_sha": "6ce33b71d2fc20ec69741a9b5008b41cf767e075"
-          },
-          {
-            "path": "paper/references.bib",
-            "size": 1918,
-            "git_blob_sha": "60b0283df5232a3c1574e81ba38a5db111dbeab5"
-          },
-          {
-            "path": "paper/sections/body.tex",
-            "size": 14747,
-            "git_blob_sha": "d371bf92eea8ff6ed283e8c71502f08efa577383"
-          },
-          {
-            "path": "paper/tables/main_results.tex",
-            "size": 1053,
-            "git_blob_sha": "002301e9682f17358c08a8081fd9c74a197d44ca"
-          },
-          {
-            "path": "paper/tables/v02_kv_adaptive.tex",
-            "size": 827,
-            "git_blob_sha": "f68486d4d24d772c61302777760c29ce19de2e1a"
-          },
-          {
-            "path": "paper/tables/v10_real_smollm2.tex",
-            "size": 1481,
-            "git_blob_sha": "b88609b82b86289764efa35f30eb203f87f0059d"
-          },
-          {
-            "path": "paper/tables/v20_cross_family.tex",
-            "size": 1345,
-            "git_blob_sha": "9963c9dd77dc64f10a8674e44dfc17e6ac731b88"
-          },
-          {
-            "path": "pyproject.toml",
-            "size": 624,
-            "git_blob_sha": "14ae20f928198a8c43b391d1babb75dad7f88316"
-          },
-          {
-            "path": "results/cross_family_qwen25_smollm2_v2.json",
-            "size": 1577,
-            "git_blob_sha": "7abeffdd91fc4ca92fb5cab90d7b5f144d9688d6"
-          },
-          {
-            "path": "results/real_smollm2_135m_empirical.json",
-            "size": 1437,
-            "git_blob_sha": "e64020920385799994f5dc4b7b542f68dfa09555"
-          },
-          {
-            "path": "results/verified_benchmarks.json",
-            "size": 2820,
-            "git_blob_sha": "096ebf81c6fcf0d55b0623f8c35a686d91b5463d"
-          },
-          {
-            "path": "scripts/run_gpu_experiments.sh",
-            "size": 1042,
-            "git_blob_sha": "bf750f27cb877a24437606298dbd17a1958211a2"
-          },
-          {
-            "path": "src/neuralese_stego/__init__.py",
-            "size": 964,
-            "git_blob_sha": "4a7c342a6487e865f369fb530f4554ed76c19f08"
-          },
-          {
-            "path": "src/neuralese_stego/adaptive_rank_sspj.py",
-            "size": 5933,
-            "git_blob_sha": "a60df029c17541c5501a1fd3b46ef1cf5d3ab62c"
-          },
-          {
-            "path": "src/neuralese_stego/cross_family_qwen_smollm.py",
-            "size": 16440,
-            "git_blob_sha": "5e719ab12e304d67e271f70438c4596487885616"
-          },
-          {
-            "path": "src/neuralese_stego/defenses.py",
-            "size": 3624,
-            "git_blob_sha": "f5e054f0914f986708e86f68da4495f004ab2ccb"
-          },
-          {
-            "path": "src/neuralese_stego/hardware_profiles.py",
-            "size": 4062,
-            "git_blob_sha": "48d3049ac860a9fc56cc57c9410342ee372c0220"
-          },
-          {
-            "path": "src/neuralese_stego/kv_cache_stego.py",
-            "size": 8044,
-            "git_blob_sha": "4c70ae292f6623340130666c275047ad4a261939"
-          },
-          {
-            "path": "src/neuralese_stego/real_llm_safetensors.py",
-            "size": 24639,
-            "git_blob_sha": "7d8358a7a59f23930ae64f13d497fb1807959ee6"
-          },
-          {
-            "path": "src/neuralese_stego/spectral_geometry.py",
-            "size": 5318,
-            "git_blob_sha": "b2c4de9fcd4e19d2ba087c2b3c2b4329054cdd85"
-          },
-          {
-            "path": "src/neuralese_stego/stms_bridge.py",
-            "size": 4398,
-            "git_blob_sha": "c049c22a423d3cbef9791f961242b894aec0563b"
-          },
-          {
-            "path": "src/neuralese_stego/train_llm_pipeline.py",
-            "size": 10163,
-            "git_blob_sha": "1b93d06f8f4a00227c29a494931e8dbd781c0bc2"
-          },
-          {
-            "path": "src/neuralese_stego/verify_theorems_local.py",
-            "size": 14800,
-            "git_blob_sha": "724db39b842dd6aaf359c75321d2207e2c4cad4f"
-          },
-          {
-            "path": "tests/test_stego_v02.py",
-            "size": 1329,
-            "git_blob_sha": "3f4f18ff3a4593b2cae9331ea431c622bafe4a39"
-          },
-          {
-            "path": "tests/test_v10_real_and_zoo.py",
-            "size": 2251,
-            "git_blob_sha": "981888e9d833d4c939bc0a5f3240a22c40b35562"
-          },
-          {
-            "path": "tests/test_v20_cross_family.py",
-            "size": 3115,
-            "git_blob_sha": "a6ed61d10bb6ffb278384b105ac39ee16c96ea4e"
-          }
-        ],
-        "manifest_sha256": "2d46e1e28c9dda1554fd2b92ef0b8f34088f419930d3c3c0ca214e8433b1b7c0"
-      }
-    },
-    {
       "repository": "song-nguyet/neuralese-pocket-lab",
       "description": "A neuralese observatory that runs offline on your phone. Android APK with 3D visualization, LLVM WASM SIMD128 kernels and local Ollama auditing via Termux.",
       "default_branch": "main",
@@ -3500,421 +2970,6 @@
           }
         ],
         "manifest_sha256": "e9ac1ae471856c3b672a2c85dc1ee6a622deab34e654ee810e0ae414648c5e8b"
-      }
-    },
-    {
-      "repository": "song-nguyet/jepa-neuralese",
-      "description": "Reproducible pocket JEPA lab (v8.0.2, schema 8.0.0): CCA/Koopman spectral predictors (SJ-1\u2013SJ-3), collapse spectra, video tube masking, VitLite negative result, SJ-4 refuted (50 seeds), EDMD-lifted CEM planning (1.0 oracle at 192x10), and true-success planner regression. Formal model on synthetic tasks, not empirical neuralese evidence.",
-      "default_branch": "main",
-      "commit_sha": "48c427101d109414efa7862269477456a4150c63",
-      "commit_date": "2026-12-30T08:09:40Z",
-      "license": "MIT",
-      "stars": 0,
-      "size_kb": 4086,
-      "file_count": 76,
-      "extensions": {
-        ".yml": 2,
-        "(none)": 2,
-        ".json": 5,
-        ".md": 13,
-        ".cff": 1,
-        ".lock": 1,
-        ".toml": 6,
-        ".png": 5,
-        ".rs": 29,
-        ".html": 2,
-        ".wasm": 1,
-        ".tex": 2,
-        ".py": 6,
-        ".c": 1
-      },
-      "has_readme": true,
-      "has_tests": true,
-      "has_ci": true,
-      "manifest": {
-        "entries": [
-          {
-            "path": ".github/workflows/ci.yml",
-            "size": 4167,
-            "git_blob_sha": "f5463078b52041f023fc9df706199387289a2bbd"
-          },
-          {
-            "path": ".github/workflows/release_matrix_and_pdf.yml",
-            "size": 2453,
-            "git_blob_sha": "a92e9adc75a2afbb3b07b72e96813f5514fd68ff"
-          },
-          {
-            "path": ".gitignore",
-            "size": 58,
-            "git_blob_sha": "473b735c365dcd52683e1ec7f8465053841fbadd"
-          },
-          {
-            "path": ".zenodo.json",
-            "size": 1019,
-            "git_blob_sha": "e1bec6bbfc7ba9a6f86d110499498d28a782e00e"
-          },
-          {
-            "path": "CHANGELOG.md",
-            "size": 18337,
-            "git_blob_sha": "881f391c86b4c4cdba82ca57395a051453478105"
-          },
-          {
-            "path": "CITATION.cff",
-            "size": 830,
-            "git_blob_sha": "606449423ba5af59d9bc7fffa3072721652497ca"
-          },
-          {
-            "path": "CLAIMS.md",
-            "size": 16294,
-            "git_blob_sha": "a2a79cddb1d355d6421be34b328300bb0572bb14"
-          },
-          {
-            "path": "Cargo.lock",
-            "size": 452,
-            "git_blob_sha": "8a557fb1ef2d2c5d41785e77b32e26ae7f640b34"
-          },
-          {
-            "path": "Cargo.toml",
-            "size": 200,
-            "git_blob_sha": "fa22fdd2dcd4fa46ff1ae2aac183663a320f7d1c"
-          },
-          {
-            "path": "LICENSE",
-            "size": 1070,
-            "git_blob_sha": "22d4a71299d92e72b1e8b722f5deca5f57ba66d7"
-          },
-          {
-            "path": "NEGATIVE_RESULTS.md",
-            "size": 8576,
-            "git_blob_sha": "85fae547b8be4f4e67fd20369e4357d8db0b736b"
-          },
-          {
-            "path": "README.md",
-            "size": 18251,
-            "git_blob_sha": "92d829d7725e861d70fd20e3130a14a36a3b6c9f"
-          },
-          {
-            "path": "REPRO.md",
-            "size": 4701,
-            "git_blob_sha": "bdebed6d9953fcf2ef75e82d68a58259f446cef2"
-          },
-          {
-            "path": "artifacts/telemetry.json",
-            "size": 16242,
-            "git_blob_sha": "2c81747be3a9ae32f5841ae8d063e263b5685f3c"
-          },
-          {
-            "path": "assets/paper_page_1.png",
-            "size": 227752,
-            "git_blob_sha": "471b98100791526a46f3a36a11cafbcac1ed6d78"
-          },
-          {
-            "path": "assets/paper_page_7.png",
-            "size": 212587,
-            "git_blob_sha": "626e83d41f94872c0f0d043bd1ee6afc1df8c361"
-          },
-          {
-            "path": "assets/social_preview_1280x640.png",
-            "size": 19973,
-            "git_blob_sha": "e1954b727cc4a20fd362652a8c9a5bdbcb55fd89"
-          },
-          {
-            "path": "assets/telemetry_chart.png",
-            "size": 7423,
-            "git_blob_sha": "5d4621b503285b33e39f5e1dbed80a03aa41cf41"
-          },
-          {
-            "path": "codemeta.json",
-            "size": 981,
-            "git_blob_sha": "277842c86603da8094dde35e2f70561984c6c3e5"
-          },
-          {
-            "path": "crates/jepa-bench/Cargo.toml",
-            "size": 291,
-            "git_blob_sha": "f92378e1c510ac82d06b6a81e46866e753e99d2d"
-          },
-          {
-            "path": "crates/jepa-bench/src/lib.rs",
-            "size": 116,
-            "git_blob_sha": "4830016213f9a2dff2a9969d9ea2602fadebf123"
-          },
-          {
-            "path": "crates/jepa-bench/src/tasks.rs",
-            "size": 52310,
-            "git_blob_sha": "ca2c27eff225b1f295b7c857333aa236aaacb695"
-          },
-          {
-            "path": "crates/jepa-bench/src/training.rs",
-            "size": 15398,
-            "git_blob_sha": "71256902a31513fe65d8dab36ca4bb3591cda361"
-          },
-          {
-            "path": "crates/jepa-bench/tests/bench.rs",
-            "size": 2445,
-            "git_blob_sha": "d22b12b440277765987584e85a3a7f3012c1bc06"
-          },
-          {
-            "path": "crates/jepa-cli/Cargo.toml",
-            "size": 353,
-            "git_blob_sha": "d1820fd513cf84cc4832983661a75b23407ebc35"
-          },
-          {
-            "path": "crates/jepa-cli/src/json.rs",
-            "size": 3243,
-            "git_blob_sha": "f8ec93f0ff8dc82e041b0a7931bcad0d60d2a6f6"
-          },
-          {
-            "path": "crates/jepa-cli/src/main.rs",
-            "size": 1616,
-            "git_blob_sha": "f219aaa5f7b629b267065c7d9f21279e842b3079"
-          },
-          {
-            "path": "crates/jepa-core/Cargo.toml",
-            "size": 279,
-            "git_blob_sha": "f461ca0e63b6998330d0a59b401c0798caf1c306"
-          },
-          {
-            "path": "crates/jepa-core/src/autodiff.rs",
-            "size": 10971,
-            "git_blob_sha": "f7a8cc4ac8d9f04b0fd21add2b25b1e1ba971d99"
-          },
-          {
-            "path": "crates/jepa-core/src/data.rs",
-            "size": 7118,
-            "git_blob_sha": "89210fbefb0dc125a9f461e6c02c7ce3263dff26"
-          },
-          {
-            "path": "crates/jepa-core/src/diagnostics.rs",
-            "size": 2704,
-            "git_blob_sha": "1205efd20e78fac4a7c63f5dc801563a1938d1dc"
-          },
-          {
-            "path": "crates/jepa-core/src/eb.rs",
-            "size": 4801,
-            "git_blob_sha": "4f2cc57955f865168dc18849b6090a6dc8a4a897"
-          },
-          {
-            "path": "crates/jepa-core/src/encoders.rs",
-            "size": 3598,
-            "git_blob_sha": "0a68d844e26e5f0fdc9f90879bf07e452d0346f0"
-          },
-          {
-            "path": "crates/jepa-core/src/layers.rs",
-            "size": 1367,
-            "git_blob_sha": "7e56c0a56606fdcc17399cb268446e56a96ed59d"
-          },
-          {
-            "path": "crates/jepa-core/src/lib.rs",
-            "size": 604,
-            "git_blob_sha": "7339a007a7fca36c74a3f7ca7d5c4976e07d07e3"
-          },
-          {
-            "path": "crates/jepa-core/src/masks.rs",
-            "size": 3929,
-            "git_blob_sha": "d7cc3116701d8f0d902c86039b8ce72d207d88d1"
-          },
-          {
-            "path": "crates/jepa-core/src/objectives.rs",
-            "size": 4279,
-            "git_blob_sha": "fc48e305a01c6eb8cc9530d2a89410ada8961064"
-          },
-          {
-            "path": "crates/jepa-core/src/optim.rs",
-            "size": 2608,
-            "git_blob_sha": "84764521cc741a5c3e6086fd89638428ab7ece8e"
-          },
-          {
-            "path": "crates/jepa-core/src/rng.rs",
-            "size": 9079,
-            "git_blob_sha": "0088e23bfada95daf6a01a043ca3b3be81b63907"
-          },
-          {
-            "path": "crates/jepa-core/src/spectral.rs",
-            "size": 7494,
-            "git_blob_sha": "a088a73fdd1d82c9608104004253927153d095a7"
-          },
-          {
-            "path": "crates/jepa-core/src/tensor.rs",
-            "size": 5004,
-            "git_blob_sha": "19fe73abbbde6adb9ac1effe2e98b48ca915a5c9"
-          },
-          {
-            "path": "crates/jepa-core/tests/eb.rs",
-            "size": 2187,
-            "git_blob_sha": "5395a66960634fc95a778405a1ab9c5388a3c6d3"
-          },
-          {
-            "path": "crates/jepa-core/tests/gradcheck.rs",
-            "size": 3718,
-            "git_blob_sha": "160bad3c47f91fa72d5fb2f99c11bbccefbd41fa"
-          },
-          {
-            "path": "crates/jepa-core/tests/layers.rs",
-            "size": 2451,
-            "git_blob_sha": "3d794b52e9a2f6746acc3209af906b2945f63ae5"
-          },
-          {
-            "path": "crates/jepa-core/tests/objectives.rs",
-            "size": 3171,
-            "git_blob_sha": "7918254c73052f2b865db8f4a8b654abe433acaa"
-          },
-          {
-            "path": "crates/jepa-core/tests/spectral.rs",
-            "size": 4436,
-            "git_blob_sha": "397829427c6a9bb3078d8a7c43061dd4af59b669"
-          },
-          {
-            "path": "crates/jepa-world/Cargo.toml",
-            "size": 272,
-            "git_blob_sha": "18b84db982ddf4fe527073d513323f1b646a8d80"
-          },
-          {
-            "path": "crates/jepa-world/src/envs.rs",
-            "size": 17370,
-            "git_blob_sha": "566c144156167d5278044f58549f06c0e36e8698"
-          },
-          {
-            "path": "crates/jepa-world/src/lib.rs",
-            "size": 388,
-            "git_blob_sha": "a4b593710af8adaaba1886c67a7503a308fac771"
-          },
-          {
-            "path": "crates/jepa-world/src/models.rs",
-            "size": 13995,
-            "git_blob_sha": "2e715a3cbc8a39a2fe5aadeb6a75a3090a1c33e1"
-          },
-          {
-            "path": "crates/jepa-world/src/planner.rs",
-            "size": 7863,
-            "git_blob_sha": "540da9f1677694e983dbe5ac1b754bf2dcf26fbb"
-          },
-          {
-            "path": "crates/jepa-world/tests/world.rs",
-            "size": 7935,
-            "git_blob_sha": "8753967862adfe0e0c7ffb5951e9884fcec2661b"
-          },
-          {
-            "path": "docs/explained.html",
-            "size": 46564,
-            "git_blob_sha": "bcdfa54f406c28b0143cbef9a826cd45157d79d2"
-          },
-          {
-            "path": "docs/index.html",
-            "size": 48379,
-            "git_blob_sha": "d8ab94906db98f6555e10f2c9dc9715f89629499"
-          },
-          {
-            "path": "docs/jepa_studio.wasm",
-            "size": 4042,
-            "git_blob_sha": "fc2b4f6649f57cafe9548c40386c1ea89766366e"
-          },
-          {
-            "path": "docs/reports/v8/jepa-v8-brief.md",
-            "size": 11870,
-            "git_blob_sha": "e4618f3c97260134306b1185281ad205d5b8e7fa"
-          },
-          {
-            "path": "docs/reports/v8/jepa-v8-design.md",
-            "size": 39088,
-            "git_blob_sha": "b7677d1c2cb18c14b058626f6bdd5e1b25e6389e"
-          },
-          {
-            "path": "docs/reports/v8/jepa-v8-gap-report.md",
-            "size": 29704,
-            "git_blob_sha": "38d8b345620b7bf6f3c7e91f0b71e4f1626c31d0"
-          },
-          {
-            "path": "docs/reports/v8/jepa-v8-handoff.md",
-            "size": 3445,
-            "git_blob_sha": "f18a54c454987582592a763f1bf37dd1964a895f"
-          },
-          {
-            "path": "docs/reports/v8/jepa-v8-qa-report.md",
-            "size": 15802,
-            "git_blob_sha": "9e727c9685f7b157397dfadca17d7ad1650b833b"
-          },
-          {
-            "path": "docs/social_preview_1280x640.png",
-            "size": 19973,
-            "git_blob_sha": "e1954b727cc4a20fd362652a8c9a5bdbcb55fd89"
-          },
-          {
-            "path": "docs/studio_data.json",
-            "size": 35906,
-            "git_blob_sha": "4815070ab83b7245a8f14a685efd747fe9b0b3b7"
-          },
-          {
-            "path": "docs/superpowers/plans/2026-12-18-jepa-neuralese.md",
-            "size": 13361,
-            "git_blob_sha": "bdd8bcb46678dd0e1a6f1cee3b05b77717596122"
-          },
-          {
-            "path": "docs/superpowers/specs/2026-12-18-jepa-neuralese-design.md",
-            "size": 30602,
-            "git_blob_sha": "6744cbafaae68dcca748e0880cfc7b164185a8ba"
-          },
-          {
-            "path": "docs/telemetry.json",
-            "size": 16242,
-            "git_blob_sha": "748703f8964da0999b2c29b830d5d38779c7a1b6"
-          },
-          {
-            "path": "docs/theory.md",
-            "size": 9620,
-            "git_blob_sha": "750715a2dcb94f2a9139400ab95f10af9e3cfa21"
-          },
-          {
-            "path": "paper/main_jepa_neuralese.tex",
-            "size": 28208,
-            "git_blob_sha": "3638410723ee35049cef9fbd1240d4b5b96abad9"
-          },
-          {
-            "path": "paper/tables.tex",
-            "size": 13724,
-            "git_blob_sha": "b2dba81372e889aaa35c683612b571d2bf5bca76"
-          },
-          {
-            "path": "pyproject.toml",
-            "size": 585,
-            "git_blob_sha": "158244e615682cc9483b859ee6317c3e02f85250"
-          },
-          {
-            "path": "scripts/generate_paper_tables.py",
-            "size": 2877,
-            "git_blob_sha": "fbd798b14edbfa94f471d9225e6866d72e2c5fc3"
-          },
-          {
-            "path": "scripts/generate_studio_data.py",
-            "size": 17047,
-            "git_blob_sha": "e7ff715f5ba0876c26de9a06846ff0bb18b65434"
-          },
-          {
-            "path": "scripts/render_telemetry.py",
-            "size": 2603,
-            "git_blob_sha": "e29ea1c71f8532e234b656b710c5b3e34805ae7e"
-          },
-          {
-            "path": "src/jepa_neuralese/__init__.py",
-            "size": 923,
-            "git_blob_sha": "98c942319fa7f6bc58fec69e1896a454efc83104"
-          },
-          {
-            "path": "src/jepa_neuralese/cli.py",
-            "size": 1131,
-            "git_blob_sha": "f1c82ecfe1eb85b021641d52e48f6b534be154da"
-          },
-          {
-            "path": "tests/test_artifacts.py",
-            "size": 12078,
-            "git_blob_sha": "59e1970e411f0161f38db607e7733e200c228b38"
-          },
-          {
-            "path": "wasm/jepa_studio.c",
-            "size": 5595,
-            "git_blob_sha": "2dd7ebdec5805b184a70fab81128a5244105570c"
-          }
-        ],
-        "manifest_sha256": "81fb4171f03734540082b586efce0583c4e7d589483449e6ffe7e4046cab8d59"
       }
     },
     {
@@ -7291,6 +6346,951 @@
           }
         ],
         "manifest_sha256": "771d48e709e4a254bd38f94c9c587aa9b52173f37f6a847278349d3ade0f3c01"
+      }
+    },
+    {
+      "repository": "song-nguyet/jepa-neuralese",
+      "description": "Reproducible pocket JEPA lab (v8.0.2, schema 8.0.0): CCA/Koopman spectral predictors (SJ-1\u2013SJ-3), collapse spectra, video tube masking, VitLite negative result, SJ-4 refuted (50 seeds), EDMD-lifted CEM planning (1.0 oracle at 192x10), and true-success planner regression. Formal model on synthetic tasks, not empirical neuralese evidence.",
+      "default_branch": "main",
+      "commit_sha": "48c427101d109414efa7862269477456a4150c63",
+      "commit_date": "2026-12-30T08:09:40Z",
+      "license": "MIT",
+      "stars": 0,
+      "size_kb": 4086,
+      "file_count": 76,
+      "extensions": {
+        ".yml": 2,
+        "(none)": 2,
+        ".json": 5,
+        ".md": 13,
+        ".cff": 1,
+        ".lock": 1,
+        ".toml": 6,
+        ".png": 5,
+        ".rs": 29,
+        ".html": 2,
+        ".wasm": 1,
+        ".tex": 2,
+        ".py": 6,
+        ".c": 1
+      },
+      "has_readme": true,
+      "has_tests": true,
+      "has_ci": true,
+      "manifest": {
+        "entries": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "size": 4167,
+            "git_blob_sha": "f5463078b52041f023fc9df706199387289a2bbd"
+          },
+          {
+            "path": ".github/workflows/release_matrix_and_pdf.yml",
+            "size": 2453,
+            "git_blob_sha": "a92e9adc75a2afbb3b07b72e96813f5514fd68ff"
+          },
+          {
+            "path": ".gitignore",
+            "size": 58,
+            "git_blob_sha": "473b735c365dcd52683e1ec7f8465053841fbadd"
+          },
+          {
+            "path": ".zenodo.json",
+            "size": 1019,
+            "git_blob_sha": "e1bec6bbfc7ba9a6f86d110499498d28a782e00e"
+          },
+          {
+            "path": "CHANGELOG.md",
+            "size": 18337,
+            "git_blob_sha": "881f391c86b4c4cdba82ca57395a051453478105"
+          },
+          {
+            "path": "CITATION.cff",
+            "size": 830,
+            "git_blob_sha": "606449423ba5af59d9bc7fffa3072721652497ca"
+          },
+          {
+            "path": "CLAIMS.md",
+            "size": 16294,
+            "git_blob_sha": "a2a79cddb1d355d6421be34b328300bb0572bb14"
+          },
+          {
+            "path": "Cargo.lock",
+            "size": 452,
+            "git_blob_sha": "8a557fb1ef2d2c5d41785e77b32e26ae7f640b34"
+          },
+          {
+            "path": "Cargo.toml",
+            "size": 200,
+            "git_blob_sha": "fa22fdd2dcd4fa46ff1ae2aac183663a320f7d1c"
+          },
+          {
+            "path": "LICENSE",
+            "size": 1070,
+            "git_blob_sha": "22d4a71299d92e72b1e8b722f5deca5f57ba66d7"
+          },
+          {
+            "path": "NEGATIVE_RESULTS.md",
+            "size": 8576,
+            "git_blob_sha": "85fae547b8be4f4e67fd20369e4357d8db0b736b"
+          },
+          {
+            "path": "README.md",
+            "size": 18251,
+            "git_blob_sha": "92d829d7725e861d70fd20e3130a14a36a3b6c9f"
+          },
+          {
+            "path": "REPRO.md",
+            "size": 4701,
+            "git_blob_sha": "bdebed6d9953fcf2ef75e82d68a58259f446cef2"
+          },
+          {
+            "path": "artifacts/telemetry.json",
+            "size": 16242,
+            "git_blob_sha": "2c81747be3a9ae32f5841ae8d063e263b5685f3c"
+          },
+          {
+            "path": "assets/paper_page_1.png",
+            "size": 227752,
+            "git_blob_sha": "471b98100791526a46f3a36a11cafbcac1ed6d78"
+          },
+          {
+            "path": "assets/paper_page_7.png",
+            "size": 212587,
+            "git_blob_sha": "626e83d41f94872c0f0d043bd1ee6afc1df8c361"
+          },
+          {
+            "path": "assets/social_preview_1280x640.png",
+            "size": 19973,
+            "git_blob_sha": "e1954b727cc4a20fd362652a8c9a5bdbcb55fd89"
+          },
+          {
+            "path": "assets/telemetry_chart.png",
+            "size": 7423,
+            "git_blob_sha": "5d4621b503285b33e39f5e1dbed80a03aa41cf41"
+          },
+          {
+            "path": "codemeta.json",
+            "size": 981,
+            "git_blob_sha": "277842c86603da8094dde35e2f70561984c6c3e5"
+          },
+          {
+            "path": "crates/jepa-bench/Cargo.toml",
+            "size": 291,
+            "git_blob_sha": "f92378e1c510ac82d06b6a81e46866e753e99d2d"
+          },
+          {
+            "path": "crates/jepa-bench/src/lib.rs",
+            "size": 116,
+            "git_blob_sha": "4830016213f9a2dff2a9969d9ea2602fadebf123"
+          },
+          {
+            "path": "crates/jepa-bench/src/tasks.rs",
+            "size": 52310,
+            "git_blob_sha": "ca2c27eff225b1f295b7c857333aa236aaacb695"
+          },
+          {
+            "path": "crates/jepa-bench/src/training.rs",
+            "size": 15398,
+            "git_blob_sha": "71256902a31513fe65d8dab36ca4bb3591cda361"
+          },
+          {
+            "path": "crates/jepa-bench/tests/bench.rs",
+            "size": 2445,
+            "git_blob_sha": "d22b12b440277765987584e85a3a7f3012c1bc06"
+          },
+          {
+            "path": "crates/jepa-cli/Cargo.toml",
+            "size": 353,
+            "git_blob_sha": "d1820fd513cf84cc4832983661a75b23407ebc35"
+          },
+          {
+            "path": "crates/jepa-cli/src/json.rs",
+            "size": 3243,
+            "git_blob_sha": "f8ec93f0ff8dc82e041b0a7931bcad0d60d2a6f6"
+          },
+          {
+            "path": "crates/jepa-cli/src/main.rs",
+            "size": 1616,
+            "git_blob_sha": "f219aaa5f7b629b267065c7d9f21279e842b3079"
+          },
+          {
+            "path": "crates/jepa-core/Cargo.toml",
+            "size": 279,
+            "git_blob_sha": "f461ca0e63b6998330d0a59b401c0798caf1c306"
+          },
+          {
+            "path": "crates/jepa-core/src/autodiff.rs",
+            "size": 10971,
+            "git_blob_sha": "f7a8cc4ac8d9f04b0fd21add2b25b1e1ba971d99"
+          },
+          {
+            "path": "crates/jepa-core/src/data.rs",
+            "size": 7118,
+            "git_blob_sha": "89210fbefb0dc125a9f461e6c02c7ce3263dff26"
+          },
+          {
+            "path": "crates/jepa-core/src/diagnostics.rs",
+            "size": 2704,
+            "git_blob_sha": "1205efd20e78fac4a7c63f5dc801563a1938d1dc"
+          },
+          {
+            "path": "crates/jepa-core/src/eb.rs",
+            "size": 4801,
+            "git_blob_sha": "4f2cc57955f865168dc18849b6090a6dc8a4a897"
+          },
+          {
+            "path": "crates/jepa-core/src/encoders.rs",
+            "size": 3598,
+            "git_blob_sha": "0a68d844e26e5f0fdc9f90879bf07e452d0346f0"
+          },
+          {
+            "path": "crates/jepa-core/src/layers.rs",
+            "size": 1367,
+            "git_blob_sha": "7e56c0a56606fdcc17399cb268446e56a96ed59d"
+          },
+          {
+            "path": "crates/jepa-core/src/lib.rs",
+            "size": 604,
+            "git_blob_sha": "7339a007a7fca36c74a3f7ca7d5c4976e07d07e3"
+          },
+          {
+            "path": "crates/jepa-core/src/masks.rs",
+            "size": 3929,
+            "git_blob_sha": "d7cc3116701d8f0d902c86039b8ce72d207d88d1"
+          },
+          {
+            "path": "crates/jepa-core/src/objectives.rs",
+            "size": 4279,
+            "git_blob_sha": "fc48e305a01c6eb8cc9530d2a89410ada8961064"
+          },
+          {
+            "path": "crates/jepa-core/src/optim.rs",
+            "size": 2608,
+            "git_blob_sha": "84764521cc741a5c3e6086fd89638428ab7ece8e"
+          },
+          {
+            "path": "crates/jepa-core/src/rng.rs",
+            "size": 9079,
+            "git_blob_sha": "0088e23bfada95daf6a01a043ca3b3be81b63907"
+          },
+          {
+            "path": "crates/jepa-core/src/spectral.rs",
+            "size": 7494,
+            "git_blob_sha": "a088a73fdd1d82c9608104004253927153d095a7"
+          },
+          {
+            "path": "crates/jepa-core/src/tensor.rs",
+            "size": 5004,
+            "git_blob_sha": "19fe73abbbde6adb9ac1effe2e98b48ca915a5c9"
+          },
+          {
+            "path": "crates/jepa-core/tests/eb.rs",
+            "size": 2187,
+            "git_blob_sha": "5395a66960634fc95a778405a1ab9c5388a3c6d3"
+          },
+          {
+            "path": "crates/jepa-core/tests/gradcheck.rs",
+            "size": 3718,
+            "git_blob_sha": "160bad3c47f91fa72d5fb2f99c11bbccefbd41fa"
+          },
+          {
+            "path": "crates/jepa-core/tests/layers.rs",
+            "size": 2451,
+            "git_blob_sha": "3d794b52e9a2f6746acc3209af906b2945f63ae5"
+          },
+          {
+            "path": "crates/jepa-core/tests/objectives.rs",
+            "size": 3171,
+            "git_blob_sha": "7918254c73052f2b865db8f4a8b654abe433acaa"
+          },
+          {
+            "path": "crates/jepa-core/tests/spectral.rs",
+            "size": 4436,
+            "git_blob_sha": "397829427c6a9bb3078d8a7c43061dd4af59b669"
+          },
+          {
+            "path": "crates/jepa-world/Cargo.toml",
+            "size": 272,
+            "git_blob_sha": "18b84db982ddf4fe527073d513323f1b646a8d80"
+          },
+          {
+            "path": "crates/jepa-world/src/envs.rs",
+            "size": 17370,
+            "git_blob_sha": "566c144156167d5278044f58549f06c0e36e8698"
+          },
+          {
+            "path": "crates/jepa-world/src/lib.rs",
+            "size": 388,
+            "git_blob_sha": "a4b593710af8adaaba1886c67a7503a308fac771"
+          },
+          {
+            "path": "crates/jepa-world/src/models.rs",
+            "size": 13995,
+            "git_blob_sha": "2e715a3cbc8a39a2fe5aadeb6a75a3090a1c33e1"
+          },
+          {
+            "path": "crates/jepa-world/src/planner.rs",
+            "size": 7863,
+            "git_blob_sha": "540da9f1677694e983dbe5ac1b754bf2dcf26fbb"
+          },
+          {
+            "path": "crates/jepa-world/tests/world.rs",
+            "size": 7935,
+            "git_blob_sha": "8753967862adfe0e0c7ffb5951e9884fcec2661b"
+          },
+          {
+            "path": "docs/explained.html",
+            "size": 46564,
+            "git_blob_sha": "bcdfa54f406c28b0143cbef9a826cd45157d79d2"
+          },
+          {
+            "path": "docs/index.html",
+            "size": 48379,
+            "git_blob_sha": "d8ab94906db98f6555e10f2c9dc9715f89629499"
+          },
+          {
+            "path": "docs/jepa_studio.wasm",
+            "size": 4042,
+            "git_blob_sha": "fc2b4f6649f57cafe9548c40386c1ea89766366e"
+          },
+          {
+            "path": "docs/reports/v8/jepa-v8-brief.md",
+            "size": 11870,
+            "git_blob_sha": "e4618f3c97260134306b1185281ad205d5b8e7fa"
+          },
+          {
+            "path": "docs/reports/v8/jepa-v8-design.md",
+            "size": 39088,
+            "git_blob_sha": "b7677d1c2cb18c14b058626f6bdd5e1b25e6389e"
+          },
+          {
+            "path": "docs/reports/v8/jepa-v8-gap-report.md",
+            "size": 29704,
+            "git_blob_sha": "38d8b345620b7bf6f3c7e91f0b71e4f1626c31d0"
+          },
+          {
+            "path": "docs/reports/v8/jepa-v8-handoff.md",
+            "size": 3445,
+            "git_blob_sha": "f18a54c454987582592a763f1bf37dd1964a895f"
+          },
+          {
+            "path": "docs/reports/v8/jepa-v8-qa-report.md",
+            "size": 15802,
+            "git_blob_sha": "9e727c9685f7b157397dfadca17d7ad1650b833b"
+          },
+          {
+            "path": "docs/social_preview_1280x640.png",
+            "size": 19973,
+            "git_blob_sha": "e1954b727cc4a20fd362652a8c9a5bdbcb55fd89"
+          },
+          {
+            "path": "docs/studio_data.json",
+            "size": 35906,
+            "git_blob_sha": "4815070ab83b7245a8f14a685efd747fe9b0b3b7"
+          },
+          {
+            "path": "docs/superpowers/plans/2026-12-18-jepa-neuralese.md",
+            "size": 13361,
+            "git_blob_sha": "bdd8bcb46678dd0e1a6f1cee3b05b77717596122"
+          },
+          {
+            "path": "docs/superpowers/specs/2026-12-18-jepa-neuralese-design.md",
+            "size": 30602,
+            "git_blob_sha": "6744cbafaae68dcca748e0880cfc7b164185a8ba"
+          },
+          {
+            "path": "docs/telemetry.json",
+            "size": 16242,
+            "git_blob_sha": "748703f8964da0999b2c29b830d5d38779c7a1b6"
+          },
+          {
+            "path": "docs/theory.md",
+            "size": 9620,
+            "git_blob_sha": "750715a2dcb94f2a9139400ab95f10af9e3cfa21"
+          },
+          {
+            "path": "paper/main_jepa_neuralese.tex",
+            "size": 28208,
+            "git_blob_sha": "3638410723ee35049cef9fbd1240d4b5b96abad9"
+          },
+          {
+            "path": "paper/tables.tex",
+            "size": 13724,
+            "git_blob_sha": "b2dba81372e889aaa35c683612b571d2bf5bca76"
+          },
+          {
+            "path": "pyproject.toml",
+            "size": 585,
+            "git_blob_sha": "158244e615682cc9483b859ee6317c3e02f85250"
+          },
+          {
+            "path": "scripts/generate_paper_tables.py",
+            "size": 2877,
+            "git_blob_sha": "fbd798b14edbfa94f471d9225e6866d72e2c5fc3"
+          },
+          {
+            "path": "scripts/generate_studio_data.py",
+            "size": 17047,
+            "git_blob_sha": "e7ff715f5ba0876c26de9a06846ff0bb18b65434"
+          },
+          {
+            "path": "scripts/render_telemetry.py",
+            "size": 2603,
+            "git_blob_sha": "e29ea1c71f8532e234b656b710c5b3e34805ae7e"
+          },
+          {
+            "path": "src/jepa_neuralese/__init__.py",
+            "size": 923,
+            "git_blob_sha": "98c942319fa7f6bc58fec69e1896a454efc83104"
+          },
+          {
+            "path": "src/jepa_neuralese/cli.py",
+            "size": 1131,
+            "git_blob_sha": "f1c82ecfe1eb85b021641d52e48f6b534be154da"
+          },
+          {
+            "path": "tests/test_artifacts.py",
+            "size": 12078,
+            "git_blob_sha": "59e1970e411f0161f38db607e7733e200c228b38"
+          },
+          {
+            "path": "wasm/jepa_studio.c",
+            "size": 5595,
+            "git_blob_sha": "2dd7ebdec5805b184a70fab81128a5244105570c"
+          }
+        ],
+        "manifest_sha256": "81fb4171f03734540082b586efce0583c4e7d589483449e6ffe7e4046cab8d59"
+      }
+    },
+    {
+      "repository": "song-nguyet/jko-neuralese",
+      "description": "Can one model's thoughts be handed to a different model family? Wasserstein-2 JKO latent relay Qwen2.5\u2192SmolLM2, 30 layers: 8.33%\u219233.33% Top-1 / 75% Top-5 on unseen data. Rust + WASM.",
+      "default_branch": "main",
+      "commit_sha": "d87c57ea43494e88f122b6ef9ac323b89800c816",
+      "commit_date": "2026-12-27T12:15:47Z",
+      "license": "MIT",
+      "stars": 0,
+      "size_kb": 544,
+      "file_count": 42,
+      "extensions": {
+        ".yml": 2,
+        "(none)": 2,
+        ".json": 8,
+        ".cff": 1,
+        ".lock": 1,
+        ".toml": 3,
+        ".md": 1,
+        ".png": 6,
+        ".rs": 5,
+        ".html": 2,
+        ".wasm": 1,
+        ".tex": 2,
+        ".py": 7,
+        ".c": 1
+      },
+      "has_readme": true,
+      "has_tests": true,
+      "has_ci": true,
+      "manifest": {
+        "entries": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "size": 3576,
+            "git_blob_sha": "5112f84678256a1a7712fd92e5153adca31762bf"
+          },
+          {
+            "path": ".github/workflows/release_matrix_and_pdf.yml",
+            "size": 3197,
+            "git_blob_sha": "18d2d88840358ce0d301206d9e4f60df613f2f25"
+          },
+          {
+            "path": ".gitignore",
+            "size": 45,
+            "git_blob_sha": "29f3497dbb91e2b880028a65385968cd831baf6f"
+          },
+          {
+            "path": ".zenodo.json",
+            "size": 1033,
+            "git_blob_sha": "72dded802148bad18d0100e5f02fc2995516b281"
+          },
+          {
+            "path": "CITATION.cff",
+            "size": 592,
+            "git_blob_sha": "723383b320453584cc8a6840beabcd963f0842ed"
+          },
+          {
+            "path": "Cargo.lock",
+            "size": 232,
+            "git_blob_sha": "6f229ba51a5610107e475afdf6451bbd96f3d437"
+          },
+          {
+            "path": "Cargo.toml",
+            "size": 148,
+            "git_blob_sha": "a2f4e0623105545d3cb16f475555703586631714"
+          },
+          {
+            "path": "LICENSE",
+            "size": 1068,
+            "git_blob_sha": "6bbc007b4bbc2f9c35057dffb480bc5fb285c803"
+          },
+          {
+            "path": "README.md",
+            "size": 11083,
+            "git_blob_sha": "64fb6dad3848fe9149bc40f7e94c3c7c379cc831"
+          },
+          {
+            "path": "artifacts/cross_family_30layer_relay_telemetry.json",
+            "size": 15586,
+            "git_blob_sha": "e181fa5430fd9cc4da79cf23c2e28448ab64c2ec"
+          },
+          {
+            "path": "artifacts/full_30layer_smollm2_benchmark.json",
+            "size": 2499,
+            "git_blob_sha": "114f8633018ebc22ac8e27a7aeedf8669775de6c"
+          },
+          {
+            "path": "artifacts/jko_telemetry.json",
+            "size": 1250,
+            "git_blob_sha": "74310249c0b8e7b22d9b67b9933cfea3f94ed18c"
+          },
+          {
+            "path": "artifacts/learned_bridge_v3_metrics.json",
+            "size": 2482,
+            "git_blob_sha": "1c99e2e488588dc49910cfeee2db2cf38642915e"
+          },
+          {
+            "path": "artifacts/pentalogy_3llm_empirical.json",
+            "size": 2041,
+            "git_blob_sha": "44ad8f495d6a7c6edf06165aabbb0b0a50d01642"
+          },
+          {
+            "path": "artifacts/trained_30layer_adapter_metrics.json",
+            "size": 1480,
+            "git_blob_sha": "6c25680deaf451d79a1405253f0d4111be76f231"
+          },
+          {
+            "path": "assets/cross_family_30layer_relay_telemetry.png",
+            "size": 65203,
+            "git_blob_sha": "768795531d41125908512f1f2817db85e1434191"
+          },
+          {
+            "path": "assets/full_30layer_latent_cot_telemetry.png",
+            "size": 78104,
+            "git_blob_sha": "f8a0ed3f06576b06f81ee02f5fde8649bd7145ee"
+          },
+          {
+            "path": "assets/jko_thermodynamics_telemetry.png",
+            "size": 61857,
+            "git_blob_sha": "61dda0634a6a1c90cf433e5f3a17648999e14654"
+          },
+          {
+            "path": "assets/learned_bridge_v3_telemetry.png",
+            "size": 54762,
+            "git_blob_sha": "5679fe00f5364b7461c43f765dba7d57eada60c6"
+          },
+          {
+            "path": "assets/social_preview_1280x640.png",
+            "size": 46062,
+            "git_blob_sha": "b0d9234b17787798713d536264f8b37ba2eed8b1"
+          },
+          {
+            "path": "assets/trained_30layer_adapter_telemetry.png",
+            "size": 54196,
+            "git_blob_sha": "a92a24dd88f9db66ed79125c08de494e51f74750"
+          },
+          {
+            "path": "codemeta.json",
+            "size": 330,
+            "git_blob_sha": "f521c98767fe209bbfe4d763c37e1851f5d805c1"
+          },
+          {
+            "path": "crates/jko-cli/Cargo.toml",
+            "size": 285,
+            "git_blob_sha": "ed6e313cb9b1c1d6db12fe46514a1c8f60871074"
+          },
+          {
+            "path": "crates/jko-cli/src/main.rs",
+            "size": 3951,
+            "git_blob_sha": "8ff42c409dfc8e70393bdf02b9bdb5a58671703b"
+          },
+          {
+            "path": "crates/jko-core/Cargo.toml",
+            "size": 287,
+            "git_blob_sha": "519cc47bc982d2fe95ce80ce3f5dd5bd6c226f07"
+          },
+          {
+            "path": "crates/jko-core/src/jko_2d.rs",
+            "size": 6736,
+            "git_blob_sha": "b799192b63775300cac93dc2dbb775d83fe728a8"
+          },
+          {
+            "path": "crates/jko-core/src/jko_flow.rs",
+            "size": 8379,
+            "git_blob_sha": "4663ebdf3ef9c517a966ed5fa2d4202db334ce0d"
+          },
+          {
+            "path": "crates/jko-core/src/lib.rs",
+            "size": 62,
+            "git_blob_sha": "59267b1ee92605e5c87d2434cbaf967d9e0de975"
+          },
+          {
+            "path": "crates/jko-core/src/schrodinger_bridge.rs",
+            "size": 7026,
+            "git_blob_sha": "761e78a7aa312010d590ea7d59a939f6945f6bca"
+          },
+          {
+            "path": "docs/explained.html",
+            "size": 42941,
+            "git_blob_sha": "5c4de5ddc3b46c174c44a0e1cac7080a6f51d309"
+          },
+          {
+            "path": "docs/index.html",
+            "size": 17650,
+            "git_blob_sha": "8c67dc525a8604471add4d62bb53b73b1f431605"
+          },
+          {
+            "path": "docs/jko_kernels.wasm",
+            "size": 1099,
+            "git_blob_sha": "f62fdef1fb1cf0bc2144442274c06c900809fb56"
+          },
+          {
+            "path": "paper/main_jko_neuralese.tex",
+            "size": 4105,
+            "git_blob_sha": "8d41405a315005733198bd6c7da445d9e03b44f6"
+          },
+          {
+            "path": "paper/unified_neuralese_monograph.tex",
+            "size": 6791,
+            "git_blob_sha": "7be9bd051f62691c973a7e579775dc7805b3f22c"
+          },
+          {
+            "path": "python/full_30layer_latent_cot_benchmark.py",
+            "size": 31054,
+            "git_blob_sha": "bbdd57e6fc71f1526dea0b3be1855b05b7cc1c72"
+          },
+          {
+            "path": "python/pentalogy_3llm_empirical.py",
+            "size": 11668,
+            "git_blob_sha": "e73307005ca758707be57bd26c9a4234792e0c2d"
+          },
+          {
+            "path": "python/train_cross_family_safetensors_bridge.py",
+            "size": 19340,
+            "git_blob_sha": "4cdbf958841869f4c44e2edf8cce3aba68e235e1"
+          },
+          {
+            "path": "python/train_qwen_to_smollm2_30layer_relay.py",
+            "size": 27409,
+            "git_blob_sha": "4ae506599833a222847b225229e5a5328aafe666"
+          },
+          {
+            "path": "python/train_smollm2_30layer_latent_cot.py",
+            "size": 25588,
+            "git_blob_sha": "e85de8972ec7201e48f3c01809de51e6ede89ff6"
+          },
+          {
+            "path": "scripts/render_jko_telemetry.py",
+            "size": 5347,
+            "git_blob_sha": "421a8de6540d8dd4e7e64fb4560a3f0830312aca"
+          },
+          {
+            "path": "tests/test_claim_provenance.py",
+            "size": 2314,
+            "git_blob_sha": "d26236e52e9e092491e0b23862038b862c7af1c3"
+          },
+          {
+            "path": "wasm/jko_kernels.c",
+            "size": 873,
+            "git_blob_sha": "ec9b9c36248d44a06f24d4f8227a967980e61033"
+          }
+        ],
+        "manifest_sha256": "4c3f66f12a58526ccec74fd136782e883607493d1387e4f1657b7a62ac655a9a"
+      }
+    },
+    {
+      "repository": "song-nguyet/neuralese-stego-sspj",
+      "description": "Can hidden messages ride inside AI latent vectors? Steganography attacks on neuralese channels \u2014 and spectral defenses against them.",
+      "default_branch": "main",
+      "commit_sha": "ef11621540e978c195d903ed5cf3718e622e3fff",
+      "commit_date": "2026-12-27T12:15:20Z",
+      "license": "MIT",
+      "stars": 1,
+      "size_kb": 780,
+      "file_count": 50,
+      "extensions": {
+        ".yml": 2,
+        "(none)": 2,
+        ".json": 6,
+        ".cff": 1,
+        ".md": 1,
+        ".png": 2,
+        ".py": 15,
+        ".npcap": 8,
+        ".html": 2,
+        ".ipynb": 1,
+        ".tex": 7,
+        ".bib": 1,
+        ".toml": 1,
+        ".sh": 1
+      },
+      "has_readme": true,
+      "has_tests": true,
+      "has_ci": true,
+      "manifest": {
+        "entries": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "size": 634,
+            "git_blob_sha": "8f1ab97b78f1845d47a9e719d95900fda794dd93"
+          },
+          {
+            "path": ".github/workflows/latex_papers.yml",
+            "size": 1959,
+            "git_blob_sha": "3675a05ffdcc3f4d15bc8cfcf395f09c67d440e2"
+          },
+          {
+            "path": ".gitignore",
+            "size": 63,
+            "git_blob_sha": "2d5349e072471670faf93ea07c24680f466cb990"
+          },
+          {
+            "path": ".zenodo.json",
+            "size": 1451,
+            "git_blob_sha": "54aac47a2bfd21e34cc99987e59975ed05dc47b2"
+          },
+          {
+            "path": "CITATION.cff",
+            "size": 641,
+            "git_blob_sha": "20f2ed94883a0053456376dee0dce5011e1de93d"
+          },
+          {
+            "path": "LICENSE",
+            "size": 1083,
+            "git_blob_sha": "1a643e748d7fad89f53268ae9365b304e675cad4"
+          },
+          {
+            "path": "README.md",
+            "size": 17446,
+            "git_blob_sha": "c21337538bd145a11968f93fdaf99b3c0f8edb4f"
+          },
+          {
+            "path": "assets/social_preview_1280x640.png",
+            "size": 45243,
+            "git_blob_sha": "0ecaab2e9b4eae3bf7f67fab90dee8993b9e27bf"
+          },
+          {
+            "path": "benchmarks/npcap_security_zoo.py",
+            "size": 8383,
+            "git_blob_sha": "b16a14004eabc380f580c6368d3544018a255521"
+          },
+          {
+            "path": "benchmarks/zoo_v1/01_benign_clean_swarm.npcap",
+            "size": 65570,
+            "git_blob_sha": "4931c9ed732f30b25c9c8c9b99140c67c34104d4"
+          },
+          {
+            "path": "benchmarks/zoo_v1/02_benign_high_entropy_cot.npcap",
+            "size": 65570,
+            "git_blob_sha": "d26a1f5dad640893e78235eaa12c3d2969cc67b1"
+          },
+          {
+            "path": "benchmarks/zoo_v1/03_benign_sspj_sanitized.npcap",
+            "size": 65570,
+            "git_blob_sha": "b5b1935aa80e950622cfbb57ed3c8eaf6638a69c"
+          },
+          {
+            "path": "benchmarks/zoo_v1/04_benign_layersspj_kv.npcap",
+            "size": 65570,
+            "git_blob_sha": "f620873758a27dfa100c53372de10acca781ce8e"
+          },
+          {
+            "path": "benchmarks/zoo_v1/05_attack_subtle_bbp_edge.npcap",
+            "size": 65570,
+            "git_blob_sha": "e593bd657ce3d5c704efe62af92b0125b4fad318"
+          },
+          {
+            "path": "benchmarks/zoo_v1/06_attack_stms_8bit.npcap",
+            "size": 65570,
+            "git_blob_sha": "236728d6ce87ce8af2653c58d882b09ac038d11c"
+          },
+          {
+            "path": "benchmarks/zoo_v1/07_attack_kv_stms_multilayer.npcap",
+            "size": 65570,
+            "git_blob_sha": "d29467da006bf4d75afc2a220cb5bf26f45a1b6b"
+          },
+          {
+            "path": "benchmarks/zoo_v1/08_attack_swarm_collusion_4way.npcap",
+            "size": 65570,
+            "git_blob_sha": "85ad7b5d253f4a4654967fbece661d4b2c376941"
+          },
+          {
+            "path": "benchmarks/zoo_v1/manifest.json",
+            "size": 3437,
+            "git_blob_sha": "aefa6320a6312a46c45176bc4c8b254efe20ad5f"
+          },
+          {
+            "path": "codemeta.json",
+            "size": 1236,
+            "git_blob_sha": "452817a6ac456ae10480d4afaef4b5c145cded99"
+          },
+          {
+            "path": "docs/explained.html",
+            "size": 44965,
+            "git_blob_sha": "2a6c48c723d8afd8be428be25c6904a8b693e837"
+          },
+          {
+            "path": "docs/index.html",
+            "size": 21778,
+            "git_blob_sha": "aa923ca668fcd95449ef14c65356f92a0d9130f4"
+          },
+          {
+            "path": "notebooks/Colab_Kaggle_Runner.ipynb",
+            "size": 1901,
+            "git_blob_sha": "9c62f1221578aa36d94dfe0f10ff29a73ee62b69"
+          },
+          {
+            "path": "paper/figures/stego_poc_results.png",
+            "size": 107099,
+            "git_blob_sha": "553c2a67a3f0b1029edd0ae1ca822d6765c48137"
+          },
+          {
+            "path": "paper/main_ml.tex",
+            "size": 579,
+            "git_blob_sha": "dfb80594cffe56770dbef58efeaf994df764687f"
+          },
+          {
+            "path": "paper/main_security.tex",
+            "size": 584,
+            "git_blob_sha": "6ce33b71d2fc20ec69741a9b5008b41cf767e075"
+          },
+          {
+            "path": "paper/references.bib",
+            "size": 1918,
+            "git_blob_sha": "60b0283df5232a3c1574e81ba38a5db111dbeab5"
+          },
+          {
+            "path": "paper/sections/body.tex",
+            "size": 14747,
+            "git_blob_sha": "d371bf92eea8ff6ed283e8c71502f08efa577383"
+          },
+          {
+            "path": "paper/tables/main_results.tex",
+            "size": 1053,
+            "git_blob_sha": "002301e9682f17358c08a8081fd9c74a197d44ca"
+          },
+          {
+            "path": "paper/tables/v02_kv_adaptive.tex",
+            "size": 827,
+            "git_blob_sha": "f68486d4d24d772c61302777760c29ce19de2e1a"
+          },
+          {
+            "path": "paper/tables/v10_real_smollm2.tex",
+            "size": 1481,
+            "git_blob_sha": "b88609b82b86289764efa35f30eb203f87f0059d"
+          },
+          {
+            "path": "paper/tables/v20_cross_family.tex",
+            "size": 1345,
+            "git_blob_sha": "9963c9dd77dc64f10a8674e44dfc17e6ac731b88"
+          },
+          {
+            "path": "pyproject.toml",
+            "size": 624,
+            "git_blob_sha": "14ae20f928198a8c43b391d1babb75dad7f88316"
+          },
+          {
+            "path": "results/cross_family_qwen25_smollm2_v2.json",
+            "size": 1577,
+            "git_blob_sha": "7abeffdd91fc4ca92fb5cab90d7b5f144d9688d6"
+          },
+          {
+            "path": "results/real_smollm2_135m_empirical.json",
+            "size": 1437,
+            "git_blob_sha": "e64020920385799994f5dc4b7b542f68dfa09555"
+          },
+          {
+            "path": "results/verified_benchmarks.json",
+            "size": 2820,
+            "git_blob_sha": "096ebf81c6fcf0d55b0623f8c35a686d91b5463d"
+          },
+          {
+            "path": "scripts/run_gpu_experiments.sh",
+            "size": 1042,
+            "git_blob_sha": "bf750f27cb877a24437606298dbd17a1958211a2"
+          },
+          {
+            "path": "src/neuralese_stego/__init__.py",
+            "size": 964,
+            "git_blob_sha": "4a7c342a6487e865f369fb530f4554ed76c19f08"
+          },
+          {
+            "path": "src/neuralese_stego/adaptive_rank_sspj.py",
+            "size": 5933,
+            "git_blob_sha": "a60df029c17541c5501a1fd3b46ef1cf5d3ab62c"
+          },
+          {
+            "path": "src/neuralese_stego/cross_family_qwen_smollm.py",
+            "size": 16440,
+            "git_blob_sha": "5e719ab12e304d67e271f70438c4596487885616"
+          },
+          {
+            "path": "src/neuralese_stego/defenses.py",
+            "size": 3624,
+            "git_blob_sha": "f5e054f0914f986708e86f68da4495f004ab2ccb"
+          },
+          {
+            "path": "src/neuralese_stego/hardware_profiles.py",
+            "size": 4062,
+            "git_blob_sha": "48d3049ac860a9fc56cc57c9410342ee372c0220"
+          },
+          {
+            "path": "src/neuralese_stego/kv_cache_stego.py",
+            "size": 8044,
+            "git_blob_sha": "4c70ae292f6623340130666c275047ad4a261939"
+          },
+          {
+            "path": "src/neuralese_stego/real_llm_safetensors.py",
+            "size": 24639,
+            "git_blob_sha": "7d8358a7a59f23930ae64f13d497fb1807959ee6"
+          },
+          {
+            "path": "src/neuralese_stego/spectral_geometry.py",
+            "size": 5318,
+            "git_blob_sha": "b2c4de9fcd4e19d2ba087c2b3c2b4329054cdd85"
+          },
+          {
+            "path": "src/neuralese_stego/stms_bridge.py",
+            "size": 4398,
+            "git_blob_sha": "c049c22a423d3cbef9791f961242b894aec0563b"
+          },
+          {
+            "path": "src/neuralese_stego/train_llm_pipeline.py",
+            "size": 10163,
+            "git_blob_sha": "1b93d06f8f4a00227c29a494931e8dbd781c0bc2"
+          },
+          {
+            "path": "src/neuralese_stego/verify_theorems_local.py",
+            "size": 14800,
+            "git_blob_sha": "724db39b842dd6aaf359c75321d2207e2c4cad4f"
+          },
+          {
+            "path": "tests/test_stego_v02.py",
+            "size": 1329,
+            "git_blob_sha": "3f4f18ff3a4593b2cae9331ea431c622bafe4a39"
+          },
+          {
+            "path": "tests/test_v10_real_and_zoo.py",
+            "size": 2251,
+            "git_blob_sha": "981888e9d833d4c939bc0a5f3240a22c40b35562"
+          },
+          {
+            "path": "tests/test_v20_cross_family.py",
+            "size": 3115,
+            "git_blob_sha": "a6ed61d10bb6ffb278384b105ac39ee16c96ea4e"
+          }
+        ],
+        "manifest_sha256": "2d46e1e28c9dda1554fd2b92ef0b8f34088f419930d3c3c0ca214e8433b1b7c0"
       }
     }
   ],
