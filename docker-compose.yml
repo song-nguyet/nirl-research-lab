@@ -1,0 +1,21 @@
+services:
+  nirl:
+    build: .
+    network_mode: none          # network OFF by default (spec 9)
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 256
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    # Never mount SSH keys or GitHub tokens into the sandbox.
+    volumes:
+      - ./evidence:/nirl/evidence:rw
+      - ./reports:/nirl/reports:rw
+  dashboard:
+    build: .
+    command: ["dashboard"]
+    ports: ["8765:8765"]
+    mem_limit: 1g
+    cpus: 1.0
