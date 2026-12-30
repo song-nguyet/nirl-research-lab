@@ -116,3 +116,15 @@ def test_dashboard_api():
     c = TestClient(app)
     assert c.get("/api/summary").status_code == 200
     assert "NIRL" in c.get("/").text
+
+def test_phase2_suites_importable():
+    from benchmarks.jepa_neuralese.jepa_suite import run_all as j
+    from benchmarks.jko_neuralese.jko_suite import run_all as k
+    from benchmarks.stego_firewall.stego_suite import run_all as s
+    assert callable(j) and callable(k) and callable(s)
+
+def test_phase2_claims_registered():
+    claims = json.loads((Path(__file__).parent.parent/"evidence/claims.json").read_text())
+    ids = {c["claim_id"] for c in claims}
+    assert {"JEPA-SJ1-SJ3","JKO-BRIDGE-TOP1","STEGO-SSPJ-CORE"} <= ids
+    assert all(c["verdict"] in ("CONFIRMED","REJECTED","INCONCLUSIVE") for c in claims)
