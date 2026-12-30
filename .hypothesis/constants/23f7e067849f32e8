@@ -1,4 +1,0 @@
-# file: /home/hatch/workspace/nirl/repo/audit/scientific_audit/claims.py
-# hypothesis_version: 6.179.0
-
-['CONFIRMED', 'E0', 'INCONCLUSIVE', 'REJECTED']
