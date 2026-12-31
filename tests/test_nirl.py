@@ -127,4 +127,4 @@ def test_phase2_claims_registered():
     claims = json.loads((Path(__file__).parent.parent/"evidence/claims.json").read_text())
     ids = {c["claim_id"] for c in claims}
     assert {"JEPA-SJ1-SJ3","JKO-BRIDGE-TOP1","STEGO-SSPJ-CORE"} <= ids
-    assert all(c["verdict"] in ("CONFIRMED","REJECTED","INCONCLUSIVE") for c in claims)
+    assert all(c["verdict"] in ("CONFIRMED","REJECTED","INCONCLUSIVE","NOT_RUN") for c in claims)

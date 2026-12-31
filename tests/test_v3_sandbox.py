@@ -1,7 +1,6 @@
 """NIRL v3: hardened runner, fail-closed sandbox, original-code adapters."""
 import hashlib
 import json
-import os
 import sys
 import time
 from pathlib import Path

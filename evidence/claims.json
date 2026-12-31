@@ -585,12 +585,19 @@
     "reviewer": "nirl-lab",
     "evidence_level": "E0",
     "description": "APK/device claims cannot be verified without running the original app on a device, which this task forbids outside a sandbox",
-    "verdict": "INCONCLUSIVE",
+    "verdict": "NOT_RUN",
     "commit": "7f83fa4a4f0d7ce0e6f0282a6d6e3be724044d50",
     "methodology": "NOT_RUN: no device/sandbox execution of original code in this phase",
     "results": "NOT_RUN — no measurement taken",
     "baselines": [
       "n/a"
-    ]
+    ],
+    "verdict_correction": {
+      "date": "2026-12-31",
+      "field": "verdict",
+      "from": "INCONCLUSIVE",
+      "to": "NOT_RUN",
+      "reason": "31/12 review found claims.json (10/8/4) disagreed with claims-v31.json (10/8/3/1). Evidence in this record itself: status=NOT_RUN, result='NOT_RUN - no measurement taken', evidence_level=E0, verification_method NOT_RUN. No device run was ever performed, so NOT_RUN is correct and INCONCLUSIVE (which implies a run with unclear outcome) was wrong. Original value preserved here; no other field changed."
+    }
   }
 ]

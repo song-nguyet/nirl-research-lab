@@ -29,7 +29,7 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stats import (achieved_power_paired, cohens_d, mean_ci,  # noqa: E402
+from stats import (achieved_power_paired, cohens_d,  # noqa: E402
                    required_n_paired, summarize, wilson_ci)
 from benchmarks.neuralese_sdk import crypto_suite as cs  # noqa: E402
 
