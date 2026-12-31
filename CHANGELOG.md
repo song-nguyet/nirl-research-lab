@@ -1,4 +1,18 @@
 # Changelog
+
+## G0 review fixes — 2026-12-31
+- Claims consistency: POCKET-APK-DEVICE verdict in evidence/claims.json
+  corrected INCONCLUSIVE -> NOT_RUN (original preserved in
+  verdict_correction), matching claims-v31.json; counts now agree
+  10 CONFIRMED / 8 REJECTED / 3 INCONCLUSIVE / 1 NOT_RUN. Regression test
+  tests/test_claims_consistency.py.
+- CI: every workflow installs from pyproject (`pip install -e ".[dev]"`)
+  instead of hand-written unpinned package lists; lint runs
+  `ruff check .` (whole repo, ruff version pinned in pyproject) and the
+  5 F401 findings are fixed. pip-audit uses --skip-editable (project
+  itself is not on PyPI).
+- Added MIT LICENSE (previously missing).
+
 ## v4.0.0-omega — 2026-12-30
 - NIRL Omega cosmic-scale expansion (Omega1-Omega8): universal research
   registry (22 targets), data federation connectors with real public-API

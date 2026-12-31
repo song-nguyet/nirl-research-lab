@@ -1102,7 +1102,8 @@
         "expected_measurable_outcome",
         "falsification_conditions",
         "acceptance_criteria"
-      ]
+      ],
+      "correction_2026_12_31": "evidence/claims.json verdict corrected INCONCLUSIVE -> NOT_RUN to match this file's status=NOT_RUN (no device run ever performed); legacy_verdict above remains the historical pre-correction value."
     }
   ]
 }

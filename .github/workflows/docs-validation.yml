@@ -20,7 +20,7 @@ jobs:
           cache: pip
       - name: Validate YAML (workflows + compose)
         run: |
-          pip install pyyaml==6.0.2
+          pip install -e ".[dev]"
           python - <<'EOF'
           import glob, yaml
           for f in glob.glob('.github/workflows/*.yml') + ['docker-compose.yml']:

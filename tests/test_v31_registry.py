@@ -111,7 +111,11 @@ def test_migrated_claims_preserve_legacy_verdicts():
            json.loads((ROOT / "evidence/claims.json").read_text())}
     for c in claims:
         assert validate_claim(c) == []
-        assert c["legacy_verdict"] == old[c["claim_id"]]["verdict"]
+        # legacy_verdict is the pre-correction historical value; a claim
+        # corrected in claims.json records the original in verdict_correction
+        orig = old[c["claim_id"]]
+        historical = orig.get("verdict_correction", {}).get("from", orig["verdict"])
+        assert c["legacy_verdict"] == historical
         assert c["exact_text"] == old[c["claim_id"]]["claim_description"]
         assert c["domain"] in DOMAIN_IDS
         assert c["hypothesis"] is None and "hypothesis" in c["missing_fields"]
