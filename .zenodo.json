@@ -1,0 +1,26 @@
+{
+  "title": "NIRL Research Lab: Independent Audit of the Neuralese Ecosystem",
+  "version": "4.0.0",
+  "description": "Independent security and correctness audit of the song-nguyet neuralese ecosystem: claim registry, falsification experiments, signed evidence ledger. Negative results preserved; E4 independent reproduction not yet achieved.",
+  "license": "MIT",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Song Nguy\u1ec7t"
+    }
+  ],
+  "keywords": [
+    "neuralese",
+    "security-audit",
+    "falsification",
+    "evidence-ledger",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/song-nguyet/nirl-research-lab",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

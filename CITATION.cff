@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "NIRL Research Lab: Independent Audit of the Neuralese Ecosystem"
+version: 4.0.0
+license: MIT
+authors:
+  - family-names: "Nguyệt"
+    given-names: "Song"
+repository-code: "https://github.com/song-nguyet/nirl-research-lab"
+abstract: "Independent security and correctness audit of the song-nguyet neuralese ecosystem: claim registry, falsification experiments, signed evidence ledger. Negative results preserved; E4 independent reproduction not yet achieved."
+keywords:
+  - neuralese
+  - security-audit
+  - falsification
+  - evidence-ledger
+  - reproducibility
